@@ -724,125 +724,81 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goToSlide, viewMode, isSocialOpen, isChaptersOpen, isTheoryOpen]);
 
-  const renderTheoryDrawer = (idSuffix: string, positionClassName: string) => (
-    <AnimatePresence>
-      {isTheoryOpen && (
-        <motion.nav
-          id={`theory-drawer-${idSuffix}`}
-          aria-label="Transactional Analysis theory guides"
-          initial={{ opacity: 0, y: -8, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.95 }}
-          transition={{ duration: 0.18, ease: 'easeOut' }}
-          className={`${positionClassName} flex flex-row flex-wrap lg:flex-nowrap justify-center items-center gap-1 sm:gap-1.5 2xl:gap-2 p-1.5 2xl:p-2 max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-40`}
-        >
-          <div className="relative group/tooltip flex flex-col lg:items-center">
-            <motion.a
-              href="/ta-theory"
-              whileHover={{ scale: 1.06, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  handleSelectViewMode('ta-theory');
-                }
-              }}
-              aria-label="What is TA?"
-              className={`px-3 py-1.5 lg:p-0 lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                viewMode === 'ta-theory'
-                  ? 'bg-[#18181B] text-[#FAF9F5]'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
-              }`}
-            >
-              <BookText className="w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0" />
-              <span className="lg:hidden">What is TA?</span>
-            </motion.a>
-            <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
-              What is TA?
-            </span>
-          </div>
+  const renderTheoryDrawer = (idSuffix: string, positionClassName: string) => {
+    const isMinimal = idSuffix === 'minimal';
+    const itemSizeClass = isMinimal
+      ? 'w-full lg:w-8 lg:h-8 2xl:w-12 2xl:h-12'
+      : 'w-full lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12';
+    const iconSizeClass = isMinimal
+      ? 'w-3.5 h-3.5 lg:w-4.5 lg:h-4.5 2xl:w-5.5 2xl:h-5.5 shrink-0'
+      : 'w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0';
 
-          <div className="relative group/tooltip flex flex-col lg:items-center">
-            <motion.a
-              href="/pac-model"
-              whileHover={{ scale: 1.06, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  handleSelectViewMode('pac-model');
-                }
-              }}
-              aria-label="The PAC Model"
-              className={`px-3 py-1.5 lg:p-0 lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                viewMode === 'pac-model'
-                  ? 'bg-[#18181B] text-[#FAF9F5]'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
-              }`}
-            >
-              <PacStackIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0" />
-              <span className="lg:hidden">The PAC Model</span>
-            </motion.a>
-            <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
-              The PAC Model
-            </span>
-          </div>
+    const theoryItems: Array<{
+      label: string;
+      mobileLabel: string;
+      path: string;
+      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts';
+      Icon: React.ComponentType<{ className?: string }>;
+    }> = [
+      { label: 'What is TA?', mobileLabel: 'What is TA?', path: '/ta-theory', mode: 'ta-theory', Icon: BookText },
+      { label: 'The PAC Model', mobileLabel: 'The PAC Model', path: '/pac-model', mode: 'pac-model', Icon: PacStackIcon },
+      { label: 'The Drama Triangle', mobileLabel: 'Drama Triangle', path: '/drama-triangle', mode: 'drama-triangle', Icon: Triangle },
+      { label: 'Life Scripts & Drivers', mobileLabel: 'Life Scripts', path: '/life-scripts', mode: 'life-scripts', Icon: Waves },
+    ];
 
-          <div className="relative group/tooltip flex flex-col lg:items-center">
-            <motion.a
-              href="/drama-triangle"
-              whileHover={{ scale: 1.06, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  handleSelectViewMode('drama-triangle');
-                }
-              }}
-              aria-label="The Drama Triangle"
-              className={`px-3 py-1.5 lg:p-0 lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                viewMode === 'drama-triangle'
-                  ? 'bg-[#18181B] text-[#FAF9F5]'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
-              }`}
-            >
-              <Triangle className="w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0" />
-              <span className="lg:hidden">The Drama Triangle</span>
-            </motion.a>
-            <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
-              The Drama Triangle
-            </span>
-          </div>
-
-          <div className="relative group/tooltip flex flex-col lg:items-center">
-            <motion.a
-              href="/life-scripts"
-              whileHover={{ scale: 1.06, y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  handleSelectViewMode('life-scripts');
-                }
-              }}
-              aria-label="Life Scripts & Drivers"
-              className={`px-3 py-1.5 lg:p-0 lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                viewMode === 'life-scripts'
-                  ? 'bg-[#18181B] text-[#FAF9F5]'
-                  : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
-              }`}
-            >
-              <Waves className="w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0" />
-              <span className="lg:hidden">Life Scripts &amp; Drivers</span>
-            </motion.a>
-            <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
-              Life Scripts &amp; Drivers
-            </span>
-          </div>
-        </motion.nav>
-      )}
-    </AnimatePresence>
-  );
+    return (
+      <AnimatePresence>
+        {isTheoryOpen && (
+          <motion.nav
+            id={`theory-drawer-${idSuffix}`}
+            aria-label="Transactional Analysis theory guides"
+            initial={{ opacity: 0, y: -8, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.95 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className={`${positionClassName} grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[280px] sm:w-[310px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-40`}
+          >
+            {theoryItems.map(({ label, mobileLabel, path, mode, Icon }) => {
+              const isActive = viewMode === mode;
+              return (
+                <div key={path} className="relative group/tooltip flex flex-col lg:items-center w-full lg:w-auto">
+                  <motion.a
+                    href={path}
+                    whileHover={{ scale: 1.06, y: -1 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        handleSelectViewMode(mode);
+                      }
+                    }}
+                    aria-label={label}
+                    className={`${itemSizeClass} px-2.5 py-2 lg:p-0 rounded-xl lg:rounded-full flex items-center justify-start lg:justify-center gap-2 transition-colors focus:outline-none cursor-pointer ${
+                      isActive
+                        ? 'bg-[#18181B] text-[#FAF9F5]'
+                        : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+                    }`}
+                  >
+                    <Icon className={iconSizeClass} />
+                    <span
+                      className={`lg:hidden text-[11.5px] font-medium whitespace-nowrap truncate ${
+                        isActive ? 'text-[#FAF9F5]' : 'text-stone-800'
+                      }`}
+                    >
+                      {mobileLabel}
+                    </span>
+                  </motion.a>
+                  <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+                    {label}
+                  </span>
+                </div>
+              );
+            })}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    );
+  };
 
   return (
     <WillerbyRouteGuideProvider>

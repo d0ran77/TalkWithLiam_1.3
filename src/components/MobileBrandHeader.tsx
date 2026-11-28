@@ -272,7 +272,7 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
           </span>
         </div>
 
-        {/* Frosted Theory Drawer */}
+        {/* Labelled 2x2 Theory Drawer (Matches Connect Drawer Layout) */}
         <AnimatePresence>
           {isTheoryOpen && (
             <motion.nav
@@ -281,7 +281,7 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute top-full mt-2 left-1/2 -translate-x-1/2 flex flex-row flex-wrap justify-center items-center gap-1 sm:gap-1.5 p-1.5 max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/85 bg-gradient-to-b from-white/90 via-white/75 to-[#FAF9F5]/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_10px_28px_-4px_rgba(24,24,27,0.14),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50"
+              className="absolute top-full mt-2 left-1/2 -translate-x-1/2 grid grid-cols-2 gap-1 p-2 w-[280px] sm:w-[300px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/85 bg-gradient-to-b from-white/90 via-white/75 to-[#FAF9F5]/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_10px_28px_-4px_rgba(24,24,27,0.14),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50"
             >
               <motion.a
                 href="/ta-theory"
@@ -293,14 +293,20 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                     onGoToTaTheory();
                   }
                 }}
-                className={`px-3 py-1.5 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
                   activeView === 'ta-theory'
                     ? 'bg-[#18181B] text-[#FAF9F5]'
                     : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
                 }`}
               >
                 <BookText className="w-3.5 h-3.5 shrink-0" />
-                <span>What is TA?</span>
+                <span
+                  className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                    activeView === 'ta-theory' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                  }`}
+                >
+                  What is TA?
+                </span>
               </motion.a>
 
               <motion.a
@@ -313,14 +319,20 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                     onGoToPacModel();
                   }
                 }}
-                className={`px-3 py-1.5 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
                   activeView === 'pac-model'
                     ? 'bg-[#18181B] text-[#FAF9F5]'
                     : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
                 }`}
               >
                 <PacStackIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>The PAC Model</span>
+                <span
+                  className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                    activeView === 'pac-model' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                  }`}
+                >
+                  The PAC Model
+                </span>
               </motion.a>
 
               <motion.a
@@ -333,14 +345,20 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                     onGoToDramaTriangle();
                   }
                 }}
-                className={`px-3 py-1.5 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
                   activeView === 'drama-triangle'
                     ? 'bg-[#18181B] text-[#FAF9F5]'
                     : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
                 }`}
               >
                 <Triangle className="w-3.5 h-3.5 shrink-0" />
-                <span>The Drama Triangle</span>
+                <span
+                  className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                    activeView === 'drama-triangle' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                  }`}
+                >
+                  Drama Triangle
+                </span>
               </motion.a>
 
               {onGoToLifeScripts && (
@@ -354,14 +372,20 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                       onGoToLifeScripts();
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
                     activeView === 'life-scripts'
                       ? 'bg-[#18181B] text-[#FAF9F5]'
                       : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
                   }`}
                 >
                   <Waves className="w-3.5 h-3.5 shrink-0" />
-                  <span>Life Scripts &amp; Drivers</span>
+                  <span
+                    className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                      activeView === 'life-scripts' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                    }`}
+                  >
+                    Life Scripts
+                  </span>
                 </motion.a>
               )}
             </motion.nav>
