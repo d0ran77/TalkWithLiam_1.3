@@ -18,6 +18,8 @@ import {
   Layers,
   HelpCircle,
   Triangle,
+  BookText,
+  Waves,
 } from 'lucide-react';
 import { SLIDES, PRACTICAL_DETAILS } from './data/content.ts';
 import { getSeoMetaForRoute, SITE_BASE_URL, SLIDE_INDEX_TO_ROUTE } from './data/seoRoutes.ts';
@@ -35,8 +37,10 @@ import { PortraitCard } from './components/PortraitCard.tsx';
 import { AmbientNegativeSpaceWords } from './components/AmbientNegativeSpaceWords.tsx';
 import { LocationParkingModal } from './components/LocationParkingModal.tsx';
 import { FreeChildPage } from './components/FreeChildPage.tsx';
+import { TaTheoryPage } from './components/TaTheoryPage.tsx';
 import { PacModelPage } from './components/PacModelPage.tsx';
 import { DramaTrianglePage } from './components/DramaTrianglePage.tsx';
+import { LifeScriptsPage } from './components/LifeScriptsPage.tsx';
 import { PacModel3DPreviewPage } from './components/PacModel3DPreviewPage.tsx';
 import { DramaTriangle3DPreviewPage } from './components/DramaTriangle3DPreviewPage.tsx';
 import { FloatingConnectSpeedDial } from './components/FloatingConnectSpeedDial.tsx';
@@ -131,8 +135,8 @@ export default function App() {
   const [sectionJumpRequest, setSectionJumpRequest] = useState<PracticeGuideSectionJump | null>(null);
   const sectionChangeSourceRef = useRef<'scroll' | 'nav'>('nav');
 
-  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'pac-model', 'drama-triangle', or staged 3D previews
-  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'pac-model' | 'drama-triangle' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
+  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', or staged 3D previews
+  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -155,6 +159,14 @@ export default function App() {
         if (path === '/free-child' || hash === '#free-child' || hash === '#freechild' || hash === '#camera' || hash === '#instagram') {
           return 'free-child';
         }
+        if (
+          path === '/ta-theory' ||
+          path === '/transactional-analysis' ||
+          hash === '#ta-theory' ||
+          hash === '#theory'
+        ) {
+          return 'ta-theory';
+        }
         if (path === '/pac-model-3d' || hash === '#pac-model-3d') {
           return 'pac-model-3d';
         }
@@ -167,12 +179,30 @@ export default function App() {
         if (path === '/drama-triangle' || path === '/winners-triangle' || hash === '#drama-triangle' || hash === '#winners-triangle') {
           return 'drama-triangle';
         }
+        if (
+          path === '/life-scripts' ||
+          path === '/drivers' ||
+          path === '/injunctions' ||
+          hash === '#life-scripts' ||
+          hash === '#drivers'
+        ) {
+          return 'life-scripts';
+        }
       }
       const saved = sessionStorage.getItem('talk_with_liam_session_view');
       if (saved === 'practice' || saved === 'carousel' || saved === 'guide-preview') {
         return 'practice';
       }
-      if (saved === 'portrait' || saved === 'free-child' || saved === 'pac-model' || saved === 'drama-triangle' || saved === 'pac-model-3d' || saved === 'drama-triangle-3d') {
+      if (
+        saved === 'portrait' ||
+        saved === 'free-child' ||
+        saved === 'ta-theory' ||
+        saved === 'pac-model' ||
+        saved === 'drama-triangle' ||
+        saved === 'life-scripts' ||
+        saved === 'pac-model-3d' ||
+        saved === 'drama-triangle-3d'
+      ) {
         return saved;
       }
     } catch {
@@ -228,6 +258,13 @@ export default function App() {
         setViewMode('portrait');
       } else if (path === '/free-child' || hash === '#free-child' || hash === '#camera') {
         setViewMode('free-child');
+      } else if (
+        path === '/ta-theory' ||
+        path === '/transactional-analysis' ||
+        hash === '#ta-theory' ||
+        hash === '#theory'
+      ) {
+        setViewMode('ta-theory');
       } else if (path === '/pac-model-3d' || hash === '#pac-model-3d') {
         setViewMode('pac-model-3d');
       } else if (path === '/drama-triangle-3d' || hash === '#drama-triangle-3d') {
@@ -236,6 +273,14 @@ export default function App() {
         setViewMode('pac-model');
       } else if (path === '/drama-triangle' || path === '/winners-triangle' || hash === '#drama-triangle' || hash === '#winners-triangle') {
         setViewMode('drama-triangle');
+      } else if (
+        path === '/life-scripts' ||
+        path === '/drivers' ||
+        path === '/injunctions' ||
+        hash === '#life-scripts' ||
+        hash === '#drivers'
+      ) {
+        setViewMode('life-scripts');
       } else if (path === '/' && !hash) {
         setViewMode('minimal');
       }
@@ -275,6 +320,14 @@ export default function App() {
           window.location.hash = 'about';
         }
       }
+    } else if (viewMode === 'ta-theory') {
+      if (currentPath !== '/ta-theory') {
+        try {
+          window.history.pushState({ view: 'ta-theory' }, '', '/ta-theory');
+        } catch {
+          window.location.hash = 'ta-theory';
+        }
+      }
     } else if (viewMode === 'pac-model-3d') {
       if (currentPath !== '/pac-model-3d') {
         try {
@@ -305,6 +358,14 @@ export default function App() {
           window.history.pushState({ view: 'drama-triangle' }, '', '/drama-triangle');
         } catch {
           window.location.hash = 'drama-triangle';
+        }
+      }
+    } else if (viewMode === 'life-scripts') {
+      if (currentPath !== '/life-scripts') {
+        try {
+          window.history.pushState({ view: 'life-scripts' }, '', '/life-scripts');
+        } catch {
+          window.location.hash = 'life-scripts';
         }
       }
     } else if (viewMode === 'free-child') {
@@ -338,12 +399,16 @@ export default function App() {
         currentPath !== '/' ||
         currentHash === '#about' ||
         currentHash === '#slides' ||
+        currentHash === '#ta-theory' ||
+        currentHash === '#theory' ||
         currentHash === '#pac-model' ||
         currentHash === '#pac' ||
         currentHash === '#pac-model-3d' ||
         currentHash === '#drama-triangle' ||
         currentHash === '#drama-triangle-3d' ||
         currentHash === '#winners-triangle' ||
+        currentHash === '#life-scripts' ||
+        currentHash === '#drivers' ||
         currentHash === '#guide-preview';
       if (isNonRootRoute) {
         try {
@@ -360,8 +425,10 @@ export default function App() {
     if (typeof document === 'undefined') return;
     let routeKey = '';
     if (viewMode === 'portrait') routeKey = 'about';
+    else if (viewMode === 'ta-theory') routeKey = 'ta-theory';
     else if (viewMode === 'pac-model' || viewMode === 'pac-model-3d') routeKey = 'pac-model';
     else if (viewMode === 'drama-triangle' || viewMode === 'drama-triangle-3d') routeKey = 'drama-triangle';
+    else if (viewMode === 'life-scripts') routeKey = 'life-scripts';
     else if (viewMode === 'free-child') routeKey = 'free-child';
     else if (viewMode === 'practice') {
       routeKey = SLIDE_INDEX_TO_ROUTE[currentSlideIndex] || 'how-we-work';
@@ -448,10 +515,12 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'pac-model' | 'drama-triangle' | 'pac-model-3d' | 'drama-triangle-3d') => {
+  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'pac-model-3d' | 'drama-triangle-3d') => {
     playSoftThump(
+      mode === 'ta-theory' ||
       mode === 'drama-triangle' ||
       mode === 'pac-model' ||
+      mode === 'life-scripts' ||
       mode === 'pac-model-3d' ||
       mode === 'drama-triangle-3d'
         ? 'bright'
@@ -632,8 +701,10 @@ export default function App() {
           setViewMode('practice');
         } else if (
           viewMode === 'free-child' ||
+          viewMode === 'ta-theory' ||
           viewMode === 'pac-model' ||
           viewMode === 'drama-triangle' ||
+          viewMode === 'life-scripts' ||
           viewMode === 'pac-model-3d' ||
           viewMode === 'drama-triangle-3d'
         ) {
@@ -665,6 +736,32 @@ export default function App() {
           transition={{ duration: 0.18, ease: 'easeOut' }}
           className={`${positionClassName} flex flex-row flex-wrap lg:flex-nowrap justify-center items-center gap-1 sm:gap-1.5 2xl:gap-2 p-1.5 2xl:p-2 max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-40`}
         >
+          <div className="relative group/tooltip flex flex-col lg:items-center">
+            <motion.a
+              href="/ta-theory"
+              whileHover={{ scale: 1.06, y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  handleSelectViewMode('ta-theory');
+                }
+              }}
+              aria-label="What is TA?"
+              className={`px-3 py-1.5 lg:p-0 lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                viewMode === 'ta-theory'
+                  ? 'bg-[#18181B] text-[#FAF9F5]'
+                  : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+              }`}
+            >
+              <BookText className="w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0" />
+              <span className="lg:hidden">What is TA?</span>
+            </motion.a>
+            <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+              What is TA?
+            </span>
+          </div>
+
           <div className="relative group/tooltip flex flex-col lg:items-center">
             <motion.a
               href="/pac-model"
@@ -714,6 +811,32 @@ export default function App() {
             </motion.a>
             <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
               The Drama Triangle
+            </span>
+          </div>
+
+          <div className="relative group/tooltip flex flex-col lg:items-center">
+            <motion.a
+              href="/life-scripts"
+              whileHover={{ scale: 1.06, y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  handleSelectViewMode('life-scripts');
+                }
+              }}
+              aria-label="Life Scripts & Drivers"
+              className={`px-3 py-1.5 lg:p-0 lg:w-8 lg:h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                viewMode === 'life-scripts'
+                  ? 'bg-[#18181B] text-[#FAF9F5]'
+                  : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+              }`}
+            >
+              <Waves className="w-3.5 h-3.5 lg:w-4 lg:h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6 shrink-0" />
+              <span className="lg:hidden">Life Scripts &amp; Drivers</span>
+            </motion.a>
+            <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+              Life Scripts &amp; Drivers
             </span>
           </div>
         </motion.nav>
@@ -926,7 +1049,7 @@ export default function App() {
                     )}
                   </AnimatePresence>
 
-                  {/* 3. TA Theory Hub Icon: Opens PAC Model & Drama Triangle Drawer */}
+                  {/* 3. TA Theory Hub Icon: Opens What is TA?, PAC Model & Drama Triangle Drawer */}
                   <div className="relative group/tooltip flex flex-col items-center">
                     <motion.button
                       type="button"
@@ -1187,8 +1310,10 @@ export default function App() {
 
                 {/* Accessible & Crawlable Chapter Index (zero visual footprint on homepage) */}
                 <nav aria-label="Practice sections" className="sr-only">
+                  <a href="/ta-theory" onClick={(e) => { e.preventDefault(); handleSelectViewMode('ta-theory'); }}>Transactional Analysis (TA) Theory</a>
                   <a href="/pac-model" onClick={(e) => { e.preventDefault(); handleSelectViewMode('pac-model'); }}>How We Work: The PAC Model</a>
                   <a href="/drama-triangle" onClick={(e) => { e.preventDefault(); handleSelectViewMode('drama-triangle'); }}>The Drama Triangle</a>
+                  <a href="/life-scripts" onClick={(e) => { e.preventDefault(); handleSelectViewMode('life-scripts'); }}>Life Scripts, Drivers &amp; Injunctions</a>
                   <a href="/how-we-work" onClick={(e) => { e.preventDefault(); goToSlide(0); }}>How We Work</a>
                   <a href="/approach" onClick={(e) => { e.preventDefault(); goToSlide(1); }}>Approach</a>
                   <a href="/areas-of-work" onClick={(e) => { e.preventDefault(); goToSlide(2); }}>Areas of Work</a>
@@ -1233,8 +1358,10 @@ export default function App() {
                   onBrandClick={() => handleSelectViewMode('minimal')}
                   onGoToAbout={handleTogglePortrait}
                   onGoToPractice={() => goToSlide(0)}
+                  onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                   onGoToPacModel={() => handleSelectViewMode('pac-model')}
                   onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                  onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                   onGoToContact={handleMailClick}
                 />
 
@@ -1553,16 +1680,20 @@ export default function App() {
                   goToSlide(slideIdx ?? 0);
                 }}
                 onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                 onGoToPacModel={() => handleSelectViewMode('pac-model')}
                 onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                 onGoToContact={() => {
                   goToSlide(contactSlideIndex);
                 }}
               />
             </motion.div>
           ) : viewMode === 'practice' ||
+            viewMode === 'ta-theory' ||
             viewMode === 'pac-model' ||
             viewMode === 'drama-triangle' ||
+            viewMode === 'life-scripts' ||
             viewMode === 'pac-model-3d' ||
             viewMode === 'drama-triangle-3d' ? (
             <motion.div
@@ -1668,7 +1799,7 @@ export default function App() {
                       </span>
                     </div>
 
-                    {/* 3. TA Theory Icon (Active in TA Theory views) */}
+                    {/* 3. TA Theory Icon (Active in TA Theory hub and model views) */}
                     <div className="relative group/tooltip flex flex-col items-center">
                       <motion.button
                         whileHover={{ scale: 1.08, y: -2 }}
@@ -1884,14 +2015,25 @@ export default function App() {
                           onSectionChange={handlePracticeSectionChange}
                           onBackToLanding={() => handleSelectViewMode('minimal')}
                           onGoToAbout={() => handleSelectViewMode('portrait')}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToPacModel={() => handleSelectViewMode('pac-model')}
                           onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                           onCopyEmail={handleCopyEmail}
                           copiedEmail={copiedEmail}
                           onOpenPrivacy={() => setIsPrivacyOpen(true)}
                           onOpenHelpline={() => setIsHelplineOpen(true)}
                           onOpenLocation={() => setIsLocationOpen(true)}
                           onOpenOverview={() => setIsOverviewOpen(true)}
+                        />
+                      ) : viewMode === 'ta-theory' ? (
+                        <TaTheoryPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onSelectGuide={(guideId) => handleSelectViewMode(guideId)}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
                         />
                       ) : viewMode === 'pac-model' ? (
                         <PacModelPage
@@ -1900,7 +2042,9 @@ export default function App() {
                             goToSlide(slideIdx ?? 0);
                           }}
                           onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                           onGoToFees={() => goToSlide(3)}
                           onGoToContact={handleMailClick}
                         />
@@ -1909,7 +2053,20 @@ export default function App() {
                           onBackToLanding={() => handleSelectViewMode('minimal')}
                           onGoToAboutLiam={() => handleSelectViewMode('portrait')}
                           onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'life-scripts' ? (
+                        <LifeScriptsPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
                           onGoToFees={() => goToSlide(3)}
                           onGoToContact={handleMailClick}
                         />
@@ -1918,8 +2075,10 @@ export default function App() {
                           onBackToLanding={() => handleSelectViewMode('minimal')}
                           onGoToAboutLiam={() => handleSelectViewMode('portrait')}
                           onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToLivePacModel={() => handleSelectViewMode('pac-model')}
                           onGoToLiveDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                           onSwitchToTriangle3D={() => handleSelectViewMode('drama-triangle-3d')}
                           onGoToContact={handleMailClick}
                         />
@@ -1928,8 +2087,10 @@ export default function App() {
                           onBackToLanding={() => handleSelectViewMode('minimal')}
                           onGoToAboutLiam={() => handleSelectViewMode('portrait')}
                           onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToLivePacModel={() => handleSelectViewMode('pac-model')}
                           onGoToLiveDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                           onSwitchToPac3D={() => handleSelectViewMode('pac-model-3d')}
                           onGoToContact={handleMailClick}
                         />

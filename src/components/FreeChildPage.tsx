@@ -13,6 +13,8 @@ import {
   CheckCircle2,
   Triangle,
   ChevronDown,
+  BookText,
+  Waves,
 } from 'lucide-react';
 import { PHOTOS, PhotoItem } from '../data/photos.ts';
 import { PRACTICAL_DETAILS } from '../data/content.ts';
@@ -22,8 +24,10 @@ interface FreeChildPageProps {
   onBackToLanding: () => void;
   onNavigateToSlides: (slideIndex?: number) => void;
   onGoToAboutLiam: () => void;
+  onGoToTaTheory: () => void;
   onGoToPacModel: () => void;
   onGoToDramaTriangle?: () => void;
+  onGoToLifeScripts?: () => void;
   onGoToContact: () => void;
 }
 
@@ -48,8 +52,10 @@ export const FreeChildPage: React.FC<FreeChildPageProps> = ({
   onBackToLanding,
   onNavigateToSlides,
   onGoToAboutLiam,
+  onGoToTaTheory,
   onGoToPacModel,
   onGoToDramaTriangle,
+  onGoToLifeScripts,
   onGoToContact,
 }) => {
   const [isTheoryMenuOpen, setIsTheoryMenuOpen] = useState(false);
@@ -102,24 +108,34 @@ export const FreeChildPage: React.FC<FreeChildPageProps> = ({
               type="button"
               onClick={() => {
                 playSoftThump('default');
-                if (onGoToDramaTriangle) {
-                  setIsTheoryMenuOpen((prev) => !prev);
-                } else {
-                  onGoToPacModel();
-                }
+                setIsTheoryMenuOpen((prev) => !prev);
               }}
               aria-expanded={isTheoryMenuOpen}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-200/90 bg-white/80 hover:bg-stone-100 text-stone-700 hover:text-stone-950 transition-colors cursor-pointer whitespace-nowrap"
             >
               <PacStackIcon className="w-3.5 h-3.5 text-stone-500" />
               <span>TA Theory</span>
-              {onGoToDramaTriangle && (
-                <ChevronDown className={`w-3 h-3 text-stone-500 transition-transform duration-150 ${isTheoryMenuOpen ? 'rotate-180' : ''}`} />
-              )}
+              <ChevronDown
+                className={`w-3 h-3 text-stone-500 transition-transform duration-150 ${
+                  isTheoryMenuOpen ? 'rotate-180' : ''
+                }`}
+              />
             </button>
 
-            {isTheoryMenuOpen && onGoToDramaTriangle && (
-              <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-white/80 ring-1 ring-[#18181B]/[0.08] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] p-1.5 z-40 flex flex-col gap-1">
+            {isTheoryMenuOpen && (
+              <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-white/80 ring-1 ring-[#18181B]/[0.08] bg-[#FAF9F5]/75 bg-gradient-to-b from-white/85 via-white/65 to-[#FAF9F5]/55 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] p-1.5 z-40 flex flex-col gap-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftThump('default');
+                    setIsTheoryMenuOpen(false);
+                    onGoToTaTheory();
+                  }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-stone-700 hover:text-stone-950 hover:bg-stone-100 transition-colors cursor-pointer"
+                >
+                  <BookText className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                  <span>What is TA?</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -132,18 +148,34 @@ export const FreeChildPage: React.FC<FreeChildPageProps> = ({
                   <PacStackIcon className="w-3.5 h-3.5 text-stone-500 shrink-0" />
                   <span>The PAC Model</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSoftThump('default');
-                    setIsTheoryMenuOpen(false);
-                    onGoToDramaTriangle();
-                  }}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-stone-700 hover:text-stone-950 hover:bg-stone-100 transition-colors cursor-pointer"
-                >
-                  <Triangle className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                  <span>The Drama Triangle</span>
-                </button>
+                {onGoToDramaTriangle && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftThump('default');
+                      setIsTheoryMenuOpen(false);
+                      onGoToDramaTriangle();
+                    }}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-stone-700 hover:text-stone-950 hover:bg-stone-100 transition-colors cursor-pointer"
+                  >
+                    <Triangle className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                    <span>The Drama Triangle</span>
+                  </button>
+                )}
+                {onGoToLifeScripts && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftThump('default');
+                      setIsTheoryMenuOpen(false);
+                      onGoToLifeScripts();
+                    }}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-medium text-stone-700 hover:text-stone-950 hover:bg-stone-100 transition-colors cursor-pointer"
+                  >
+                    <Waves className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                    <span>Life Scripts &amp; Drivers</span>
+                  </button>
+                )}
               </div>
             )}
           </div>

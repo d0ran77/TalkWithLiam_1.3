@@ -21,8 +21,10 @@ interface DramaTriangle3DPreviewPageProps {
   onBackToLanding: () => void;
   onGoToAboutLiam: () => void;
   onGoToPractice: () => void;
+  onGoToTaTheory: () => void;
   onGoToLivePacModel: () => void;
   onGoToLiveDramaTriangle: () => void;
+  onGoToLifeScripts?: () => void;
   onSwitchToPac3D: () => void;
   onGoToContact: () => void;
 }
@@ -34,8 +36,10 @@ export const DramaTriangle3DPreviewPage: React.FC<DramaTriangle3DPreviewPageProp
   onBackToLanding,
   onGoToAboutLiam,
   onGoToPractice,
+  onGoToTaTheory,
   onGoToLivePacModel,
   onGoToLiveDramaTriangle,
+  onGoToLifeScripts,
   onSwitchToPac3D,
   onGoToContact,
 }) => {
@@ -86,8 +90,10 @@ export const DramaTriangle3DPreviewPage: React.FC<DramaTriangle3DPreviewPageProp
           onBrandClick={onBackToLanding}
           onGoToAbout={onGoToAboutLiam}
           onGoToPractice={onGoToPractice}
+          onGoToTaTheory={onGoToTaTheory}
           onGoToPacModel={onGoToLivePacModel}
           onGoToDramaTriangle={onGoToLiveDramaTriangle}
+          onGoToLifeScripts={onGoToLifeScripts}
           onGoToContact={onGoToContact}
         />
       </div>

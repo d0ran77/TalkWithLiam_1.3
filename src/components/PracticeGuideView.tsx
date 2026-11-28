@@ -23,8 +23,10 @@ interface PracticeGuideViewProps {
   onSectionChange: (index: number, source: 'scroll' | 'nav') => void;
   onBackToLanding: () => void;
   onGoToAbout: () => void;
+  onGoToTaTheory: () => void;
   onGoToPacModel: () => void;
   onGoToDramaTriangle: () => void;
+  onGoToLifeScripts?: () => void;
   onCopyEmail: () => void;
   copiedEmail: boolean;
   onOpenPrivacy: () => void;
@@ -106,8 +108,10 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
   onSectionChange,
   onBackToLanding,
   onGoToAbout,
+  onGoToTaTheory,
   onGoToPacModel,
   onGoToDramaTriangle,
+  onGoToLifeScripts,
   onCopyEmail,
   copiedEmail,
   onOpenPrivacy,
@@ -421,8 +425,10 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
             onBrandClick={onBackToLanding}
             onGoToAbout={onGoToAbout}
             onGoToPractice={() => scrollToSection(0)}
+            onGoToTaTheory={onGoToTaTheory}
             onGoToPacModel={onGoToPacModel}
             onGoToDramaTriangle={onGoToDramaTriangle}
+            onGoToLifeScripts={onGoToLifeScripts}
             onGoToContact={() => scrollToSection(4)}
           />
         </div>

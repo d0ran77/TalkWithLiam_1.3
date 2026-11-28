@@ -32,7 +32,9 @@ export interface DramaTrianglePageProps {
   onBackToLanding?: () => void;
   onGoToAboutLiam?: () => void;
   onGoToPractice?: () => void;
+  onGoToTaTheory?: () => void;
   onGoToPacModel?: () => void;
+  onGoToLifeScripts?: () => void;
   onGoToFees?: () => void;
   onGoToContact?: () => void;
 }
@@ -41,7 +43,9 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
   onBackToLanding,
   onGoToAboutLiam,
   onGoToPractice,
+  onGoToTaTheory,
   onGoToPacModel,
+  onGoToLifeScripts,
   onGoToFees,
   onGoToContact,
 }) => {
@@ -212,8 +216,10 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
             onBrandClick={() => onBackToLanding?.()}
             onGoToAbout={() => onGoToAboutLiam?.()}
             onGoToPractice={() => onGoToPractice?.()}
+            onGoToTaTheory={() => onGoToTaTheory?.()}
             onGoToPacModel={() => onGoToPacModel?.()}
             onGoToDramaTriangle={() => {}}
+            onGoToLifeScripts={onGoToLifeScripts}
             onGoToContact={() => onGoToContact?.()}
           />
         </div>
@@ -224,7 +230,19 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-[#71717A]">
               <span>KARPMAN &amp; CHOY</span>
               <span aria-hidden="true">·</span>
-              <span>TRANSACTIONAL ANALYSIS</span>
+              <a
+                href="/ta-theory"
+                onClick={(e) => {
+                  if (onGoToTaTheory && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    playSoftThump('pill');
+                    onGoToTaTheory();
+                  }
+                }}
+                className="hover:text-[#18181B] hover:underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] rounded-xs"
+              >
+                TRANSACTIONAL ANALYSIS
+              </a>
             </div>
 
             <h1 className="text-[30px] sm:text-[40px] lg:text-[46px] font-medium tracking-tight leading-[1.1] text-[#18181B] text-balance">

@@ -19,7 +19,9 @@ interface PacModelPageProps {
   onBackToLanding: () => void;
   onNavigateToSlides: (slideIndex?: number) => void;
   onGoToAboutLiam: () => void;
+  onGoToTaTheory?: () => void;
   onGoToDramaTriangle?: () => void;
+  onGoToLifeScripts?: () => void;
   onGoToFees?: () => void;
   onGoToContact: () => void;
 }
@@ -28,7 +30,9 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
   onBackToLanding,
   onNavigateToSlides,
   onGoToAboutLiam,
+  onGoToTaTheory,
   onGoToDramaTriangle,
+  onGoToLifeScripts,
   onGoToFees,
   onGoToContact,
 }) => {
@@ -79,8 +83,10 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
             onBrandClick={onBackToLanding}
             onGoToAbout={onGoToAboutLiam}
             onGoToPractice={() => onNavigateToSlides(0)}
+            onGoToTaTheory={() => onGoToTaTheory?.()}
             onGoToPacModel={() => {}}
             onGoToDramaTriangle={() => onGoToDramaTriangle?.()}
+            onGoToLifeScripts={onGoToLifeScripts}
             onGoToContact={onGoToContact}
           />
         </div>
@@ -89,7 +95,19 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
           {/* Header Section */}
           <section className="max-w-2xl space-y-3.5 sm:space-y-4">
             <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#71717A] font-medium">
-              TRANSACTIONAL ANALYSIS
+              <a
+                href="/ta-theory"
+                onClick={(e) => {
+                  if (onGoToTaTheory && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    playSoftThump('default');
+                    onGoToTaTheory();
+                  }
+                }}
+                className="hover:text-[#18181B] hover:underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 rounded-xs"
+              >
+                TRANSACTIONAL ANALYSIS
+              </a>
             </p>
             <h1 className="text-[30px] sm:text-[42px] lg:text-[48px] font-medium tracking-tight leading-[1.1] text-[#18181B] text-balance">
               Making sense of the noise.

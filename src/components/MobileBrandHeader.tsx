@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, BookOpen, MessageCircle, X, Mail, Youtube, Triangle } from 'lucide-react';
+import { User, BookOpen, MessageCircle, X, Mail, Youtube, Triangle, BookText, Waves } from 'lucide-react';
 import { PRACTICAL_DETAILS } from '../data/content.ts';
 import { playSoftThump } from '../utils/sound.ts';
 
@@ -34,12 +34,14 @@ const PacStackIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
 );
 
 export interface MobileBrandHeaderProps {
-  activeView: 'about' | 'practice' | 'pac-model' | 'drama-triangle';
+  activeView: 'about' | 'practice' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts';
   onBrandClick: () => void;
   onGoToAbout: () => void;
   onGoToPractice: () => void;
+  onGoToTaTheory: () => void;
   onGoToPacModel: () => void;
   onGoToDramaTriangle: () => void;
+  onGoToLifeScripts?: () => void;
   onGoToContact: () => void;
   headingAs?: 'h1' | 'span';
   className?: string;
@@ -50,8 +52,10 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
   onBrandClick,
   onGoToAbout,
   onGoToPractice,
+  onGoToTaTheory,
   onGoToPacModel,
   onGoToDramaTriangle,
+  onGoToLifeScripts,
   onGoToContact,
   headingAs = 'span',
   className = '',
@@ -62,7 +66,11 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
 
   const isAboutActive = activeView === 'about';
   const isPracticeActive = activeView === 'practice';
-  const isTheoryActive = activeView === 'pac-model' || activeView === 'drama-triangle';
+  const isTheoryActive =
+    activeView === 'ta-theory' ||
+    activeView === 'pac-model' ||
+    activeView === 'drama-triangle' ||
+    activeView === 'life-scripts';
 
   useEffect(() => {
     if (!isTheoryOpen && !isSocialOpen) return;
@@ -276,6 +284,26 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
               className="absolute top-full mt-2 left-1/2 -translate-x-1/2 flex flex-row flex-wrap justify-center items-center gap-1 sm:gap-1.5 p-1.5 max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/85 bg-gradient-to-b from-white/90 via-white/75 to-[#FAF9F5]/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_10px_28px_-4px_rgba(24,24,27,0.14),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50"
             >
               <motion.a
+                href="/ta-theory"
+                whileTap={{ scale: 0.96 }}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    setIsTheoryOpen(false);
+                    onGoToTaTheory();
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  activeView === 'ta-theory'
+                    ? 'bg-[#18181B] text-[#FAF9F5]'
+                    : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+                }`}
+              >
+                <BookText className="w-3.5 h-3.5 shrink-0" />
+                <span>What is TA?</span>
+              </motion.a>
+
+              <motion.a
                 href="/pac-model"
                 whileTap={{ scale: 0.96 }}
                 onClick={(e) => {
@@ -314,6 +342,28 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                 <Triangle className="w-3.5 h-3.5 shrink-0" />
                 <span>The Drama Triangle</span>
               </motion.a>
+
+              {onGoToLifeScripts && (
+                <motion.a
+                  href="/life-scripts"
+                  whileTap={{ scale: 0.96 }}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      setIsTheoryOpen(false);
+                      onGoToLifeScripts();
+                    }
+                  }}
+                  className={`px-3 py-1.5 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    activeView === 'life-scripts'
+                      ? 'bg-[#18181B] text-[#FAF9F5]'
+                      : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+                  }`}
+                >
+                  <Waves className="w-3.5 h-3.5 shrink-0" />
+                  <span>Life Scripts &amp; Drivers</span>
+                </motion.a>
+              )}
             </motion.nav>
           )}
         </AnimatePresence>

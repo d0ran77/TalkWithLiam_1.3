@@ -108,6 +108,16 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
       'Grounded, direct, and relational counselling for individuals in Willerby, Hull, and online for £30 per 50-minute session.',
   },
   {
+    route: 'ta-theory',
+    breadcrumbLabel: 'TA Theory',
+    title: 'Transactional Analysis (TA) Theory Guides | Talk With Liam',
+    description:
+      "Plain-English introduction to Transactional Analysis (TA) in therapy, core beliefs like I'm OK, You're OK, and interactive guides to the PAC Model, Drama Triangle, and Life Scripts.",
+    heading: 'Transactional Analysis (TA) Theory',
+    summary:
+      'A plain-English overview of what Transactional Analysis does in therapy, followed by interactive guides to the PAC Model, the Drama and Winner Triangles, and Life Scripts, Drivers and Injunctions.',
+  },
+  {
     route: 'pac-model',
     breadcrumbLabel: 'The PAC Model',
     title: 'The PAC Model: Transactional Analysis | Talk with Liam',
@@ -126,6 +136,16 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
     heading: 'The Drama Triangle',
     summary:
       'How we get stuck in repeating arguments and how to step off the loop: an interactive Transactional Analysis guide by Liam Doran.',
+  },
+  {
+    route: 'life-scripts',
+    breadcrumbLabel: 'Life Scripts & Drivers',
+    title: 'Life Scripts, Drivers & Injunctions | Talk With Liam',
+    description:
+      "Explore Adrienne Lee's Drowning Person diagram, Taibi Kahler's 5 TA Drivers, Bob and Mary Goulding's 12 Injunctions, and the Adult Permissions that soften them.",
+    heading: 'Life Scripts, Drivers & Injunctions',
+    summary:
+      "Interactive Transactional Analysis guide to Adrienne Lee's Drowning Person metaphor, the 5 Counter-Script Drivers, the 12 classic Goulding Injunctions, and Adult Permission.",
   },
   {
     route: 'free-child',

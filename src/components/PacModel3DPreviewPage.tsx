@@ -19,8 +19,10 @@ interface PacModel3DPreviewPageProps {
   onBackToLanding: () => void;
   onGoToAboutLiam: () => void;
   onGoToPractice: () => void;
+  onGoToTaTheory: () => void;
   onGoToLivePacModel: () => void;
   onGoToLiveDramaTriangle: () => void;
+  onGoToLifeScripts?: () => void;
   onSwitchToTriangle3D: () => void;
   onGoToContact: () => void;
 }
@@ -29,8 +31,10 @@ export const PacModel3DPreviewPage: React.FC<PacModel3DPreviewPageProps> = ({
   onBackToLanding,
   onGoToAboutLiam,
   onGoToPractice,
+  onGoToTaTheory,
   onGoToLivePacModel,
   onGoToLiveDramaTriangle,
+  onGoToLifeScripts,
   onSwitchToTriangle3D,
   onGoToContact,
 }) => {
@@ -83,8 +87,10 @@ export const PacModel3DPreviewPage: React.FC<PacModel3DPreviewPageProps> = ({
           onBrandClick={onBackToLanding}
           onGoToAbout={onGoToAboutLiam}
           onGoToPractice={onGoToPractice}
+          onGoToTaTheory={onGoToTaTheory}
           onGoToPacModel={onGoToLivePacModel}
           onGoToDramaTriangle={onGoToLiveDramaTriangle}
+          onGoToLifeScripts={onGoToLifeScripts}
           onGoToContact={onGoToContact}
         />
       </div>

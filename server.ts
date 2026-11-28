@@ -608,8 +608,10 @@ async function startServer() {
       'contact',
       'faq',
       'slides',
+      'ta-theory',
       'pac-model',
       'drama-triangle',
+      'life-scripts',
       'free-child',
     ];
     for (const route of routeHtmlPages) {

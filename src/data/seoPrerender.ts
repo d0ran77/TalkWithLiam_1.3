@@ -19,6 +19,17 @@ import {
   WINNER_ROLES,
   DRAMA_SCENARIOS,
 } from './dramaTriangle.ts';
+import {
+  TA_THEORY_INTRO,
+  TA_CORE_BELIEFS,
+  TA_THEORY_GUIDES,
+} from './taTheory.ts';
+import {
+  LIFE_SCRIPTS_INTRO,
+  TA_DRIVERS,
+  TA_INJUNCTIONS,
+  HOW_THEY_WORK_TOGETHER,
+} from './lifeScripts.ts';
 import { PHOTOS } from './photos.ts';
 import { PUBLIC_ROUTE_PAGES, SITE_BASE_URL, getSeoMetaForRoute } from './seoRoutes.ts';
 
@@ -276,6 +287,38 @@ function renderSlidesOverviewBody(): string {
   `;
 }
 
+function renderTaTheoryBody(): string {
+  return `
+    <article>
+      <section>
+        <h2>${escapeHtml(TA_THEORY_INTRO.headline)}</h2>
+        <p>${escapeHtml(TA_THEORY_INTRO.lede)}</p>
+        ${TA_THEORY_INTRO.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+      </section>
+      <section>
+        <h2>Three ideas that sit underneath the work</h2>
+        ${TA_CORE_BELIEFS.map(
+          (belief) =>
+            `<article><h3>${escapeHtml(belief.index)}. ${escapeHtml(belief.title)}</h3><p>${escapeHtml(belief.description)}</p></article>`,
+        ).join('')}
+      </section>
+      <section>
+        <h2>Interactive TA Guides</h2>
+        <ul>
+          ${TA_THEORY_GUIDES.map(
+            (guide) =>
+              `<li><a href="${escapeHtml(guide.href)}"><strong>${escapeHtml(guide.title)}</strong></a>: ${escapeHtml(guide.description)}</li>`,
+          ).join('')}
+        </ul>
+      </section>
+      <section>
+        <h2>Exploring These Patterns in Therapy</h2>
+        <p>If you would like space to explore how these patterns show up for you, you can look through <a href="/fees">fees and practicalities</a> or arrange a <a href="/contact">free initial consultation</a> in Willerby or online.</p>
+      </section>
+    </article>
+  `;
+}
+
 function renderPacModelBody(): string {
   return `
     <article>
@@ -399,6 +442,53 @@ function renderDramaTriangleBody(): string {
   `;
 }
 
+function renderLifeScriptsBody(): string {
+  return `
+    <article>
+      <section>
+        <h2>${escapeHtml(LIFE_SCRIPTS_INTRO.subtitle)}</h2>
+        ${LIFE_SCRIPTS_INTRO.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+      </section>
+      <section>
+        <h2>The 5 TA Drivers (&ldquo;Do&rdquo; Rules / Counter-Injunctions)</h2>
+        ${TA_DRIVERS.map(
+          (driver) => `
+            <article>
+              <h3>${escapeHtml(driver.index)}. ${escapeHtml(driver.label)}</h3>
+              <p><strong>Internal rule:</strong> &ldquo;${escapeHtml(driver.internalRule)}&rdquo;</p>
+              <p><strong>Relational cost:</strong> ${escapeHtml(driver.relationalCost)}</p>
+              <p><strong>Adult permission:</strong> &ldquo;${escapeHtml(driver.adultPermission)}&rdquo;</p>
+            </article>
+          `,
+        ).join('')}
+      </section>
+      <section>
+        <h2>The 12 Classic Injunctions (&ldquo;Don&rsquo;t&rdquo; Messages, Bob &amp; Mary Goulding)</h2>
+        ${TA_INJUNCTIONS.map(
+          (inj) => `
+            <article>
+              <h3>${escapeHtml(inj.index)}. ${escapeHtml(inj.label)} (${escapeHtml(inj.subtitle)})</h3>
+              <p><strong>Unspoken message:</strong> ${escapeHtml(inj.unspokenMessage)}</p>
+              <p><strong>Adult impact:</strong> ${escapeHtml(inj.adultImpact)}</p>
+              <p><strong>Adult permission:</strong> &ldquo;${escapeHtml(inj.adultPermission)}&rdquo;</p>
+            </article>
+          `,
+        ).join('')}
+      </section>
+      <section>
+        <h2>How They Work Together &amp; How They Change</h2>
+        ${HOW_THEY_WORK_TOGETHER.map(
+          (item) => `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></article>`,
+        ).join('')}
+      </section>
+      <section>
+        <h2>Exploring Life Scripts in Therapy</h2>
+        <p>Noticing which rules keep you exhausted is already the first step off autopilot. You can read through <a href="/fees">fees and practicalities</a> or arrange a <a href="/contact">free initial consultation</a> in Willerby or online.</p>
+      </section>
+    </article>
+  `;
+}
+
 function renderFreeChildBody(): string {
   return `
     <article>
@@ -452,10 +542,14 @@ export function buildRouteBodyHtml(route: string): string {
       return renderFaqBody();
     case 'slides':
       return renderSlidesOverviewBody();
+    case 'ta-theory':
+      return renderTaTheoryBody();
     case 'pac-model':
       return renderPacModelBody();
     case 'drama-triangle':
       return renderDramaTriangleBody();
+    case 'life-scripts':
+      return renderLifeScriptsBody();
     case 'free-child':
       return renderFreeChildBody();
     default:
@@ -606,6 +700,32 @@ export function buildRouteJsonLd(route: string): string {
     });
   }
 
+  if (route === 'ta-theory') {
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumb,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: meta.title,
+          description: meta.description,
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${SITE_BASE_URL}/#website` },
+          author: { '@id': `${SITE_BASE_URL}/#practitioner` },
+          breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+          hasPart: TA_THEORY_GUIDES.map((guide) => ({
+            '@type': 'Article',
+            name: guide.title,
+            description: guide.description,
+            url: `${SITE_BASE_URL}${guide.href}`,
+          })),
+        },
+      ],
+    });
+  }
+
   if (route === 'pac-model') {
     return JSON.stringify({
       '@context': 'https://schema.org',
@@ -691,6 +811,51 @@ export function buildRouteJsonLd(route: string): string {
             name: role.name,
             description: `${role.looksLike} ${role.hiddenCost}`,
           })),
+        },
+      ],
+    });
+  }
+
+  if (route === 'life-scripts') {
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumb,
+        {
+          '@type': 'Article',
+          '@id': `${pageUrl}#article`,
+          headline: 'Life Scripts, Drivers & Injunctions (Transactional Analysis)',
+          description:
+            "Interactive guide to Adrienne Lee's Drowning Person diagram, Taibi Kahler and Hedges Capers' 5 TA Drivers, Bob and Mary Goulding's 12 Injunctions, and Adult Permission.",
+          educationalUse: 'Psychoeducation',
+          about: [
+            'Transactional Analysis',
+            'TA Drivers',
+            'Goulding Injunctions',
+            'Adrienne Lee Drowning Person Diagram',
+            'Life Scripts and Redecision Therapy',
+          ],
+          author: { '@id': `${SITE_BASE_URL}/#practitioner` },
+          publisher: { '@id': `${SITE_BASE_URL}/#business` },
+          mainEntityOfPage: pageUrl,
+          inLanguage: 'en-GB',
+        },
+        {
+          '@type': 'DefinedTermSet',
+          '@id': `${pageUrl}#terms`,
+          name: 'Transactional Analysis Drivers and Injunctions',
+          hasDefinedTerm: [
+            ...TA_DRIVERS.map((driver) => ({
+              '@type': 'DefinedTerm',
+              name: `${driver.label} (TA Driver)`,
+              description: `${driver.internalRule} ${driver.adultPermission}`,
+            })),
+            ...TA_INJUNCTIONS.map((inj) => ({
+              '@type': 'DefinedTerm',
+              name: `${inj.label} (TA Injunction)`,
+              description: `${inj.unspokenMessage} ${inj.adultPermission}`,
+            })),
+          ],
         },
       ],
     });
