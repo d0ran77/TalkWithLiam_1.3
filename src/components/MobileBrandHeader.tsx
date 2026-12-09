@@ -281,7 +281,7 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute top-full mt-2 left-1/2 -translate-x-1/2 grid grid-cols-2 gap-1 p-2 w-[280px] sm:w-[300px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/85 bg-gradient-to-b from-white/90 via-white/75 to-[#FAF9F5]/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_10px_28px_-4px_rgba(24,24,27,0.14),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50"
+              className="absolute top-full mt-2 left-1/2 -translate-x-1/2 grid grid-cols-2 gap-1 p-2 w-[280px] sm:w-[300px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5] border border-stone-300/90 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] z-50"
             >
               <motion.a
                 href="/ta-theory"
@@ -400,7 +400,7 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute top-full mt-2 left-1/2 -translate-x-1/2 grid grid-cols-2 gap-1 p-2 w-[264px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/85 bg-gradient-to-b from-white/90 via-white/75 to-[#FAF9F5]/70 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_10px_28px_-4px_rgba(24,24,27,0.14),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50"
+              className="absolute top-full mt-2 left-1/2 -translate-x-1/2 grid grid-cols-2 gap-1 p-2 w-[264px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5] border border-stone-300/90 ring-1 ring-[#18181B]/[0.08] rounded-2xl shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] z-50"
             >
               <motion.button
                 type="button"

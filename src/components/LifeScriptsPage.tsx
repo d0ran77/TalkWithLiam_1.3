@@ -98,7 +98,7 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
       {/* Scrollable Main Canvas */}
       <div className="flex-1 w-full min-h-0 overflow-y-auto custom-scrollbar">
         {/* Uniform Mobile Header (< lg): Identical to About, Practice, TA Theory, PAC & Drama Triangle */}
-        <div className="lg:hidden px-3 pt-1 pb-2 border-b border-[#E4E4E7]/80 bg-transparent">
+        <div className="lg:hidden px-3 pt-1 pb-2 border-b border-[#E4E4E7]/80 bg-transparent relative z-50">
           <MobileBrandHeader
             activeView="life-scripts"
             onBrandClick={() => onBackToLanding?.()}

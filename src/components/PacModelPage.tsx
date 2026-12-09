@@ -77,7 +77,7 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
       {/* Scrollable Main Canvas */}
       <div className="flex-1 w-full min-h-0 overflow-y-auto custom-scrollbar">
         {/* Uniform Mobile Header (< lg): Identical to About Me */}
-        <div className="lg:hidden px-3 pt-1 pb-2 border-b border-stone-200/70 bg-transparent">
+        <div className="lg:hidden px-3 pt-1 pb-2 border-b border-stone-200/70 bg-transparent relative z-50">
           <MobileBrandHeader
             activeView="pac-model"
             onBrandClick={onBackToLanding}

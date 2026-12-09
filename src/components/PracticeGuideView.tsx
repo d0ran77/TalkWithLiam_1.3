@@ -438,7 +438,7 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
         {/* Sticky Chapter Anchor Tabs (and mobile horizontal progress bar) */}
         <header
           ref={stickyHeaderRef}
-          className="sticky top-0 z-30 bg-[#FAF9F5]/82 border-b border-stone-900/[0.07]"
+          className="sticky top-0 z-30 bg-[#FAF9F5] lg:bg-[#FAF9F5]/82 border-b border-stone-900/[0.07]"
         >
           {/* Quiet Horizontal Anchor Tabs (single-line interactive 01-06 strip on mobile & desktop) */}
           <nav
@@ -522,7 +522,7 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
                 transition={{ duration: 0.18, ease: 'easeOut' }}
                 className={`practice-chapter-jump-trigger absolute top-full mt-2 ${
                   align === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-0'
-                } w-[256px] sm:w-[292px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/95 backdrop-blur-2xl border border-stone-200/90 ring-1 ring-[#18181B]/[0.07] rounded-2xl shadow-[0_14px_36px_-6px_rgba(24,24,27,0.16)] p-1.5 z-50 text-left`}
+                } w-[256px] sm:w-[292px] max-w-[calc(100vw-2rem)] bg-[#FAF9F5] lg:bg-[#FAF9F5]/95 lg:backdrop-blur-2xl border border-stone-300/90 lg:border-stone-200/90 ring-1 ring-[#18181B]/[0.07] rounded-2xl shadow-[0_14px_36px_-6px_rgba(24,24,27,0.22)] lg:shadow-[0_14px_36px_-6px_rgba(24,24,27,0.16)] p-1.5 z-50 text-left`}
                 role="menu"
                 aria-label="Jump to practice chapter"
               >

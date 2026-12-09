@@ -94,7 +94,7 @@ export const TaTheoryPage: React.FC<TaTheoryPageProps> = ({
       {/* Scrollable Main Canvas */}
       <div className="flex-1 w-full min-h-0 overflow-y-auto custom-scrollbar">
         {/* Uniform Mobile Header (< lg): Exact same style as About, Practice, PAC & Drama Triangle */}
-        <div className="lg:hidden px-3 pt-1 pb-2 border-b border-stone-200/70 bg-transparent">
+        <div className="lg:hidden px-3 pt-1 pb-2 border-b border-stone-200/70 bg-transparent relative z-50">
           <MobileBrandHeader
             activeView="ta-theory"
             onBrandClick={onBackToLanding}

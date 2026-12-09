@@ -52,7 +52,7 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
     <div
       ref={containerRef}
       id="floating-connect-speed-dial"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-auto"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 lg:z-40 flex flex-col items-end gap-2.5 pointer-events-auto"
     >
       <AnimatePresence>
         {isOpen && (
@@ -64,7 +64,7 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-stretch gap-1 p-1.5 min-w-[152px] rounded-2xl bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)]"
+            className="flex flex-col items-stretch gap-1 p-1.5 min-w-[152px] rounded-2xl bg-[#FAF9F5] border border-stone-300/90 shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] lg:bg-[#FAF9F5]/60 lg:bg-gradient-to-b lg:from-white/75 lg:via-white/55 lg:to-[#FAF9F5]/45 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:border-white/80 ring-1 ring-[#18181B]/[0.08] lg:shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)]"
           >
             {/* 1. WhatsApp (monochrome charcoal & glass) */}
             <a
@@ -123,7 +123,7 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.96 }}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2 h-11 px-4 sm:px-5 rounded-full bg-[#18181B]/75 bg-gradient-to-b from-[#27272A]/80 to-[#18181B]/72 backdrop-blur-2xl backdrop-saturate-150 border border-white/30 ring-1 ring-[#18181B]/25 text-[#FAF9F5] shadow-[0_10px_24px_-4px_rgba(24,24,27,0.22),0_4px_10px_-2px_rgba(24,24,27,0.12),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:from-[#27272A]/85 hover:to-[#18181B]/80 transition-all cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+        className="flex items-center gap-2 h-11 px-4 sm:px-5 rounded-full bg-[#18181B] border border-stone-700/80 lg:bg-[#18181B]/75 lg:bg-gradient-to-b lg:from-[#27272A]/80 lg:to-[#18181B]/72 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:border-white/30 ring-1 ring-[#18181B]/25 text-[#FAF9F5] shadow-[0_10px_24px_-4px_rgba(24,24,27,0.28),0_4px_10px_-2px_rgba(24,24,27,0.16)] lg:shadow-[0_10px_24px_-4px_rgba(24,24,27,0.22),0_4px_10px_-2px_rgba(24,24,27,0.12),inset_0_1px_1px_rgba(255,255,255,0.3)] hover:bg-[#27272A] lg:hover:from-[#27272A]/85 lg:hover:to-[#18181B]/80 transition-all cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
       >
         <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.18em] font-medium">
           CONNECT

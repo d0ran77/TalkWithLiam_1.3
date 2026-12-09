@@ -714,7 +714,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.95 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className={`${positionClassName} grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[280px] sm:w-[310px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-40`}
+            className={`${positionClassName} grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[280px] sm:w-[310px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5] border border-stone-300/90 shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] lg:bg-[#FAF9F5]/60 lg:bg-gradient-to-b lg:from-white/75 lg:via-white/55 lg:to-[#FAF9F5]/45 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full lg:shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50 lg:z-40`}
           >
             {theoryItems.map(({ label, mobileLabel, path, mode, Icon }) => {
               const isActive = viewMode === mode;
@@ -784,7 +784,7 @@ export default function App() {
               <AmbientNegativeSpaceWords />
 
               {/* Main Content Area (Brand Block on left, negative space on right) */}
-              <div className="w-full flex-1 flex flex-col items-center justify-start sm:justify-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left relative min-h-0 py-1 sm:py-3 lg:pb-8 xl:pb-12 z-20">
+              <div className="w-full flex-1 flex flex-col items-center justify-start sm:justify-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left relative min-h-0 py-1 sm:py-3 lg:pb-8 xl:pb-12 z-30">
                 {/* Brand & Hero Toolbar Block */}
                 <div
                   id="minimal-hero-brand-block"
@@ -924,7 +924,7 @@ export default function App() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.95 }}
                         transition={{ duration: 0.18, ease: 'easeOut' }}
-                        className="absolute top-full mt-2.5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[280px] sm:w-[310px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-40"
+                        className="absolute top-full mt-2.5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[280px] sm:w-[310px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5] border border-stone-300/90 shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] lg:bg-[#FAF9F5]/60 lg:bg-gradient-to-b lg:from-white/75 lg:via-white/55 lg:to-[#FAF9F5]/45 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full lg:shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50 lg:z-40"
                       >
                         {[
                           { label: 'How We Work', mobileLabel: 'How We Work', path: '/how-we-work', slideIdx: 0, Icon: BookOpen },
@@ -1104,7 +1104,7 @@ export default function App() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.95 }}
                         transition={{ duration: 0.18, ease: 'easeOut' }}
-                        className="absolute top-full mt-2.5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[264px] sm:w-[290px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5]/60 bg-gradient-to-b from-white/75 via-white/55 to-[#FAF9F5]/45 backdrop-blur-2xl backdrop-saturate-150 border border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-40"
+                        className="absolute top-full mt-2.5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[264px] sm:w-[290px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5] border border-stone-300/90 shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] lg:bg-[#FAF9F5]/60 lg:bg-gradient-to-b lg:from-white/75 lg:via-white/55 lg:to-[#FAF9F5]/45 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full lg:shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50 lg:z-40"
                       >
                         {/* Email link / contact form trigger */}
                         <div className="relative group/tooltip flex flex-col lg:items-center w-full lg:w-auto">
@@ -1242,7 +1242,7 @@ export default function App() {
             </div>
 
             {/* In-flow non-sticky footer for minimal view - normal flex flow, never absolute */}
-            <div className="w-full shrink-0 mt-auto pt-3 lg:pt-4 pb-1 sm:pb-2 flex justify-center z-20">
+            <div className="w-full shrink-0 mt-auto pt-3 lg:pt-4 pb-1 sm:pb-2 flex justify-center z-10">
               <Footer
                 onOpenPrivacy={() => setIsPrivacyOpen(true)}
                 onOpenHelpline={() => setIsHelplineOpen(true)}
@@ -1923,7 +1923,7 @@ export default function App() {
               >
                 <div
                   id="pac-model-stage-frame"
-                  className="w-full h-full lg:max-w-[1600px] lg:max-h-[1100px] rounded-2xl lg:rounded-3xl border border-white/90 bg-white/62 backdrop-blur-2xl backdrop-saturate-150 ring-1 ring-[#18181B]/[0.06] shadow-[0_18px_48px_-14px_rgba(24,24,27,0.10),0_6px_18px_-6px_rgba(24,24,27,0.05),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_0_28px_rgba(255,255,255,0.4)] flex flex-col overflow-hidden relative select-text"
+                  className="w-full h-full lg:max-w-[1600px] lg:max-h-[1100px] rounded-2xl lg:rounded-3xl border border-stone-200/80 bg-[#FAF9F5] shadow-sm lg:border-white/90 lg:bg-white/62 lg:backdrop-blur-2xl lg:backdrop-saturate-150 ring-1 ring-[#18181B]/[0.06] lg:shadow-[0_18px_48px_-14px_rgba(24,24,27,0.10),0_6px_18px_-6px_rgba(24,24,27,0.05),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_0_28px_rgba(255,255,255,0.4)] flex flex-col overflow-hidden relative select-text"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div

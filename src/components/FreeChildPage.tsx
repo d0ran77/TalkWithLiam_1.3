@@ -73,7 +73,7 @@ export const FreeChildPage: React.FC<FreeChildPageProps> = ({
       className="w-full flex-1 h-full min-h-0 flex flex-col relative overflow-hidden bg-[#FAF9F5] select-text"
     >
       {/* Top Editorial Navigation Bar */}
-      <header className="shrink-0 border-b border-stone-200/80 px-4 sm:px-8 py-3 bg-[#FAF9F5]/90 backdrop-blur-md z-20 flex items-center justify-between gap-4">
+      <header className="shrink-0 border-b border-stone-200/80 px-4 sm:px-8 py-3 bg-[#FAF9F5] lg:bg-[#FAF9F5]/90 lg:backdrop-blur-md z-30 lg:z-20 flex items-center justify-between gap-4">
         {/* Left: Return Brand Button */}
         <button
           onClick={onBackToLanding}
@@ -123,7 +123,7 @@ export const FreeChildPage: React.FC<FreeChildPageProps> = ({
             </button>
 
             {isTheoryMenuOpen && (
-              <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-white/80 ring-1 ring-[#18181B]/[0.08] bg-[#FAF9F5]/75 bg-gradient-to-b from-white/85 via-white/65 to-[#FAF9F5]/55 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] p-1.5 z-40 flex flex-col gap-1">
+              <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-stone-300/90 bg-[#FAF9F5] shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] lg:border-white/80 ring-1 ring-[#18181B]/[0.08] lg:bg-[#FAF9F5]/75 lg:bg-gradient-to-b lg:from-white/85 lg:via-white/65 lg:to-[#FAF9F5]/55 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] p-1.5 z-50 lg:z-40 flex flex-col gap-1">
                 <button
                   type="button"
                   onClick={() => {
