@@ -33,6 +33,7 @@ interface PracticeGuideViewProps {
   onOpenHelpline: () => void;
   onOpenLocation: () => void;
   onOpenOverview: () => void;
+  onOpenTrialLab?: () => void;
 }
 
 interface PracticeSectionConfig {
@@ -118,6 +119,7 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
   onOpenHelpline,
   onOpenLocation,
   onOpenOverview,
+  onOpenTrialLab,
 }) => {
   const [openChapterMenuKey, setOpenChapterMenuKey] = useState<string | null>(null);
 
@@ -735,6 +737,7 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
                 onOpenHelpline={onOpenHelpline}
                 onOpenLocation={onOpenLocation}
                 onOpenOverview={onOpenOverview}
+                onOpenTrialLab={onOpenTrialLab}
               />
             </div>
           </div>

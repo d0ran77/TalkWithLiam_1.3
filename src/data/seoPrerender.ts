@@ -306,14 +306,16 @@ function renderTaTheoryBody(): string {
         <h2>Interactive TA Guides</h2>
         <ul>
           ${TA_THEORY_GUIDES.map(
-            (guide) =>
-              `<li><a href="${escapeHtml(guide.href)}"><strong>${escapeHtml(guide.title)}</strong></a>: ${escapeHtml(guide.description)}</li>`,
+            (guide) => {
+              const guideHref = guide.href.endsWith('/') ? guide.href : `${guide.href}/`;
+              return `<li><a href="${escapeHtml(guideHref)}"><strong>${escapeHtml(guide.title)}</strong></a>: ${escapeHtml(guide.description)}</li>`;
+            },
           ).join('')}
         </ul>
       </section>
       <section>
         <h2>Exploring These Patterns in Therapy</h2>
-        <p>If you would like space to explore how these patterns show up for you, you can look through <a href="/fees">fees and practicalities</a> or arrange a <a href="/contact">free initial consultation</a> in Willerby or online.</p>
+        <p>If you would like space to explore how these patterns show up for you, you can look through <a href="/fees/">fees and practicalities</a> or arrange a <a href="/contact/">free initial consultation</a> in Willerby or online.</p>
       </section>
     </article>
   `;
@@ -356,7 +358,7 @@ function renderPacModelBody(): string {
       </section>
       <section>
         <h2>Exploring These Patterns in Therapy</h2>
-        <p>If you recognise some of these patterns in your own life and want space to look at them slowly, you are welcome to <a href="/contact">book a free initial consultation</a> in Willerby or online, or look through <a href="/fees">fees and practicalities</a> in your own time.</p>
+        <p>If you recognise some of these patterns in your own life and want space to look at them slowly, you are welcome to <a href="/contact/">book a free initial consultation</a> in Willerby or online, or look through <a href="/fees/">fees and practicalities</a> in your own time.</p>
       </section>
     </article>
   `;
@@ -436,7 +438,7 @@ function renderDramaTriangleBody(): string {
       </section>
       <section>
         <h2>Working With Relationship Loops in Therapy</h2>
-        <p>Spotting which corner of the triangle you reach for under pressure isn&rsquo;t something you have to untangle alone. If you would like to explore these patterns in your own life, you can read through <a href="/fees">fees and practicalities</a> or arrange a <a href="/contact">free initial consultation</a> in Willerby or online.</p>
+        <p>Spotting which corner of the triangle you reach for under pressure isn&rsquo;t something you have to untangle alone. If you would like to explore these patterns in your own life, you can read through <a href="/fees/">fees and practicalities</a> or arrange a <a href="/contact/">free initial consultation</a> in Willerby or online.</p>
       </section>
     </article>
   `;
@@ -483,7 +485,7 @@ function renderLifeScriptsBody(): string {
       </section>
       <section>
         <h2>Exploring Life Scripts in Therapy</h2>
-        <p>Noticing which rules keep you exhausted is already the first step off autopilot. You can read through <a href="/fees">fees and practicalities</a> or arrange a <a href="/contact">free initial consultation</a> in Willerby or online.</p>
+        <p>Noticing which rules keep you exhausted is already the first step off autopilot. You can read through <a href="/fees/">fees and practicalities</a> or arrange a <a href="/contact/">free initial consultation</a> in Willerby or online.</p>
       </section>
     </article>
   `;
@@ -561,7 +563,7 @@ export function buildRouteFooterNavHtml(): string {
   const links = [
     `<a href="/">Home</a>`,
     ...PUBLIC_ROUTE_PAGES.map(
-      (p) => `<a href="/${escapeHtml(p.route)}">${escapeHtml(p.breadcrumbLabel)}</a>`,
+      (p) => `<a href="/${escapeHtml(p.route)}/">${escapeHtml(p.breadcrumbLabel)}</a>`,
     ),
   ];
   return `<nav aria-label="Site sections" style="margin-top:2rem;padding-top:1rem;border-top:1px solid #e4e4e7">${links.join(' | ')}</nav>`;
@@ -569,7 +571,7 @@ export function buildRouteFooterNavHtml(): string {
 
 export function buildRouteJsonLd(route: string): string {
   const meta = getSeoMetaForRoute(route);
-  const pageUrl = `${SITE_BASE_URL}/${route}`;
+  const pageUrl = `${SITE_BASE_URL}/${route}/`;
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     '@id': `${pageUrl}#breadcrumb`,
@@ -715,12 +717,15 @@ export function buildRouteJsonLd(route: string): string {
           isPartOf: { '@id': `${SITE_BASE_URL}/#website` },
           author: { '@id': `${SITE_BASE_URL}/#practitioner` },
           breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
-          hasPart: TA_THEORY_GUIDES.map((guide) => ({
-            '@type': 'Article',
-            name: guide.title,
-            description: guide.description,
-            url: `${SITE_BASE_URL}${guide.href}`,
-          })),
+          hasPart: TA_THEORY_GUIDES.map((guide) => {
+            const normalizedHref = guide.href.endsWith('/') ? guide.href : `${guide.href}/`;
+            return {
+              '@type': 'Article',
+              name: guide.title,
+              description: guide.description,
+              url: `${SITE_BASE_URL}${normalizedHref}`,
+            };
+          }),
         },
       ],
     });

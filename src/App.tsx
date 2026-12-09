@@ -41,6 +41,7 @@ import { TaTheoryPage } from './components/TaTheoryPage.tsx';
 import { PacModelPage } from './components/PacModelPage.tsx';
 import { DramaTrianglePage } from './components/DramaTrianglePage.tsx';
 import { LifeScriptsPage } from './components/LifeScriptsPage.tsx';
+import { TrialPacDialoguePage } from './components/TrialPacDialoguePage.tsx';
 import { PacModel3DPreviewPage } from './components/PacModel3DPreviewPage.tsx';
 import { DramaTriangle3DPreviewPage } from './components/DramaTriangle3DPreviewPage.tsx';
 import { FloatingConnectSpeedDial } from './components/FloatingConnectSpeedDial.tsx';
@@ -84,12 +85,12 @@ const PacStackIcon = ({ className = 'w-5 h-5' }: { className?: string }) => (
 );
 
 const SLIDE_ROUTE_PATHS = [
-  '/how-we-work',
-  '/approach',
-  '/areas-of-work',
-  '/fees',
-  '/contact',
-  '/faq',
+  '/how-we-work/',
+  '/approach/',
+  '/areas-of-work/',
+  '/fees/',
+  '/contact/',
+  '/faq/',
 ] as const;
 
 function getSlideIndexFromLocation(path: string, hash: string): number | null {
@@ -135,8 +136,8 @@ export default function App() {
   const [sectionJumpRequest, setSectionJumpRequest] = useState<PracticeGuideSectionJump | null>(null);
   const sectionChangeSourceRef = useRef<'scroll' | 'nav'>('nav');
 
-  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', or staged 3D previews
-  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
+  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'trial-pac', or staged 3D previews
+  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -188,6 +189,9 @@ export default function App() {
         ) {
           return 'life-scripts';
         }
+        if (path === '/trial-pac' || hash === '#trial-pac') {
+          return 'trial-pac';
+        }
       }
       const saved = sessionStorage.getItem('talk_with_liam_session_view');
       if (saved === 'practice' || saved === 'carousel' || saved === 'guide-preview') {
@@ -200,6 +204,7 @@ export default function App() {
         saved === 'pac-model' ||
         saved === 'drama-triangle' ||
         saved === 'life-scripts' ||
+        saved === 'trial-pac' ||
         saved === 'pac-model-3d' ||
         saved === 'drama-triangle-3d'
       ) {
@@ -281,6 +286,8 @@ export default function App() {
         hash === '#drivers'
       ) {
         setViewMode('life-scripts');
+      } else if (path === '/trial-pac' || hash === '#trial-pac') {
+        setViewMode('trial-pac');
       } else if (path === '/' && !hash) {
         setViewMode('minimal');
       }
@@ -293,110 +300,57 @@ export default function App() {
     };
   }, []);
 
-  // Synchronize browser address bar with active viewMode and chapter route
+  // Synchronize browser address bar with active viewMode and chapter route (trailing-slash canonicals)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const rawPathname = window.location.pathname;
-    if (rawPathname.length > 1 && rawPathname.endsWith('/')) {
-      const strippedPath = rawPathname.replace(/\/+$/, '') || '/';
-      try {
-        window.history.replaceState(
-          window.history.state,
-          '',
-          `${strippedPath}${window.location.search}${window.location.hash}`
-        );
-      } catch {
-        // ignore
-      }
-    }
-    const currentPath = rawPathname.replace(/\/+$/, '').toLowerCase() || '/';
+    const normalizedPath = rawPathname.replace(/\/+$/, '').toLowerCase() || '/';
     const currentHash = window.location.hash.toLowerCase();
 
+    const syncCanonicalPath = (targetPath: string, stateObj: Record<string, unknown>, hashFallback: string, replace = false) => {
+      if (rawPathname === targetPath && !window.location.hash) return;
+      try {
+        if (replace || normalizedPath === targetPath.replace(/\/+$/, '')) {
+          window.history.replaceState(stateObj, '', `${targetPath}${window.location.search}`);
+        } else {
+          window.history.pushState(stateObj, '', targetPath);
+        }
+      } catch {
+        window.location.hash = hashFallback;
+      }
+    };
+
     if (viewMode === 'portrait') {
-      if (currentPath !== '/about') {
-        try {
-          window.history.pushState({ view: 'portrait' }, '', '/about');
-        } catch {
-          window.location.hash = 'about';
-        }
-      }
+      syncCanonicalPath('/about/', { view: 'portrait' }, 'about');
     } else if (viewMode === 'ta-theory') {
-      if (currentPath !== '/ta-theory') {
-        try {
-          window.history.pushState({ view: 'ta-theory' }, '', '/ta-theory');
-        } catch {
-          window.location.hash = 'ta-theory';
-        }
-      }
+      syncCanonicalPath('/ta-theory/', { view: 'ta-theory' }, 'ta-theory');
     } else if (viewMode === 'pac-model-3d') {
-      if (currentPath !== '/pac-model-3d') {
-        try {
-          window.history.pushState({ view: 'pac-model-3d' }, '', '/pac-model-3d');
-        } catch {
-          window.location.hash = 'pac-model-3d';
-        }
-      }
+      syncCanonicalPath('/pac-model-3d', { view: 'pac-model-3d' }, 'pac-model-3d');
     } else if (viewMode === 'drama-triangle-3d') {
-      if (currentPath !== '/drama-triangle-3d') {
-        try {
-          window.history.pushState({ view: 'drama-triangle-3d' }, '', '/drama-triangle-3d');
-        } catch {
-          window.location.hash = 'drama-triangle-3d';
-        }
-      }
+      syncCanonicalPath('/drama-triangle-3d', { view: 'drama-triangle-3d' }, 'drama-triangle-3d');
     } else if (viewMode === 'pac-model') {
-      if (currentPath !== '/pac-model') {
-        try {
-          window.history.pushState({ view: 'pac-model' }, '', '/pac-model');
-        } catch {
-          window.location.hash = 'pac-model';
-        }
-      }
+      syncCanonicalPath('/pac-model/', { view: 'pac-model' }, 'pac-model');
     } else if (viewMode === 'drama-triangle') {
-      if (currentPath !== '/drama-triangle') {
-        try {
-          window.history.pushState({ view: 'drama-triangle' }, '', '/drama-triangle');
-        } catch {
-          window.location.hash = 'drama-triangle';
-        }
-      }
+      syncCanonicalPath('/drama-triangle/', { view: 'drama-triangle' }, 'drama-triangle');
     } else if (viewMode === 'life-scripts') {
-      if (currentPath !== '/life-scripts') {
-        try {
-          window.history.pushState({ view: 'life-scripts' }, '', '/life-scripts');
-        } catch {
-          window.location.hash = 'life-scripts';
-        }
-      }
+      syncCanonicalPath('/life-scripts/', { view: 'life-scripts' }, 'life-scripts');
+    } else if (viewMode === 'trial-pac') {
+      syncCanonicalPath('/trial-pac', { view: 'trial-pac' }, 'trial-pac');
     } else if (viewMode === 'free-child') {
-      if (currentPath !== '/free-child') {
-        try {
-          window.history.pushState({ view: 'free-child' }, '', '/free-child');
-        } catch {
-          window.location.hash = 'free-child';
-        }
-      }
+      syncCanonicalPath('/free-child/', { view: 'free-child' }, 'free-child');
     } else if (viewMode === 'practice') {
-      const targetSlidePath =
-        currentPath === '/slides' && currentSlideIndex === 0
-          ? '/slides'
-          : SLIDE_ROUTE_PATHS[currentSlideIndex] || '/how-we-work';
-      const shouldReplace = sectionChangeSourceRef.current === 'scroll';
+      const targetSlidePath = SLIDE_ROUTE_PATHS[currentSlideIndex] || '/how-we-work/';
+      const shouldReplace = sectionChangeSourceRef.current === 'scroll' || normalizedPath === '/slides';
       sectionChangeSourceRef.current = 'nav';
-      if (currentPath !== targetSlidePath) {
-        try {
-          if (shouldReplace) {
-            window.history.replaceState({ view: 'practice', slide: currentSlideIndex }, '', targetSlidePath);
-          } else {
-            window.history.pushState({ view: 'practice', slide: currentSlideIndex }, '', targetSlidePath);
-          }
-        } catch {
-          // ignore
-        }
-      }
+      syncCanonicalPath(
+        targetSlidePath,
+        { view: 'practice', slide: currentSlideIndex },
+        targetSlidePath.replace(/^\/|\/$/g, ''),
+        shouldReplace
+      );
     } else if (viewMode === 'minimal') {
       const isNonRootRoute =
-        currentPath !== '/' ||
+        normalizedPath !== '/' ||
         currentHash === '#about' ||
         currentHash === '#slides' ||
         currentHash === '#ta-theory' ||
@@ -409,6 +363,7 @@ export default function App() {
         currentHash === '#winners-triangle' ||
         currentHash === '#life-scripts' ||
         currentHash === '#drivers' ||
+        currentHash === '#trial-pac' ||
         currentHash === '#guide-preview';
       if (isNonRootRoute) {
         try {
@@ -436,16 +391,18 @@ export default function App() {
 
     const meta = getSeoMetaForRoute(routeKey);
 
-    const canonicalUrl = meta.route ? `${SITE_BASE_URL}/${meta.route}` : `${SITE_BASE_URL}/`;
-    document.title = meta.title;
+    const isPrivateTrial = viewMode === 'trial-pac';
+    const canonicalUrl = meta.route ? `${SITE_BASE_URL}/${meta.route}/` : `${SITE_BASE_URL}/`;
+    document.title = isPrivateTrial ? 'Private Trial · PAC Dialogue Lab | Talk with Liam' : meta.title;
 
     const setMetaAttr = (selector: string, attr: 'content' | 'href', value: string) => {
       const el = document.querySelector(selector);
       if (el) el.setAttribute(attr, value);
     };
 
-    const robotsDirective =
-      'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+    const robotsDirective = isPrivateTrial
+      ? 'noindex, nofollow'
+      : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
     setMetaAttr('meta[name="robots"]', 'content', robotsDirective);
     setMetaAttr('meta[name="googlebot"]', 'content', robotsDirective);
@@ -515,12 +472,13 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'pac-model-3d' | 'drama-triangle-3d') => {
+  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
     playSoftThump(
       mode === 'ta-theory' ||
       mode === 'drama-triangle' ||
       mode === 'pac-model' ||
       mode === 'life-scripts' ||
+      mode === 'trial-pac' ||
       mode === 'pac-model-3d' ||
       mode === 'drama-triangle-3d'
         ? 'bright'
@@ -1290,6 +1248,7 @@ export default function App() {
                 onOpenHelpline={() => setIsHelplineOpen(true)}
                 onOpenLocation={() => setIsLocationOpen(true)}
                 onOpenOverview={() => setIsOverviewOpen(true)}
+                onOpenTrialLab={() => handleSelectViewMode('trial-pac')}
               />
             </div>
             </motion.div>
@@ -1346,6 +1305,7 @@ export default function App() {
                       onOpenHelpline={() => setIsHelplineOpen(true)}
                       onOpenLocation={() => setIsLocationOpen(true)}
                       onOpenOverview={() => setIsOverviewOpen(true)}
+                      onOpenTrialLab={() => handleSelectViewMode('trial-pac')}
                     />
                   </div>
                 </div>
@@ -1604,6 +1564,7 @@ export default function App() {
                         onOpenHelpline={() => setIsHelplineOpen(true)}
                         onOpenLocation={() => setIsLocationOpen(true)}
                         onOpenOverview={() => setIsOverviewOpen(true)}
+                        onOpenTrialLab={() => handleSelectViewMode('trial-pac')}
                       />
                     </div>
                   </div>
@@ -1640,6 +1601,21 @@ export default function App() {
                 onGoToPacModel={() => handleSelectViewMode('pac-model')}
                 onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
                 onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                onGoToContact={() => {
+                  goToSlide(contactSlideIndex);
+                }}
+              />
+            </motion.div>
+          ) : viewMode === 'trial-pac' ? (
+            <motion.div
+              key="trial-pac-page-wrapper"
+              initial={PAGE_BREATH_INITIAL}
+              animate={PAGE_BREATH_ANIMATE}
+              exit={PAGE_BREATH_EXIT}
+              className="w-full flex-1 h-full min-h-0 relative overflow-hidden flex flex-col"
+            >
+              <TrialPacDialoguePage
+                onBackToSite={() => handleSelectViewMode('minimal')}
                 onGoToContact={() => {
                   goToSlide(contactSlideIndex);
                 }}
@@ -1935,6 +1911,7 @@ export default function App() {
                     onOpenHelpline={() => setIsHelplineOpen(true)}
                     onOpenLocation={() => setIsLocationOpen(true)}
                     onOpenOverview={() => setIsOverviewOpen(true)}
+                    onOpenTrialLab={() => handleSelectViewMode('trial-pac')}
                   />
                 </div>
               </div>
@@ -1981,6 +1958,7 @@ export default function App() {
                           onOpenHelpline={() => setIsHelplineOpen(true)}
                           onOpenLocation={() => setIsLocationOpen(true)}
                           onOpenOverview={() => setIsOverviewOpen(true)}
+                          onOpenTrialLab={() => handleSelectViewMode('trial-pac')}
                         />
                       ) : viewMode === 'ta-theory' ? (
                         <TaTheoryPage
@@ -2060,8 +2038,8 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Monochrome Floating Connect Speed-Dial (Shown on all subpages except minimal homepage) */}
-      {viewMode !== 'minimal' && (
+      {/* Monochrome Floating Connect Speed-Dial (Shown on all public subpages except minimal homepage and private trial) */}
+      {viewMode !== 'minimal' && viewMode !== 'trial-pac' && (
         <FloatingConnectSpeedDial onOpenContactForm={handleMailClick} />
       )}
 

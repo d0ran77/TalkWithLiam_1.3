@@ -23,7 +23,7 @@ function generateRouteHtmlPages(): Plugin {
       const footerNavHtml = buildRouteFooterNavHtml();
 
       for (const page of PUBLIC_ROUTE_PAGES) {
-        const canonicalUrl = `${SITE_BASE_URL}/${page.route}`;
+        const canonicalUrl = `${SITE_BASE_URL}/${page.route}/`;
         const safeTitle = escapeHtml(page.title);
         const safeDescription = escapeHtml(page.description);
         const safeHeading = escapeHtml(page.heading);

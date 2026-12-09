@@ -35,7 +35,7 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
     summary:
       'UKCP trainee psychotherapeutic counsellor based in Willerby, East Yorkshire and online UK-wide. Grounded, direct, and relational therapy.',
     ogImage: `${SITE_BASE_URL}/favicon1.jpeg`,
-    ogImageAlt: 'About Liam Doran — Talk with Liam Psychotherapeutic Counselling',
+    ogImageAlt: 'About Liam Doran - Talk With Liam Psychotherapeutic Counselling',
   },
   {
     route: 'how-we-work',
@@ -60,9 +60,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'areas-of-work',
     breadcrumbLabel: 'Areas of Work',
-    title: 'Areas of Work: Anxiety, Burnout & Trauma | Liam Doran',
+    title: 'Anxiety, Burnout, Trauma & Relationship Counselling | Hull & Online',
     description:
-      'Support in Willerby, Hull & online UK-wide for anxiety, panic, burnout, low mood, grief, trauma & relationship patterns. £30 weekly sessions.',
+      'Grounded psychotherapeutic counselling for anxiety, panic, workplace burnout, trauma, and relationship patterns in Willerby (Hull) and UK-wide online. £30/session.',
     heading: 'Areas of Work',
     summary:
       'Practical, grounded support for anxiety, panic, relationship patterns, burnout, depression, and feeling stuck.',
@@ -80,9 +80,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'contact',
     breadcrumbLabel: 'Contact',
-    title: 'Contact & Free Intro Chat | Talk with Liam Willerby',
+    title: 'Book a Free Intro Chat | Talk With Liam (Hull & Online)',
     description:
-      'Message Liam Doran on WhatsApp, email talkwithliamtherapy@gmail.com, or call +44 7344 145282 for a free introductory chat in Willerby or online UK-wide.',
+      'Get in touch via WhatsApp, email, or phone to arrange a free, no-obligation introductory consultation in Willerby (Hull) or online across the UK. £30/session.',
     heading: 'Get in Touch',
     summary:
       'Message on WhatsApp, email talkwithliamtherapy@gmail.com, or call +44 7344 145282 to arrange a free introductory consultation.',
@@ -98,21 +98,11 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
       'Answers to common questions about starting therapy, privacy, GP referrals, and visiting The Willerby Practice.',
   },
   {
-    route: 'slides',
-    breadcrumbLabel: 'Practice Overview',
-    title: 'Practice Overview | Talk with Liam Counselling UK',
-    description:
-      'Explore how we work, areas of focus, £30 fees, The Willerby Practice (HU10 7UA), online Google Meet sessions, FAQs & contact options with Liam Doran.',
-    heading: 'Practice Overview',
-    summary:
-      'Grounded, direct, and relational counselling for individuals in Willerby, Hull, and online for £30 per 50-minute session.',
-  },
-  {
     route: 'ta-theory',
     breadcrumbLabel: 'TA Theory',
-    title: 'Transactional Analysis (TA) Theory Guides | Talk With Liam',
+    title: 'Transactional Analysis (TA) Theory & Approach | Talk With Liam',
     description:
-      "Plain-English introduction to Transactional Analysis (TA) in therapy, core beliefs like I'm OK, You're OK, and interactive guides to the PAC Model, Drama Triangle, and Life Scripts.",
+      'Plain-English overview of Transactional Analysis psychotherapy: ego states, life scripts, and practical Adult-to-Adult counselling in Willerby, Hull & online.',
     heading: 'Transactional Analysis (TA) Theory',
     summary:
       'A plain-English overview of what Transactional Analysis does in therapy, followed by interactive guides to the PAC Model, the Drama and Winner Triangles, and Life Scripts, Drivers and Injunctions.',
@@ -120,9 +110,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'pac-model',
     breadcrumbLabel: 'The PAC Model',
-    title: 'The PAC Model: Transactional Analysis | Talk with Liam',
+    title: 'The PAC Model Explained (Parent, Adult, Child) | Talk With Liam',
     description:
-      'Interactive Transactional Analysis guide to Parent, Adult & Child ego states (P-A-C and CP, NP, A, AC, FC) across conflict & boundaries by Liam Doran.',
+      "A straightforward guide to Eric Berne's Parent-Adult-Child (PAC) ego states in Transactional Analysis, and how spotting these patterns eases everyday friction.",
     heading: 'How We Work: The PAC Model',
     summary:
       'Transactional Analysis psychoeducation guide by Liam Doran (UKCP Trainee Psychotherapeutic Counsellor) showing how Parent, Adult, and Child ego states operate internally and in relationships.',
@@ -130,9 +120,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'drama-triangle',
     breadcrumbLabel: 'The Drama Triangle',
-    title: "Drama Triangle & Winner's Triangle | Talk with Liam",
+    title: "The Drama Triangle & Winner's Triangle Explained | Talk With Liam",
     description:
-      "See how Persecutor, Rescuer and Victim roles loop in conflict, and how Assertive, Caring and Vulnerable responses help you step off.",
+      "Explore Karpman's Drama Triangle (Persecutor, Rescuer, Victim) and how shifting into Adult-to-Adult communication breaks repeating relationship cycles.",
     heading: 'The Drama Triangle',
     summary:
       'How we get stuck in repeating arguments and how to step off the loop: an interactive Transactional Analysis guide by Liam Doran.',
@@ -140,9 +130,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'life-scripts',
     breadcrumbLabel: 'Life Scripts & Drivers',
-    title: 'Life Scripts, Drivers & Injunctions | Talk With Liam',
+    title: 'Life Scripts, Drivers & Injunctions (TA) | Talk With Liam',
     description:
-      "Explore Adrienne Lee's Drowning Person diagram, Taibi Kahler's 5 TA Drivers, Bob and Mary Goulding's 12 Injunctions, and the Adult Permissions that soften them.",
+      "Understand how early life scripts, Kahler's 5 Drivers, and Goulding's 12 Injunctions shape adult habits and relationships with Adrienne Lee's Drowning Person.",
     heading: 'Life Scripts, Drivers & Injunctions',
     summary:
       "Interactive Transactional Analysis guide to Adrienne Lee's Drowning Person metaphor, the 5 Counter-Script Drivers, the 12 classic Goulding Injunctions, and Adult Permission.",
@@ -150,14 +140,14 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'free-child',
     breadcrumbLabel: 'The Free Child',
-    title: 'The Camera & The Free Child | Talk with Liam UK',
+    title: 'The Camera & The Free Child | Talk With Liam UK',
     description:
       "Transactional Analysis essay on Eric Berne's Free Child and Adapted Child ego states alongside 35mm street photography from Hull and East Yorkshire.",
     heading: 'The Camera and The Free Child',
     summary:
       'Transactional Analysis reflections on curiosity, spontaneity, and reclaiming the Free Child in everyday life.',
     ogImage: `${SITE_BASE_URL}/favicon1.jpeg`,
-    ogImageAlt: 'The Camera and The Free Child — Talk with Liam',
+    ogImageAlt: 'The Camera and The Free Child - Talk With Liam',
   },
 ];
 

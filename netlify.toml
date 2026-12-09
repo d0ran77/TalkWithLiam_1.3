@@ -1,0 +1,89 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Enable Netlify Pretty URLs so folder-based prerendered routes (dist/<route>/index.html)
+# natively issue HTTP 301 redirects from /<route> to /<route>/ without redirect loops.
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
+
+# Consolidate legacy / alias paths to their canonical trailing-slash routes (HTTP 301)
+[[redirects]]
+  from = "/slides"
+  to = "/how-we-work/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portrait"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pac"
+  to = "/pac-model/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/winners-triangle"
+  to = "/drama-triangle/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/drivers"
+  to = "/life-scripts/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/injunctions"
+  to = "/life-scripts/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faqs"
+  to = "/faq/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/specialisms"
+  to = "/areas-of-work/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rates"
+  to = "/fees/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/transactional-analysis"
+  to = "/ta-theory/"
+  status = 301
+  force = true
+
+# SPA fallback for unlisted client routes (e.g. /trial-pac) without overriding static prerendered pages
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Ensure the private unlisted trial route is never indexed even at the HTTP header layer
+[[headers]]
+  for = "/trial-pac"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/trial-pac/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

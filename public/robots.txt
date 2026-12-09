@@ -1,56 +1,90 @@
-# robots.txt for Liam Doran Psychotherapy
+# robots.txt for Talk With Liam (Liam Doran Psychotherapy)
 User-agent: *
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 # Search Engine Crawlers
 User-agent: Googlebot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Slurp
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 # AI Answer Engines & Search Bots (AIEO / GEO)
 User-agent: GPTBot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Applebot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: CCBot
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /trial-pac
+Disallow: /trial-pac/
 
 # Sitemap
 Sitemap: https://talkwithliam.co.uk/sitemap.xml

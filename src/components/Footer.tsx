@@ -6,6 +6,7 @@ interface FooterProps {
   onOpenHelpline: () => void;
   onOpenLocation?: () => void;
   onOpenOverview?: () => void;
+  onOpenTrialLab?: () => void;
   isDark?: boolean;
 }
 
@@ -13,6 +14,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenPrivacy,
   onOpenHelpline,
   onOpenLocation,
+  onOpenTrialLab,
   isDark = false,
 }) => {
   return (
@@ -88,6 +90,22 @@ export const Footer: React.FC<FooterProps> = ({
         >
           Confidential Support
         </button>
+
+        {onOpenTrialLab && (
+          <button
+            id="footer-trial-dot-btn"
+            type="button"
+            onClick={onOpenTrialLab}
+            className={`px-1.5 py-1 -mx-1 font-semibold text-[13px] leading-none transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#18181B] rounded-xs ${
+              isDark
+                ? 'text-stone-300 hover:text-white'
+                : 'text-[#3F3F46] hover:text-[#18181B]'
+            }`}
+            aria-label="Open private trial page"
+          >
+            .
+          </button>
+        )}
       </div>
     </footer>
   );

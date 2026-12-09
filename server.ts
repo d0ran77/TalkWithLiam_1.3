@@ -607,24 +607,29 @@ async function startServer() {
       'fees',
       'contact',
       'faq',
-      'slides',
       'ta-theory',
       'pac-model',
       'drama-triangle',
       'life-scripts',
       'free-child',
     ];
+    app.get(['/slides', '/slides/'], (_req, res) => {
+      res.redirect(301, '/how-we-work/');
+    });
     for (const route of routeHtmlPages) {
       app.get(`/${route}`, (req, res) => {
-        if (req.path.endsWith('/')) {
-          res.redirect(301, `/${route}`);
+        if (!req.path.endsWith('/')) {
+          res.redirect(301, `/${route}/`);
           return;
         }
         res.sendFile(path.join(distPath, route, 'index.html'));
       });
     }
-    app.use(express.static(distPath, { redirect: false }));
-    app.get('*', (_req, res) => {
+    app.use(express.static(distPath, { redirect: true }));
+    app.get('*', (req, res) => {
+      if (req.path === '/trial-pac' || req.path.startsWith('/trial-pac/')) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
