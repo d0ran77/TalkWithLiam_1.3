@@ -606,7 +606,7 @@ export function buildRouteJsonLd(route: string): string {
           mainEntity: { '@id': `${SITE_BASE_URL}/#practitioner` },
           primaryImageOfPage: {
             '@type': 'ImageObject',
-            url: `${SITE_BASE_URL}/potrait.webp`,
+            url: `${SITE_BASE_URL}/assets/aistudio/1798022227771__2__845c5aee.jpeg`,
             caption: 'Liam Doran — UKCP Trainee Psychotherapeutic Counsellor',
           },
           breadcrumb: { '@id': `${pageUrl}#breadcrumb` },

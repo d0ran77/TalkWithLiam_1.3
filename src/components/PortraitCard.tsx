@@ -23,6 +23,7 @@ const globbedImages = Object.values(
   .filter((src): src is string => Boolean(src));
 
 const CANDIDATE_PATHS = [
+  '/assets/aistudio/1798022227771__2__845c5aee.jpeg',
   ...globbedImages,
   '/potrait.webp',
   '/portrait.webp',
@@ -66,14 +67,14 @@ export const PortraitCard: React.FC<PortraitCardProps> = ({
         transition={{ duration: 0.3, ease: 'easeOut' }}
         className={`w-full max-w-[280px] sm:max-w-[320px] bg-white p-3 rounded-3xl border border-stone-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center mx-auto ${className}`}
       >
-        {/* Mobile High-Resolution Frame with Watermark Crop */}
+        {/* Mobile High-Resolution Frame */}
         <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/70 relative">
           <img
             src={currentSrc}
             onError={handleImageError}
             alt="Liam Doran - Psychotherapeutic Counselling"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-[50%_15%] scale-[1.10] origin-top transition-transform duration-700 ease-out"
+            className="w-full h-full object-cover object-[50%_20%] transition-transform duration-700 ease-out"
           />
         </div>
 
@@ -102,14 +103,14 @@ export const PortraitCard: React.FC<PortraitCardProps> = ({
       transition={{ duration: 0.3, ease: 'easeOut' }}
       className={`w-full max-w-[460px] 2xl:max-w-[580px] 3xl:max-w-[700px] h-full max-h-[640px] 2xl:max-h-[780px] 3xl:max-h-[920px] bg-white p-3.5 sm:p-4 2xl:p-6 rounded-3xl border border-stone-200/80 shadow-[0_12px_40px_rgba(0,0,0,0.06)] flex flex-col items-center justify-between my-auto ${className}`}
     >
-      {/* High-Resolution Frame with Watermark Crop */}
+      {/* High-Resolution Frame */}
       <div className="w-full h-full flex-1 rounded-2xl overflow-hidden bg-stone-100 border border-stone-200/70 relative min-h-[340px] 2xl:min-h-[460px]">
         <img
           src={currentSrc}
           onError={handleImageError}
           alt="Liam Doran - Psychotherapeutic Counselling"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-[50%_15%] scale-[1.10] origin-top transition-transform duration-700 ease-out"
+          className="w-full h-full object-cover object-[50%_20%] transition-transform duration-700 ease-out"
         />
       </div>
 

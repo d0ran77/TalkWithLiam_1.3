@@ -572,7 +572,7 @@ export default function App() {
       }
     });
     const portraitImg = new Image();
-    portraitImg.src = '/potrait.webp';
+    portraitImg.src = '/assets/aistudio/1798022227771__2__845c5aee.jpeg';
   }, []);
 
   const showToast = useCallback((text: string, type: 'success' | 'info' = 'success') => {
