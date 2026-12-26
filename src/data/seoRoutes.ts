@@ -138,6 +138,26 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
       "Interactive Transactional Analysis guide to Adrienne Lee's Drowning Person metaphor, the 5 Counter-Script Drivers, the 12 classic Goulding Injunctions, and Adult Permission.",
   },
   {
+    route: 'counselling-willerby-hull',
+    breadcrumbLabel: 'Willerby & Hull',
+    title: 'Counselling in Willerby & Hull | In-Person Therapy (£30) | Talk With Liam',
+    description:
+      'Plain-spoken, relational counselling in Willerby (near Hull, HU10 7UA) for £30 per 50-minute session. Free initial chat, free parking nearby and no waiting lists.',
+    heading: 'Counselling in Willerby and Hull',
+    summary:
+      'In-person Transactional Analysis psychotherapeutic counselling at 1b The Square, Willerby (HU10 7UA) for Hull, Cottingham, Hessle, Anlaby, Kirk Ella, Swanland and North Ferriby.',
+  },
+  {
+    route: 'online-counselling-uk',
+    breadcrumbLabel: 'Online UK',
+    title: 'Affordable Online Counselling UK (£30) | Relational TA Therapy | Talk With Liam',
+    description:
+      'Affordable UK-wide online counselling via Google Meet for £30 per 50-minute session. Relational Transactional Analysis therapy with a free initial chat and no waiting lists.',
+    heading: 'Affordable online counselling across the UK',
+    summary:
+      'UK-wide online video counselling via Google Meet for £30 per 50-minute session with concession slots available and no waiting list.',
+  },
+  {
     route: 'free-child',
     breadcrumbLabel: 'The Free Child',
     title: 'The Camera & The Free Child | Talk With Liam UK',

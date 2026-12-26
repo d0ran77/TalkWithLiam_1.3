@@ -7,6 +7,8 @@ interface FooterProps {
   onOpenLocation?: () => void;
   onOpenOverview?: () => void;
   onOpenTrialLab?: () => void;
+  onGoToWillerbyHull?: () => void;
+  onGoToOnlineUk?: () => void;
   isDark?: boolean;
 }
 
@@ -15,6 +17,8 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenHelpline,
   onOpenLocation,
   onOpenTrialLab,
+  onGoToWillerbyHull,
+  onGoToOnlineUk,
   isDark = false,
 }) => {
   return (
@@ -24,13 +28,43 @@ export const Footer: React.FC<FooterProps> = ({
         isDark ? 'text-stone-300' : 'text-[#18181B]'
       }`}
     >
-      {/* Left (centered on mobile): Location & Find Me Parking Guide Trigger */}
+      {/* Left (centered on mobile): Location links & Find Me Parking Guide Trigger */}
       <div
-        className={`flex items-center justify-center gap-2 font-normal transition-colors duration-700 ${
+        className={`flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-normal transition-colors duration-700 ${
           isDark ? 'text-stone-400' : 'text-stone-600'
         }`}
       >
-        <span>Willerby &amp; Online UK-Wide</span>
+        <a
+          id="footer-willerby-hull-link"
+          href="/counselling-willerby-hull/"
+          onClick={(e) => {
+            if (onGoToWillerbyHull) {
+              e.preventDefault();
+              onGoToWillerbyHull();
+            }
+          }}
+          className={`opacity-85 hover:opacity-100 transition-all hover:underline ${
+            isDark ? 'hover:text-white' : 'hover:text-[#18181B]'
+          }`}
+        >
+          Willerby &amp; Hull
+        </a>
+        <span className={isDark ? 'text-stone-700' : 'text-stone-300'}>•</span>
+        <a
+          id="footer-online-uk-link"
+          href="/online-counselling-uk/"
+          onClick={(e) => {
+            if (onGoToOnlineUk) {
+              e.preventDefault();
+              onGoToOnlineUk();
+            }
+          }}
+          className={`opacity-85 hover:opacity-100 transition-all hover:underline ${
+            isDark ? 'hover:text-white' : 'hover:text-[#18181B]'
+          }`}
+        >
+          Online UK (£30)
+        </a>
         <span className={isDark ? 'text-stone-700' : 'text-stone-300'}>•</span>
         {onOpenLocation ? (
           <button
