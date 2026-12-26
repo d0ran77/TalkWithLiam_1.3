@@ -32,6 +32,7 @@ import {
 } from './lifeScripts.ts';
 import { PHOTOS } from './photos.ts';
 import { PUBLIC_ROUTE_PAGES, SITE_BASE_URL, getSeoMetaForRoute } from './seoRoutes.ts';
+import { WILLERBY_HULL_CONTENT, ONLINE_UK_CONTENT, LandingPageContent } from './landingPages.ts';
 
 export function escapeHtml(value: string): string {
   return value
@@ -526,8 +527,51 @@ function renderFreeChildBody(): string {
   `;
 }
 
+function renderLandingPageBody(content: LandingPageContent): string {
+  return `
+    <article>
+      <p>${escapeHtml(content.kicker)}</p>
+      ${content.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+      <section>
+        <h2>Practical Details</h2>
+        <dl>
+          ${content.quickFacts
+            .map(
+              (f) => `<dt><strong>${escapeHtml(f.label)}</strong></dt><dd>${escapeHtml(f.value)}</dd>`,
+            )
+            .join('')}
+        </dl>
+      </section>
+      ${content.sections
+        .map(
+          (sec) => `
+        <section>
+          <h2>${escapeHtml(sec.heading)}</h2>
+          ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+          ${
+            sec.bullets
+              ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+              : ''
+          }
+        </section>
+      `,
+        )
+        .join('')}
+      <section>
+        <h2>${escapeHtml(content.closingHeading)}</h2>
+        <p>${escapeHtml(content.closingText)}</p>
+        <p><a href="/contact/">Arrange a free introductory chat</a> | <a href="/fees/">Fees and practice details</a></p>
+      </section>
+    </article>
+  `;
+}
+
 export function buildRouteBodyHtml(route: string): string {
   switch (route) {
+    case 'counselling-willerby-hull':
+      return renderLandingPageBody(WILLERBY_HULL_CONTENT);
+    case 'online-counselling-uk':
+      return renderLandingPageBody(ONLINE_UK_CONTENT);
     case 'about':
       return renderAboutBody();
     case 'how-we-work':
@@ -861,6 +905,45 @@ export function buildRouteJsonLd(route: string): string {
               description: `${inj.unspokenMessage} ${inj.adultPermission}`,
             })),
           ],
+        },
+      ],
+    });
+  }
+
+  if (route === 'counselling-willerby-hull' || route === 'online-counselling-uk') {
+    const isLocal = route === 'counselling-willerby-hull';
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumb,
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: meta.title,
+          description: meta.description,
+          inLanguage: 'en-GB',
+          isPartOf: { '@id': `${SITE_BASE_URL}/#website` },
+          mainEntity: { '@id': `${pageUrl}#service` },
+          breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        },
+        {
+          '@type': 'Service',
+          '@id': `${pageUrl}#service`,
+          name: isLocal
+            ? 'In-Person Psychotherapeutic Counselling in Willerby and Hull'
+            : 'Affordable Online Psychotherapeutic Counselling UK',
+          description: meta.description,
+          provider: { '@id': `${SITE_BASE_URL}/#business` },
+          areaServed: isLocal
+            ? ['Willerby', 'Hull', 'Cottingham', 'Hessle', 'Anlaby', 'Kirk Ella', 'Swanland', 'North Ferriby', 'East Yorkshire']
+            : 'United Kingdom',
+          offers: {
+            '@type': 'Offer',
+            price: '30',
+            priceCurrency: 'GBP',
+            description: '50-minute individual psychotherapeutic counselling session. Free initial introductory chat.',
+          },
         },
       ],
     });
