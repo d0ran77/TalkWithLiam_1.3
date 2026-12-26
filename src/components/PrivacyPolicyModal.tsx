@@ -1,13 +1,21 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ShieldCheck, Lock, FileText, Mail, MapPin, ExternalLink } from 'lucide-react';
+import { AnalyticsConsentChoice } from '../utils/analytics.ts';
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
   onClose: () => void;
+  analyticsConsent?: AnalyticsConsentChoice;
+  onUpdateAnalyticsConsent?: (choice: 'accepted' | 'declined') => void;
 }
 
-export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, onClose }) => {
+export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
+  isOpen,
+  onClose,
+  analyticsConsent = null,
+  onUpdateAnalyticsConsent,
+}) => {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -64,7 +72,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                   Talk With Liam is the independent private psychotherapy and counselling practice of <strong>Liam Doran</strong> (Trainee Psychotherapist, UKCP Student Member), based in <strong>Willerby, East Yorkshire</strong> and operating online UK-wide.
                 </p>
                 <p className="text-stone-600">
-                  For the purposes of data protection legislation (UK GDPR and the Data Protection Act 2018), Liam Doran is the registered Data Controller responsible for handling your personal data safely and transparently.
+                  For the purposes of data protection legislation (UK GDPR and the Data Protection Act 2018), Liam Doran is registered with the Information Commissioner&apos;s Office (ICO) as the Data Controller responsible for handling your personal data safely and transparently.
                 </p>
                 <div className="pt-1 flex flex-wrap items-center gap-3 text-[11.5px] text-stone-500">
                   <a
@@ -91,22 +99,60 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                   2. Personal Information Collected
                 </h4>
                 <p className="text-stone-600">
-                  Depending on whether you make an inquiry or enter into therapy, the practice collects:
+                  Depending on whether you make an enquiry or enter into therapy, the practice collects:
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
                   <li>
-                    <strong>Inquiry &amp; Contact Details:</strong> Name, email address, telephone number, and any introductory context you provide through the contact form or email.
+                    <strong>Enquiry &amp; Contact Details:</strong> Name, email address, telephone number, and any introductory context you provide through the contact form or email.
                   </li>
                   <li>
                     <strong>Appointment &amp; Administrative Data:</strong> Consultation preferences (Face-to-Face in Willerby or Online Video), session dates, and attendance records.
                   </li>
                   <li>
-                    <strong>Clinical &amp; Health Information:</strong> Brief, anonymized process notes from therapy sessions. These are coded and stored strictly separate from your identifying contact details.
+                    <strong>Clinical &amp; Health Information:</strong> Brief, anonymised process notes from therapy sessions. These are coded and stored strictly separate from your identifying contact details.
                   </li>
                   <li>
-                    <strong>Technical Data:</strong> Basic website interaction information. We do not use intrusive tracking cookies or sell your browsing data.
+                    <strong>Optional Website Analytics (Google Analytics 4):</strong> With your consent via the cookie notice, this site uses Google Analytics 4 to understand general page visits and how visitors reach the contact page. Advertising and personalisation storage are disabled, no clinical or form details are sent to Google, and browsing data is never sold.
                   </li>
                 </ul>
+                {onUpdateAnalyticsConsent && (
+                  <div className="mt-2.5 p-3 rounded-xl bg-white border border-stone-200/80 flex flex-wrap items-center justify-between gap-2.5">
+                    <span className="text-[11.5px] text-stone-600">
+                      Analytics cookies:{' '}
+                      <strong className="text-[#18181B]">
+                        {analyticsConsent === 'accepted'
+                          ? 'Accepted'
+                          : analyticsConsent === 'declined'
+                            ? 'Declined'
+                            : 'Not set (off by default)'}
+                      </strong>
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onUpdateAnalyticsConsent('declined')}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
+                          analyticsConsent === 'declined'
+                            ? 'bg-stone-800 text-white border-stone-800'
+                            : 'bg-[#FAF9F5] text-stone-700 border-stone-300 hover:bg-stone-100'
+                        }`}
+                      >
+                        Decline
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onUpdateAnalyticsConsent('accepted')}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
+                          analyticsConsent === 'accepted'
+                            ? 'bg-stone-800 text-white border-stone-800'
+                            : 'bg-[#FAF9F5] text-stone-700 border-stone-300 hover:bg-stone-100'
+                        }`}
+                      >
+                        Accept
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Legal Basis for Processing */}
@@ -140,7 +186,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
                   <li>
-                    <strong>Clinical Supervision:</strong> As part of professional practice, work is reviewed with a qualified UKCP/BACP clinical supervisor. Case discussions are strictly anonymized to ensure full client privacy.
+                    <strong>Clinical Supervision:</strong> As part of professional practice, work is reviewed with a qualified UKCP/BACP clinical supervisor. Case discussions are strictly anonymised to ensure full client privacy.
                   </li>
                   <li>
                     <strong>Exceptions to Confidentiality:</strong> Information is only ever disclosed if there is a compelling ethical or legal duty to prevent severe imminent harm to you or another person, in child protection matters, or where required by law (e.g. terrorism, drug trafficking, or a formal court order). Where safe and feasible, any disclosure is discussed with you beforehand.
@@ -190,7 +236,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                   Liam Doran — <a href="mailto:talkwithliamtherapy@gmail.com" className="underline hover:text-stone-700">talkwithliamtherapy@gmail.com</a>
                 </p>
                 <p className="text-[11px] text-stone-500 pt-1">
-                  Last updated: August 2026 • Talk With Liam
+                  Last updated: December 2026 • Talk With Liam
                 </p>
               </div>
 

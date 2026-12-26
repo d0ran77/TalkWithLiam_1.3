@@ -21,6 +21,7 @@ import { ConsultationFormData } from '../../types.ts';
 import { BreathReveal } from '../BreathReveal.tsx';
 import { useWillerbyRouteGuide } from '../../hooks/useWillerbyRouteGuide.tsx';
 import { GroundedMarkdownView, GroundedSourcesList } from '../GroundedMarkdownView.tsx';
+import { trackEvent } from '../../utils/analytics.ts';
 
 interface SlideContactProps {
   onCopyEmail: () => void;
@@ -142,6 +143,11 @@ export const SlideContact: React.FC<SlideContactProps> = ({
 
       if (response.ok) {
         setIsSubmitted(true);
+        trackEvent('generate_lead', {
+          channel: 'contact_form',
+          session_format: formData.format,
+          enquiry_pathway: formData.nextStep,
+        });
       } else {
         const data = await response.json().catch(() => ({}));
         const serverError =
@@ -421,6 +427,9 @@ export const SlideContact: React.FC<SlideContactProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Inquiry — Talk with Liam')}`}
+                onClick={() =>
+                  trackEvent('contact_click', { channel: 'email', location: 'contact_page' })
+                }
                 title={`Email Liam directly at ${PRACTICAL_DETAILS.email}`}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
                 aria-label={`Send direct email to ${PRACTICAL_DETAILS.email}`}
@@ -433,6 +442,9 @@ export const SlideContact: React.FC<SlideContactProps> = ({
                 href={PRACTICAL_DETAILS.social.whatsapp || 'https://wa.me/447344145282?text=Hello%20Liam,%20I%27d%20like%20to%20enquire%20about%20counselling.'}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent('contact_click', { channel: 'whatsapp', location: 'contact_page' })
+                }
                 title="Message Liam directly on WhatsApp"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
                 aria-label="Direct message Liam on WhatsApp"
@@ -443,7 +455,10 @@ export const SlideContact: React.FC<SlideContactProps> = ({
 
               <button
                 type="button"
-                onClick={onCopyEmail}
+                onClick={() => {
+                  trackEvent('contact_click', { channel: 'email_copy', location: 'contact_page' });
+                  onCopyEmail();
+                }}
                 title={`Copy ${PRACTICAL_DETAILS.email} to clipboard`}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-600 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px]"
                 aria-label={`Copy email address ${PRACTICAL_DETAILS.email}`}
