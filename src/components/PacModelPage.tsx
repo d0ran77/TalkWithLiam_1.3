@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { playSoftThump } from '../utils/sound.ts';
 import { MobileBrandHeader } from './MobileBrandHeader.tsx';
+import { PacInteractiveLab } from './PacInteractiveLab.tsx';
 import {
   PAC_SCENARIOS,
   CORE_NODES,
@@ -541,6 +542,9 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
               )}
             </div>
           </section>
+
+          {/* 3b. Interactive Transactions & Decontamination Prototype */}
+          <PacInteractiveLab />
 
           {/* 4. Short Video Explainer Section (Liam's YouTube Short) */}
           <section
