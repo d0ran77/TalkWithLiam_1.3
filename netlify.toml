@@ -10,6 +10,19 @@
 [build.processing.html]
   pretty_urls = true
 
+# Forward the default Netlify subdomain to the canonical custom domain (HTTP 301)
+[[redirects]]
+  from = "https://testliam.netlify.app/*"
+  to = "https://talkwithliam.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://testliam.netlify.app/*"
+  to = "https://talkwithliam.co.uk/:splat"
+  status = 301
+  force = true
+
 # Consolidate legacy / alias paths to their canonical trailing-slash routes (HTTP 301)
 [[redirects]]
   from = "/slides"
