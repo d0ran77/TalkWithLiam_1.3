@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, X, MessageSquare, Mail } from 'lucide-react';
 import { PRACTICAL_DETAILS } from '../data/content.ts';
+import { trackEvent } from '../utils/analytics.ts';
 
 interface FloatingConnectSpeedDialProps {
   onOpenContactForm: () => void;
@@ -72,7 +73,10 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
               href={WHATSAPP_ENQUIRY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                trackEvent('contact_click', { channel: 'whatsapp', location: 'speed_dial' });
+                setIsOpen(false);
+              }}
               className="group flex items-center justify-between gap-3 h-10 px-3 rounded-xl text-[#18181B] hover:bg-[#18181B] hover:text-[#FAF9F5] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
             >
               <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] font-medium">
@@ -85,7 +89,10 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
             <a
               role="menuitem"
               href={SMS_ENQUIRY_URL}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                trackEvent('contact_click', { channel: 'sms', location: 'speed_dial' });
+                setIsOpen(false);
+              }}
               className="group flex items-center justify-between gap-3 h-10 px-3 rounded-xl text-[#18181B] hover:bg-[#18181B] hover:text-[#FAF9F5] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
             >
               <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] font-medium">
@@ -99,6 +106,7 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
               type="button"
               role="menuitem"
               onClick={() => {
+                trackEvent('contact_click', { channel: 'email_form_open', location: 'speed_dial' });
                 setIsOpen(false);
                 onOpenContactForm();
               }}

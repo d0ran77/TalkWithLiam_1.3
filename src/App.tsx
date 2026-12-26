@@ -31,6 +31,12 @@ import { Toast } from './components/Toast.tsx';
 import { OverviewModal } from './components/OverviewModal.tsx';
 import { HelplineModal } from './components/HelplineModal.tsx';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal.tsx';
+import { CookieConsentBanner } from './components/CookieConsentBanner.tsx';
+import {
+  AnalyticsConsentChoice,
+  getStoredConsent,
+  setAnalyticsConsent,
+} from './utils/analytics.ts';
 import { KeyboardGuide } from './components/KeyboardGuide.tsx';
 import { PhilosophyEssay } from './components/PhilosophyEssay.tsx';
 import { PortraitCard } from './components/PortraitCard.tsx';
@@ -226,6 +232,14 @@ export default function App() {
   const [isOverviewOpen, setIsOverviewOpen] = useState<boolean>(false);
   const [isHelplineOpen, setIsHelplineOpen] = useState<boolean>(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState<boolean>(false);
+  const [analyticsConsent, setAnalyticsConsentState] = useState<AnalyticsConsentChoice>(() =>
+    getStoredConsent()
+  );
+
+  const handleUpdateAnalyticsConsent = useCallback((choice: 'accepted' | 'declined') => {
+    setAnalyticsConsent(choice);
+    setAnalyticsConsentState(choice);
+  }, []);
   const [isKeyboardGuideOpen, setIsKeyboardGuideOpen] = useState<boolean>(false);
   const [isLocationOpen, setIsLocationOpen] = useState<boolean>(false);
 
@@ -2064,7 +2078,19 @@ export default function App() {
       <PrivacyPolicyModal
         isOpen={isPrivacyOpen}
         onClose={() => setIsPrivacyOpen(false)}
+        analyticsConsent={analyticsConsent}
+        onUpdateAnalyticsConsent={handleUpdateAnalyticsConsent}
       />
+
+      {/* Optional Analytics Cookie Consent Banner (bottom-left, away from Connect speed-dial) */}
+      {viewMode !== 'trial-pac' && (
+        <CookieConsentBanner
+          visible={analyticsConsent === null}
+          onAccept={() => handleUpdateAnalyticsConsent('accepted')}
+          onDecline={() => handleUpdateAnalyticsConsent('declined')}
+          onOpenPrivacy={() => setIsPrivacyOpen(true)}
+        />
+      )}
 
       {/* 8. Keyboard Navigation Shortcuts Guide */}
       <KeyboardGuide
