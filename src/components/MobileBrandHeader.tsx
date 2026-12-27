@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, BookOpen, MessageCircle, X, Mail, Youtube, Triangle, BookText, Waves } from 'lucide-react';
+import { User, BookOpen, MessageCircle, X, Mail, Youtube, Triangle, BookText, Waves, Heart } from 'lucide-react';
 import { PRACTICAL_DETAILS } from '../data/content.ts';
 import { playSoftThump } from '../utils/sound.ts';
 
@@ -34,7 +34,7 @@ const PacStackIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
 );
 
 export interface MobileBrandHeaderProps {
-  activeView: 'about' | 'practice' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts';
+  activeView: 'about' | 'practice' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy';
   onBrandClick: () => void;
   onGoToAbout: () => void;
   onGoToPractice: () => void;
@@ -42,6 +42,7 @@ export interface MobileBrandHeaderProps {
   onGoToPacModel: () => void;
   onGoToDramaTriangle: () => void;
   onGoToLifeScripts?: () => void;
+  onGoToStrokeEconomy?: () => void;
   onGoToContact: () => void;
   headingAs?: 'h1' | 'span';
   className?: string;
@@ -56,6 +57,7 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
   onGoToPacModel,
   onGoToDramaTriangle,
   onGoToLifeScripts,
+  onGoToStrokeEconomy,
   onGoToContact,
   headingAs = 'span',
   className = '',
@@ -70,7 +72,8 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
     activeView === 'ta-theory' ||
     activeView === 'pac-model' ||
     activeView === 'drama-triangle' ||
-    activeView === 'life-scripts';
+    activeView === 'life-scripts' ||
+    activeView === 'stroke-economy';
 
   useEffect(() => {
     if (!isTheoryOpen && !isSocialOpen) return;
@@ -388,6 +391,32 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                   </span>
                 </motion.a>
               )}
+
+              <motion.a
+                href="/stroke-economy/"
+                whileTap={{ scale: 0.96 }}
+                onClick={(e) => {
+                  if (onGoToStrokeEconomy && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    setIsTheoryOpen(false);
+                    onGoToStrokeEconomy();
+                  }
+                }}
+                className={`col-span-2 px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
+                  activeView === 'stroke-economy'
+                    ? 'bg-[#18181B] text-[#FAF9F5]'
+                    : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+                }`}
+              >
+                <Heart className="w-3.5 h-3.5 shrink-0" />
+                <span
+                  className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                    activeView === 'stroke-economy' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                  }`}
+                >
+                  The Stroke Economy
+                </span>
+              </motion.a>
             </motion.nav>
           )}
         </AnimatePresence>

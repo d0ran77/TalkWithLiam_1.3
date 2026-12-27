@@ -20,6 +20,7 @@ import {
   Triangle,
   BookText,
   Waves,
+  Heart,
 } from 'lucide-react';
 import { SLIDES, PRACTICAL_DETAILS } from './data/content.ts';
 import { getSeoMetaForRoute, SITE_BASE_URL, SLIDE_INDEX_TO_ROUTE } from './data/seoRoutes.ts';
@@ -710,6 +711,7 @@ export default function App() {
           viewMode === 'pac-model' ||
           viewMode === 'drama-triangle' ||
           viewMode === 'life-scripts' ||
+          viewMode === 'stroke-economy' ||
           viewMode === 'pac-model-3d' ||
           viewMode === 'drama-triangle-3d'
         ) {
@@ -742,13 +744,14 @@ export default function App() {
       label: string;
       mobileLabel: string;
       path: string;
-      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts';
+      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy';
       Icon: React.ComponentType<{ className?: string }>;
     }> = [
       { label: 'What is TA?', mobileLabel: 'What is TA?', path: '/ta-theory', mode: 'ta-theory', Icon: BookText },
       { label: 'The PAC Model', mobileLabel: 'The PAC Model', path: '/pac-model', mode: 'pac-model', Icon: PacStackIcon },
       { label: 'The Drama Triangle', mobileLabel: 'Drama Triangle', path: '/drama-triangle', mode: 'drama-triangle', Icon: Triangle },
       { label: 'Life Scripts & Drivers', mobileLabel: 'Life Scripts', path: '/life-scripts', mode: 'life-scripts', Icon: Waves },
+      { label: 'The Stroke Economy', mobileLabel: 'Stroke Economy', path: '/stroke-economy', mode: 'stroke-economy', Icon: Heart },
     ];
 
     return (

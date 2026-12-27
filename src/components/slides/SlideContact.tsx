@@ -398,14 +398,14 @@ export const SlideContact: React.FC<SlideContactProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center justify-center gap-2 px-6 py-2.8 rounded-full bg-[#18181B] hover:bg-stone-800 active:scale-[0.98] text-white text-xs sm:text-[13.5px] font-medium transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+                className="min-h-[40px] px-5 py-2.5 rounded-xl bg-[#18181B] hover:bg-stone-800 active:scale-[0.98] text-white text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-2 transition-colors shadow-xs disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
               >
                 {isSubmitting ? (
-                  <span>Sending Inquiry...</span>
+                  <span>Sending Enquiry...</span>
                 ) : (
                   <>
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Send Inquiry</span>
+                    <Send className="w-3.5 h-3.5 shrink-0" />
+                    <span>Send Enquiry</span>
                   </>
                 )}
               </button>
