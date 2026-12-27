@@ -78,6 +78,44 @@ const GuideGlyph: React.FC<{ glyph: TaTheoryGlyphId }> = ({ glyph }) => {
     );
   }
 
+  if (glyph === 'grid') {
+    return (
+      <svg
+        className="w-6 h-6 text-[#18181B]"
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="5" y="5" width="7.5" height="7.5" rx="1.5" />
+        <rect x="15.5" y="5" width="7.5" height="7.5" rx="1.5" fill="currentColor" fillOpacity="0.14" />
+        <rect x="5" y="15.5" width="7.5" height="7.5" rx="1.5" />
+        <rect x="15.5" y="15.5" width="7.5" height="7.5" rx="1.5" />
+      </svg>
+    );
+  }
+
+  if (glyph === 'clock') {
+    return (
+      <svg
+        className="w-6 h-6 text-[#18181B]"
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="14" cy="14" r="8.5" fill="currentColor" fillOpacity="0.06" />
+        <path d="M14 9.5 V14 L17.5 16" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       className="w-6 h-6 text-[#18181B]"

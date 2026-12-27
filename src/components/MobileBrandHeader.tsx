@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, BookOpen, MessageCircle, X, Mail, Youtube, Triangle, BookText, Waves, Heart } from 'lucide-react';
+import { User, BookOpen, MessageCircle, X, Mail, Youtube, Triangle, BookText, Waves, Heart, LayoutGrid, Clock } from 'lucide-react';
 import { PRACTICAL_DETAILS } from '../data/content.ts';
 import { playSoftThump } from '../utils/sound.ts';
 
@@ -34,7 +34,7 @@ const PacStackIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
 );
 
 export interface MobileBrandHeaderProps {
-  activeView: 'about' | 'practice' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy';
+  activeView: 'about' | 'practice' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring';
   onBrandClick: () => void;
   onGoToAbout: () => void;
   onGoToPractice: () => void;
@@ -43,6 +43,8 @@ export interface MobileBrandHeaderProps {
   onGoToDramaTriangle: () => void;
   onGoToLifeScripts?: () => void;
   onGoToStrokeEconomy?: () => void;
+  onGoToOkCorral?: () => void;
+  onGoToTimeStructuring?: () => void;
   onGoToContact: () => void;
   headingAs?: 'h1' | 'span';
   className?: string;
@@ -58,6 +60,8 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
   onGoToDramaTriangle,
   onGoToLifeScripts,
   onGoToStrokeEconomy,
+  onGoToOkCorral,
+  onGoToTimeStructuring,
   onGoToContact,
   headingAs = 'span',
   className = '',
@@ -73,7 +77,9 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
     activeView === 'pac-model' ||
     activeView === 'drama-triangle' ||
     activeView === 'life-scripts' ||
-    activeView === 'stroke-economy';
+    activeView === 'stroke-economy' ||
+    activeView === 'ok-corral' ||
+    activeView === 'time-structuring';
 
   useEffect(() => {
     if (!isTheoryOpen && !isSocialOpen) return;
@@ -402,7 +408,7 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                     onGoToStrokeEconomy();
                   }
                 }}
-                className={`col-span-2 px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
+                className={`px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
                   activeView === 'stroke-economy'
                     ? 'bg-[#18181B] text-[#FAF9F5]'
                     : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
@@ -414,7 +420,59 @@ export const MobileBrandHeader: React.FC<MobileBrandHeaderProps> = ({
                     activeView === 'stroke-economy' ? 'text-[#FAF9F5]' : 'text-stone-800'
                   }`}
                 >
-                  The Stroke Economy
+                  Stroke Economy
+                </span>
+              </motion.a>
+
+              <motion.a
+                href="/ok-corral/"
+                whileTap={{ scale: 0.96 }}
+                onClick={(e) => {
+                  if (onGoToOkCorral && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    setIsTheoryOpen(false);
+                    onGoToOkCorral();
+                  }
+                }}
+                className={`px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
+                  activeView === 'ok-corral'
+                    ? 'bg-[#18181B] text-[#FAF9F5]'
+                    : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                <span
+                  className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                    activeView === 'ok-corral' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                  }`}
+                >
+                  The OK Corral
+                </span>
+              </motion.a>
+
+              <motion.a
+                href="/time-structuring/"
+                whileTap={{ scale: 0.96 }}
+                onClick={(e) => {
+                  if (onGoToTimeStructuring && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    setIsTheoryOpen(false);
+                    onGoToTimeStructuring();
+                  }
+                }}
+                className={`col-span-2 px-2.5 py-2 rounded-xl flex items-center justify-start gap-2 transition-colors focus:outline-none cursor-pointer ${
+                  activeView === 'time-structuring'
+                    ? 'bg-[#18181B] text-[#FAF9F5]'
+                    : 'text-stone-700 hover:text-stone-950 hover:bg-stone-100/90'
+                }`}
+              >
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span
+                  className={`text-[11.5px] font-medium whitespace-nowrap truncate ${
+                    activeView === 'time-structuring' ? 'text-[#FAF9F5]' : 'text-stone-800'
+                  }`}
+                >
+                  Time Structuring
                 </span>
               </motion.a>
             </motion.nav>

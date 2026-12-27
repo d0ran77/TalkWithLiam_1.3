@@ -1,6 +1,12 @@
-export type TaTheoryGuideId = 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy';
+export type TaTheoryGuideId =
+  | 'pac-model'
+  | 'drama-triangle'
+  | 'life-scripts'
+  | 'stroke-economy'
+  | 'ok-corral'
+  | 'time-structuring';
 
-export type TaTheoryGlyphId = 'pac' | 'triangle' | 'waves' | 'strokes';
+export type TaTheoryGlyphId = 'pac' | 'triangle' | 'waves' | 'strokes' | 'grid' | 'clock';
 
 export interface TaCoreBelief {
   index: string;
@@ -105,5 +111,31 @@ export const TA_THEORY_GUIDES: TaTheoryGuide[] = [
     ctaLabel: 'Explore The Stroke Economy',
     glyph: 'strokes',
     chooserPrompt: 'Compliments feel awkward, or you minimise your needs?',
+  },
+  {
+    id: 'ok-corral',
+    indexLabel: '05',
+    href: '/ok-corral',
+    kicker: 'Life Positions & Self-Worth',
+    title: 'The OK Corral',
+    subtitle: "Franklin Ernst's 4 Life Positions",
+    description:
+      'Explore the four stances we drift into under pressure: shrinking one-down, armouring up one-up, shutting down or staying level.',
+    ctaLabel: 'Explore The OK Corral',
+    glyph: 'grid',
+    chooserPrompt: 'Feeling one-down or guarded around other people?',
+  },
+  {
+    id: 'time-structuring',
+    indexLabel: '06',
+    href: '/time-structuring',
+    kicker: 'Busyness, Distance & Closeness',
+    title: 'Time Structuring',
+    subtitle: "Eric Berne's 6 Ways We Fill Time",
+    description:
+      'See why you can be flat-out busy all week and still feel quietly lonely, moving from withdrawal and small talk to genuine intimacy.',
+    ctaLabel: 'Explore Time Structuring',
+    glyph: 'clock',
+    chooserPrompt: 'Flat-out busy all week, yet still feeling lonely?',
   },
 ];

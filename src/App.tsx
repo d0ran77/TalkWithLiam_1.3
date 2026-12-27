@@ -21,6 +21,8 @@ import {
   BookText,
   Waves,
   Heart,
+  LayoutGrid,
+  Clock,
 } from 'lucide-react';
 import { SLIDES, PRACTICAL_DETAILS } from './data/content.ts';
 import { getSeoMetaForRoute, SITE_BASE_URL, SLIDE_INDEX_TO_ROUTE } from './data/seoRoutes.ts';
@@ -46,6 +48,8 @@ import { LocationParkingModal } from './components/LocationParkingModal.tsx';
 import { FreeChildPage } from './components/FreeChildPage.tsx';
 import { TaTheoryPage } from './components/TaTheoryPage.tsx';
 import { StrokeEconomyPage } from './components/StrokeEconomyPage.tsx';
+import { OkCorralPage } from './components/OkCorralPage.tsx';
+import { TimeStructuringPage } from './components/TimeStructuringPage.tsx';
 import { LocalLandingPage } from './components/LocalLandingPage.tsx';
 import { WILLERBY_HULL_CONTENT, ONLINE_UK_CONTENT } from './data/landingPages.ts';
 import { PacModelPage } from './components/PacModelPage.tsx';
@@ -146,8 +150,8 @@ export default function App() {
   const [sectionJumpRequest, setSectionJumpRequest] = useState<PracticeGuideSectionJump | null>(null);
   const sectionChangeSourceRef = useRef<'scroll' | 'nav'>('nav');
 
-  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'stroke-economy', 'willerby-hull', 'online-uk', 'trial-pac', or staged 3D previews
-  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
+  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'stroke-economy', 'ok-corral', 'time-structuring', 'willerby-hull', 'online-uk', 'trial-pac', or staged 3D previews
+  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -202,6 +206,12 @@ export default function App() {
         if (path === '/stroke-economy' || hash === '#stroke-economy') {
           return 'stroke-economy';
         }
+        if (path === '/ok-corral' || hash === '#ok-corral') {
+          return 'ok-corral';
+        }
+        if (path === '/time-structuring' || hash === '#time-structuring') {
+          return 'time-structuring';
+        }
         if (path === '/counselling-willerby-hull' || hash === '#counselling-willerby-hull') {
           return 'willerby-hull';
         }
@@ -224,6 +234,8 @@ export default function App() {
         saved === 'drama-triangle' ||
         saved === 'life-scripts' ||
         saved === 'stroke-economy' ||
+        saved === 'ok-corral' ||
+        saved === 'time-structuring' ||
         saved === 'willerby-hull' ||
         saved === 'online-uk' ||
         saved === 'trial-pac' ||
@@ -318,6 +330,10 @@ export default function App() {
         setViewMode('life-scripts');
       } else if (path === '/stroke-economy' || hash === '#stroke-economy') {
         setViewMode('stroke-economy');
+      } else if (path === '/ok-corral' || hash === '#ok-corral') {
+        setViewMode('ok-corral');
+      } else if (path === '/time-structuring' || hash === '#time-structuring') {
+        setViewMode('time-structuring');
       } else if (path === '/counselling-willerby-hull' || hash === '#counselling-willerby-hull') {
         setViewMode('willerby-hull');
       } else if (path === '/online-counselling-uk' || hash === '#online-counselling-uk') {
@@ -372,6 +388,10 @@ export default function App() {
       syncCanonicalPath('/life-scripts/', { view: 'life-scripts' }, 'life-scripts');
     } else if (viewMode === 'stroke-economy') {
       syncCanonicalPath('/stroke-economy/', { view: 'stroke-economy' }, 'stroke-economy');
+    } else if (viewMode === 'ok-corral') {
+      syncCanonicalPath('/ok-corral/', { view: 'ok-corral' }, 'ok-corral');
+    } else if (viewMode === 'time-structuring') {
+      syncCanonicalPath('/time-structuring/', { view: 'time-structuring' }, 'time-structuring');
     } else if (viewMode === 'willerby-hull') {
       syncCanonicalPath('/counselling-willerby-hull/', { view: 'willerby-hull' }, 'counselling-willerby-hull');
     } else if (viewMode === 'online-uk') {
@@ -406,6 +426,8 @@ export default function App() {
         currentHash === '#life-scripts' ||
         currentHash === '#drivers' ||
         currentHash === '#stroke-economy' ||
+        currentHash === '#ok-corral' ||
+        currentHash === '#time-structuring' ||
         currentHash === '#counselling-willerby-hull' ||
         currentHash === '#online-counselling-uk' ||
         currentHash === '#trial-pac' ||
@@ -430,6 +452,8 @@ export default function App() {
     else if (viewMode === 'drama-triangle' || viewMode === 'drama-triangle-3d') routeKey = 'drama-triangle';
     else if (viewMode === 'life-scripts') routeKey = 'life-scripts';
     else if (viewMode === 'stroke-economy') routeKey = 'stroke-economy';
+    else if (viewMode === 'ok-corral') routeKey = 'ok-corral';
+    else if (viewMode === 'time-structuring') routeKey = 'time-structuring';
     else if (viewMode === 'willerby-hull') routeKey = 'counselling-willerby-hull';
     else if (viewMode === 'online-uk') routeKey = 'online-counselling-uk';
     else if (viewMode === 'free-child') routeKey = 'free-child';
@@ -520,7 +544,7 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
+  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
     playSoftThump(
       mode === 'ta-theory' ||
       mode === 'drama-triangle' ||
@@ -712,6 +736,8 @@ export default function App() {
           viewMode === 'drama-triangle' ||
           viewMode === 'life-scripts' ||
           viewMode === 'stroke-economy' ||
+          viewMode === 'ok-corral' ||
+          viewMode === 'time-structuring' ||
           viewMode === 'pac-model-3d' ||
           viewMode === 'drama-triangle-3d'
         ) {
@@ -744,7 +770,7 @@ export default function App() {
       label: string;
       mobileLabel: string;
       path: string;
-      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy';
+      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring';
       Icon: React.ComponentType<{ className?: string }>;
     }> = [
       { label: 'What is TA?', mobileLabel: 'What is TA?', path: '/ta-theory', mode: 'ta-theory', Icon: BookText },
@@ -752,6 +778,8 @@ export default function App() {
       { label: 'The Drama Triangle', mobileLabel: 'Drama Triangle', path: '/drama-triangle', mode: 'drama-triangle', Icon: Triangle },
       { label: 'Life Scripts & Drivers', mobileLabel: 'Life Scripts', path: '/life-scripts', mode: 'life-scripts', Icon: Waves },
       { label: 'The Stroke Economy', mobileLabel: 'Stroke Economy', path: '/stroke-economy', mode: 'stroke-economy', Icon: Heart },
+      { label: 'The OK Corral', mobileLabel: 'The OK Corral', path: '/ok-corral', mode: 'ok-corral', Icon: LayoutGrid },
+      { label: 'Time Structuring', mobileLabel: 'Time Structuring', path: '/time-structuring', mode: 'time-structuring', Icon: Clock },
     ];
 
     return (
@@ -1683,6 +1711,8 @@ export default function App() {
             viewMode === 'drama-triangle' ||
             viewMode === 'life-scripts' ||
             viewMode === 'stroke-economy' ||
+            viewMode === 'ok-corral' ||
+            viewMode === 'time-structuring' ||
             viewMode === 'willerby-hull' ||
             viewMode === 'online-uk' ||
             viewMode === 'pac-model-3d' ||
@@ -2075,6 +2105,34 @@ export default function App() {
                           onGoToPacModel={() => handleSelectViewMode('pac-model')}
                           onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
                           onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'ok-corral' ? (
+                        <OkCorralPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToStrokeEconomy={() => handleSelectViewMode('stroke-economy')}
+                          onGoToTimeStructuring={() => handleSelectViewMode('time-structuring')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'time-structuring' ? (
+                        <TimeStructuringPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToStrokeEconomy={() => handleSelectViewMode('stroke-economy')}
+                          onGoToOkCorral={() => handleSelectViewMode('ok-corral')}
                           onGoToFees={() => goToSlide(3)}
                           onGoToContact={handleMailClick}
                         />

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, X, MessageSquare, Mail } from 'lucide-react';
+import { Plus, X, MessageSquare, Mail, FileText } from 'lucide-react';
 import { PRACTICAL_DETAILS } from '../data/content.ts';
 import { trackEvent } from '../utils/analytics.ts';
 
@@ -101,21 +101,37 @@ export const FloatingConnectSpeedDial: React.FC<FloatingConnectSpeedDialProps> =
               <MessageSquare className="w-3.5 h-3.5 shrink-0" />
             </a>
 
-            {/* 3. Email (opens Contact page form) */}
+            {/* 3. Direct Email */}
+            <a
+              role="menuitem"
+              href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Enquiry - Talk With Liam')}`}
+              onClick={() => {
+                trackEvent('contact_click', { channel: 'email', location: 'speed_dial' });
+                setIsOpen(false);
+              }}
+              className="group flex items-center justify-between gap-3 h-10 px-3 rounded-xl text-[#18181B] hover:bg-[#18181B] hover:text-[#FAF9F5] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+            >
+              <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] font-medium">
+                Email
+              </span>
+              <Mail className="w-3.5 h-3.5 shrink-0" />
+            </a>
+
+            {/* 4. Form (opens Contact page form) */}
             <button
               type="button"
               role="menuitem"
               onClick={() => {
-                trackEvent('contact_click', { channel: 'email_form_open', location: 'speed_dial' });
+                trackEvent('contact_click', { channel: 'contact_form_open', location: 'speed_dial' });
                 setIsOpen(false);
                 onOpenContactForm();
               }}
               className="group flex items-center justify-between gap-3 h-10 px-3 rounded-xl text-[#18181B] hover:bg-[#18181B] hover:text-[#FAF9F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
             >
               <span className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] font-medium">
-                Email
+                Form
               </span>
-              <Mail className="w-3.5 h-3.5 shrink-0" />
+              <FileText className="w-3.5 h-3.5 shrink-0" />
             </button>
           </motion.div>
         )}

@@ -34,6 +34,8 @@ import { PHOTOS } from './photos.ts';
 import { PUBLIC_ROUTE_PAGES, SITE_BASE_URL, getSeoMetaForRoute } from './seoRoutes.ts';
 import { WILLERBY_HULL_CONTENT, ONLINE_UK_CONTENT, LandingPageContent } from './landingPages.ts';
 import { STROKE_ECONOMY_RULES } from './strokeEconomy.ts';
+import { OK_CORRAL_POSITIONS } from './okCorral.ts';
+import { TIME_STRUCTURING_MODES } from './timeStructuring.ts';
 
 export function escapeHtml(value: string): string {
   return value
@@ -588,10 +590,42 @@ function renderStrokeEconomyBody(): string {
   `;
 }
 
+function renderOkCorralBody(): string {
+  return `
+    <article>
+      <p>Franklin Ernst's OK Corral maps four life positions we hold about our own worth compared to others.</p>
+      <section>
+        <h2>The Four Life Positions</h2>
+        ${OK_CORRAL_POSITIONS.map(
+          (p) => `<div><h3>${escapeHtml(p.title)} (${escapeHtml(p.shortLabel)})</h3><p>${escapeHtml(p.everydayPattern)}</p><p>${escapeHtml(p.adultShift)}</p></div>`,
+        ).join('')}
+      </section>
+    </article>
+  `;
+}
+
+function renderTimeStructuringBody(): string {
+  return `
+    <article>
+      <p>Eric Berne mapped six ways humans structure time, moving from safe distance to real intimacy.</p>
+      <section>
+        <h2>Six Ways We Structure Time</h2>
+        ${TIME_STRUCTURING_MODES.map(
+          (m) => `<div><h3>${escapeHtml(m.step)}. ${escapeHtml(m.title)}</h3><p>${escapeHtml(m.everydayExample)}</p><p>${escapeHtml(m.theCatch)}</p></div>`,
+        ).join('')}
+      </section>
+    </article>
+  `;
+}
+
 export function buildRouteBodyHtml(route: string): string {
   switch (route) {
     case 'stroke-economy':
       return renderStrokeEconomyBody();
+    case 'ok-corral':
+      return renderOkCorralBody();
+    case 'time-structuring':
+      return renderTimeStructuringBody();
     case 'counselling-willerby-hull':
       return renderLandingPageBody(WILLERBY_HULL_CONTENT);
     case 'online-counselling-uk':

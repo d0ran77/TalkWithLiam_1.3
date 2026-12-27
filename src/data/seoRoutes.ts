@@ -148,6 +148,26 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
       "Interactive Transactional Analysis guide to Claude Steiner's five unspoken rules of the Stroke Economy and letting genuine warmth land.",
   },
   {
+    route: 'ok-corral',
+    breadcrumbLabel: 'The OK Corral',
+    title: 'The OK Corral & Life Positions Explained (TA) | Talk With Liam',
+    description:
+      "Plain-English interactive guide to Franklin Ernst's OK Corral in Transactional Analysis: I'm OK, You're OK and the defensive stances we drift into under pressure.",
+    heading: 'The OK Corral',
+    summary:
+      "Interactive Transactional Analysis guide to Franklin Ernst's four life positions and returning to an Adult-to-Adult baseline.",
+  },
+  {
+    route: 'time-structuring',
+    breadcrumbLabel: 'Time Structuring',
+    title: 'Time Structuring Explained (Eric Berne, TA) | Talk With Liam',
+    description:
+      "Plain-English interactive guide to Eric Berne's six ways of structuring time in Transactional Analysis, from withdrawal and busyness to real intimacy.",
+    heading: 'Time Structuring',
+    summary:
+      "Interactive Transactional Analysis guide to Eric Berne's six ways we fill time: Withdrawal, Rituals, Pastimes, Activities, Games and Intimacy.",
+  },
+  {
     route: 'counselling-willerby-hull',
     breadcrumbLabel: 'Willerby & Hull',
     title: 'Counselling in Willerby & Hull | In-Person Therapy (£30) | Talk With Liam',
