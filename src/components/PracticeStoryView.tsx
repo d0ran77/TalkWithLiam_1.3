@@ -11,7 +11,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   ChevronDown,
-  Home,
   MapPin,
   MessageCircle,
   Mail,
@@ -47,37 +46,23 @@ const BEATS = [
   { id: 'story-beat-5', num: '06', label: 'Get in Touch' },
 ] as const;
 
-// One unbroken continuous charcoal line (viewBox 0 0 1000 3200, uniform 1:1 geometry)
-// Draws 5 recognizable pictures tied directly to each chapter title as you scroll past:
-// 1. Two facing chairs (Two humans in a room)
-// 2. Two overlapping speech bubbles (How we work together)
-// 3. Mountain peaks & rising path (Areas of work)
-// 4. House with pitched roof & doorway (Fees & Willerby room)
-// 5. Open book (Common questions)
+// Desktop unbroken continuous charcoal line (viewBox 0 0 1000 3200, uniform 1:1 geometry)
 const CONTINUOUS_STORY_PATH = [
-  // Drop from hero centre
   'M 500 0',
   'C 500 130, 560 190, 625 255',
-
-  // 1. TWO FACING CHAIRS (Right side, x: 625..855, y: 255..385)
-  // Left chair: backrest down to back leg, up to seat, across seat, down front leg
+  // 1. TWO FACING CHAIRS (Right side)
   'L 625 385',
   'L 625 330',
   'L 685 330',
   'L 685 385',
-  // Floor line across to right chair
   'L 795 385',
-  // Right chair: up front leg, across seat, up backrest, down back leg
   'L 795 330',
   'L 855 330',
   'L 855 255',
   'L 855 385',
-  // Exit smoothly downward across centre toward Beat 02 (Left)
   'C 855 470, 560 540, 390 650',
   'C 290 715, 190 760, 185 835',
-
-  // 2. TWO SPEECH BUBBLES (Left side, x: 165..385, y: 835..985)
-  // First bubble (upper-left)
+  // 2. TWO SPEECH BUBBLES (Left side)
   'L 315 835',
   'Q 335 835 335 855',
   'L 335 905',
@@ -89,7 +74,6 @@ const CONTINUOUS_STORY_PATH = [
   'Q 165 925 165 905',
   'L 165 855',
   'Q 165 835 185 835',
-  // Glide into second bubble (lower-right, replying)
   'L 245 835',
   'C 245 885, 255 895, 270 895',
   'L 365 895',
@@ -102,24 +86,18 @@ const CONTINUOUS_STORY_PATH = [
   'L 265 985',
   'Q 245 985 245 965',
   'L 245 935',
-  // Exit smoothly across centre toward Beat 03 (Right)
   'C 245 1090, 520 1180, 625 1355',
-
-  // 3. MOUNTAIN PEAKS & CALM HORIZON (Right side, x: 605..875, y: 1355..1535)
+  // 3. MOUNTAIN PEAKS & CALM HORIZON (Right side)
   'L 605 1525',
   'L 685 1405',
   'L 730 1475',
   'L 785 1375',
   'L 875 1525',
   'L 605 1525',
-  // Calm path line curving out from the valley
   'C 695 1525, 735 1495, 765 1545',
-  // Sweep across centre toward Beat 04 (Left)
   'C 800 1605, 510 1730, 320 1860',
   'C 245 1910, 195 1940, 180 1985',
-
-  // 4. HOUSE / CONSULTING ROOM (Left side, x: 180..360, y: 1900..2095)
-  // Roof peak, chimney, down right wall, base, doorway, left wall
+  // 4. HOUSE / CONSULTING ROOM (Left side)
   'L 270 1905',
   'L 315 1945',
   'L 315 1915',
@@ -135,11 +113,8 @@ const CONTINUOUS_STORY_PATH = [
   'L 198 2095',
   'L 198 1985',
   'L 180 1985',
-  // Exit from house base across centre toward Beat 05 (Right)
   'C 180 2195, 480 2310, 635 2475',
-
-  // 5. OPEN BOOK (Right side, x: 625..865, y: 2475..2625)
-  // Left page top curve, spine, right page top curve, right edge, bottom curves, left edge
+  // 5. OPEN BOOK (Right side)
   'L 625 2595',
   'Q 685 2575 745 2605',
   'L 745 2490',
@@ -150,10 +125,88 @@ const CONTINUOUS_STORY_PATH = [
   'L 865 2485',
   'Q 805 2465 745 2490',
   'L 745 2605',
-  // Sweep gently back to dead-centre above Contact finale
   'C 745 2760, 520 2860, 500 3020',
   'L 500 3150',
 ].join(' ');
+
+// Mobile continuous one-line drawings (each flows cleanly from top-centre stem -> picture -> bottom-centre stem)
+const MOBILE_MOTIF_PATHS: { d: string; endX: number; endY: number }[] = [
+  // 0: Two facing chairs
+  {
+    d: 'M 140 0 L 140 24 C 140 40, 54 32, 54 50 L 54 126 L 54 90 L 96 90 L 96 126 L 184 126 L 184 90 L 226 90 L 226 50 L 226 126 C 226 146, 140 142, 140 168',
+    endX: 140,
+    endY: 168,
+  },
+  // 1: Two speech bubbles
+  {
+    d: 'M 140 0 L 140 24 C 140 36, 72 32, 68 44 L 160 44 Q 174 44 174 58 L 174 90 Q 174 104 160 104 L 100 104 L 78 120 L 84 104 L 68 104 Q 54 104 54 90 L 54 58 Q 54 44 68 44 L 116 44 C 116 74, 122 80, 134 80 L 208 80 Q 222 80 222 94 L 222 124 Q 222 138 208 138 L 194 138 L 204 154 L 176 138 L 140 138 L 140 168',
+    endX: 140,
+    endY: 168,
+  },
+  // 2: Mountain peaks
+  {
+    d: 'M 140 0 L 140 24 C 140 40, 56 44, 48 128 L 106 54 L 136 98 L 176 38 L 232 128 L 48 128 C 104 128, 140 132, 140 168',
+    endX: 140,
+    endY: 168,
+  },
+  // 3: House / Willerby room
+  {
+    d: 'M 140 0 L 140 22 L 76 74 L 90 74 L 90 144 L 126 144 L 126 102 L 154 102 L 154 144 L 190 144 L 190 74 L 204 74 L 182 56 L 182 36 L 168 36 L 168 44 L 140 22 M 140 144 L 140 168',
+    endX: 140,
+    endY: 168,
+  },
+  // 4: Open book
+  {
+    d: 'M 140 0 L 140 42 Q 100 28 58 42 L 58 122 Q 100 108 140 126 L 140 42 Q 180 28 222 42 L 222 122 Q 180 108 140 126 L 140 168',
+    endX: 140,
+    endY: 168,
+  },
+];
+
+const MobileScrollDrawing: React.FC<{ index: number; animated: boolean }> = ({
+  index,
+  animated,
+}) => {
+  const motif = MOBILE_MOTIF_PATHS[index];
+  if (!motif) return null;
+
+  return (
+    <div className="lg:hidden flex justify-center py-4" aria-hidden="true">
+      <svg viewBox="0 0 280 176" className="w-[240px] sm:w-[268px] h-auto overflow-visible">
+        <path
+          d={motif.d}
+          fill="none"
+          stroke="#E7E5E4"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <motion.path
+          d={motif.d}
+          fill="none"
+          stroke="#18181B"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={animated ? { pathLength: 0, opacity: 0.4 } : { pathLength: 1, opacity: 1 }}
+          whileInView={{ pathLength: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1.35, ease: BREATH_EASE }}
+        />
+        <motion.g
+          initial={animated ? { scale: 0, opacity: 0 } : { scale: 1, opacity: 1 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ delay: 1.0, duration: 0.35, ease: BREATH_EASE }}
+          style={{ originX: `${motif.endX}px`, originY: `${motif.endY}px` }}
+        >
+          <circle cx={motif.endX} cy={motif.endY} r="9" fill="#18181B" fillOpacity="0.12" />
+          <circle cx={motif.endX} cy={motif.endY} r="3.8" fill="#18181B" />
+        </motion.g>
+      </svg>
+    </div>
+  );
+};
 
 export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
   activeSectionIndex,
@@ -302,24 +355,61 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         }}
       />
 
-      {/* Minimal Single Home Icon (Top-Left only — zero clutter across the top) */}
-      <div className="fixed top-4 left-4 sm:top-6 sm:left-6 z-40">
-        <button
+      {/* Animated Home Icon: Centred on Mobile, Top-Left on Desktop */}
+      <div className="fixed top-4 left-1/2 -translate-x-1/2 lg:left-6 lg:translate-x-0 lg:top-6 z-40">
+        <motion.button
           type="button"
           id="practice-story-home-btn"
+          initial={isAnimated ? { opacity: 0, y: -10, scale: 0.9 } : false}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: BREATH_EASE }}
+          whileHover={isAnimated ? { scale: 1.08, y: -1 } : undefined}
+          whileTap={isAnimated ? { scale: 0.94 } : undefined}
           onClick={() => {
             playSoftThump('default');
             onBackToLanding();
           }}
           aria-label="Return to homepage"
           title="Return to homepage"
-          className="w-10 h-10 rounded-full bg-white/85 backdrop-blur-xl border border-stone-200/90 shadow-[0_6px_20px_-6px_rgba(24,24,27,0.12)] flex items-center justify-center text-stone-700 hover:text-[#18181B] hover:bg-white transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+          className="group relative w-11 h-11 rounded-full bg-white/85 backdrop-blur-xl border border-stone-200/90 shadow-[0_8px_22px_-8px_rgba(24,24,27,0.16)] flex items-center justify-center text-[#18181B] hover:bg-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
         >
-          <Home className="w-4 h-4" />
-        </button>
+          {/* Subtle animated breathing ring */}
+          {isAnimated && (
+            <motion.span
+              aria-hidden="true"
+              animate={{ scale: [1, 1.22, 1], opacity: [0.3, 0, 0.3] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute inset-0 rounded-full border border-[#18181B]/25"
+            />
+          )}
+          {/* Self-drawing minimalist charcoal Home SVG */}
+          <svg
+            viewBox="0 0 24 24"
+            className="w-[18px] h-[18px] text-[#18181B]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <motion.path
+              d="M3 10.5 L12 3 L21 10.5"
+              initial={isAnimated ? { pathLength: 0 } : { pathLength: 1 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: BREATH_EASE }}
+            />
+            <motion.path
+              d="M5 9.5 V20 H19 V9.5 M9.5 20 V14.5 H14.5 V20"
+              initial={isAnimated ? { pathLength: 0 } : { pathLength: 1 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 0.85, delay: 0.35, ease: BREATH_EASE }}
+            />
+          </svg>
+        </motion.button>
       </div>
 
-      {/* Right-Edge Minimal Vertical Progress & Jump Rail (Desktop only, appears after hero) */}
+      {/* Right-Edge Minimal Vertical Progress & Jump Rail (Desktop only) */}
       <AnimatePresence>
         {showRail && (
           <motion.nav
@@ -365,7 +455,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         className="flex-1 w-full overflow-y-auto relative z-10 scroll-smooth"
       >
         {/* HERO INTRO BEAT */}
-        <section className="min-h-[88vh] w-full flex flex-col items-center justify-center text-center px-6 pt-20 pb-10 relative">
+        <section className="min-h-[86vh] w-full flex flex-col items-center justify-center text-center px-6 pt-24 pb-10 relative">
           <motion.div
             initial={isAnimated ? { opacity: 0, y: 18 } : false}
             animate={{ opacity: 1, y: 0 }}
@@ -376,11 +466,11 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               PSYCHOTHERAPEUTIC COUNSELLING · WILLERBY &amp; ONLINE UK
             </p>
             <h1 className="text-[40px] sm:text-[60px] lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.04] text-[#18181B] text-balance">
-              Behind every pattern is{' '}
-              <span className="text-stone-500 font-serif italic font-normal">a human story.</span>
+              Behind every human story is{' '}
+              <span className="text-stone-500 font-serif italic font-normal">a pattern.</span>
             </h1>
             <p className="text-[16px] sm:text-[19px] leading-[1.65] text-stone-600 max-w-xl mx-auto">
-              Grounded, Adult-to-Adult therapy without pedestals, scripts or waiting lists.
+              I sit down with you as another human being and help unpick what keeps pulling you back into the same loops.
             </p>
           </motion.div>
 
@@ -401,8 +491,8 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
 
         {/* CONTINUOUS SINGLE-LINE STORY BODY */}
         <div className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 pb-24">
-          {/* Fixed-aspect wrapper so the 1-line drawings (chairs, speech bubbles, mountains, house, open book) never distort */}
           <div ref={storyBodyRef} className="relative w-full lg:min-h-[3200px]">
+            {/* Desktop Continuous Unbroken Path + Live Ringed Tip Dot */}
             <div
               aria-hidden="true"
               className="hidden lg:block pointer-events-none absolute inset-x-0 top-0 h-[3200px] z-0"
@@ -412,7 +502,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 preserveAspectRatio="xMidYMin meet"
                 className="w-full h-full overflow-visible"
               >
-                {/* Faint warm-grey guide of the full continuous path */}
                 <path
                   d={CONTINUOUS_STORY_PATH}
                   fill="none"
@@ -421,8 +510,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-
-                {/* Live scroll-drawn charcoal ink path */}
                 <path
                   ref={pathRef}
                   d={CONTINUOUS_STORY_PATH}
@@ -436,8 +523,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                     strokeDashoffset: dashOffset,
                   }}
                 />
-
-                {/* Live ringed charcoal pen-tip dot riding the exact leading tip */}
                 <g transform={`translate(${tipPoint.x}, ${tipPoint.y})`}>
                   <circle r="13" fill="#18181B" fillOpacity="0.12" />
                   <circle r="4.8" fill="#18181B" />
@@ -445,10 +530,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               </svg>
             </div>
 
-            {/* BEAT 01 — LEFT TEXT, TWO FACING CHAIRS DRAWN ON RIGHT */}
+            {/* BEAT 01 — LEFT TEXT, TWO FACING CHAIRS */}
             <section
               id="story-beat-0"
-              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="lg:h-[620px] py-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
@@ -471,12 +556,13 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 </p>
               </motion.div>
               <div className="hidden lg:block lg:col-span-7" />
+              <MobileScrollDrawing index={0} animated={isAnimated} />
             </section>
 
-            {/* BEAT 02 — TWO SPEECH BUBBLES DRAWN ON LEFT, RIGHT TEXT */}
+            {/* BEAT 02 — TWO SPEECH BUBBLES, RIGHT TEXT */}
             <section
               id="story-beat-1"
-              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="lg:h-[620px] py-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative z-10"
             >
               <div className="hidden lg:block lg:col-span-7" />
               <motion.div
@@ -507,12 +593,13 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </motion.div>
+              <MobileScrollDrawing index={1} animated={isAnimated} />
             </section>
 
-            {/* BEAT 03 — LEFT TEXT, MOUNTAINS & PATH DRAWN ON RIGHT */}
+            {/* BEAT 03 — LEFT TEXT, MOUNTAIN PEAKS */}
             <section
               id="story-beat-2"
-              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="lg:h-[620px] py-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
@@ -539,12 +626,13 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 </div>
               </motion.div>
               <div className="hidden lg:block lg:col-span-7" />
+              <MobileScrollDrawing index={2} animated={isAnimated} />
             </section>
 
-            {/* BEAT 04 — HOUSE DRAWN ON LEFT, RIGHT £30 STAT */}
+            {/* BEAT 04 — HOUSE, RIGHT £30 STAT */}
             <section
               id="story-beat-3"
-              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="lg:h-[620px] py-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative z-10"
             >
               <div className="hidden lg:block lg:col-span-7" />
               <motion.div
@@ -584,12 +672,13 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                   <span>Parking &amp; Willerby room guide</span>
                 </button>
               </motion.div>
+              <MobileScrollDrawing index={3} animated={isAnimated} />
             </section>
 
-            {/* BEAT 05 — LEFT FAQS, OPEN BOOK DRAWN ON RIGHT */}
+            {/* BEAT 05 — LEFT FAQS, OPEN BOOK */}
             <section
               id="story-beat-4"
-              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="lg:h-[620px] py-10 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
@@ -646,11 +735,12 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 </div>
               </motion.div>
               <div className="hidden lg:block lg:col-span-6" />
+              <MobileScrollDrawing index={4} animated={isAnimated} />
             </section>
           </div>
 
           {/* BEAT 06 — FINALE: Thread Terminates into Contact & Free Intro Chat */}
-          <section id="story-beat-5" className="pt-14 sm:pt-20 pb-10 relative z-10">
+          <section id="story-beat-5" className="pt-10 sm:pt-16 pb-10 relative z-10">
             <div className="max-w-3xl mx-auto text-center space-y-5 mb-12">
               <div className="flex justify-center">
                 <svg viewBox="0 0 64 64" className="w-12 h-12 text-[#18181B]" aria-hidden="true">
