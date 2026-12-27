@@ -100,7 +100,7 @@ export const DramaTriangleInteractiveLab: React.FC = () => {
     >
       <div className="max-w-2xl space-y-2">
         <p className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium">
-          WATCH THE SWITCH IN MOTION
+          02 · WATCH THE SWITCH IN MOTION
         </p>
         <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-[#18181B]">
           How one person travels round all three corners.
@@ -147,8 +147,8 @@ export const DramaTriangleInteractiveLab: React.FC = () => {
           {/* Animated Morphing SVG */}
           <div className="md:col-span-6 flex flex-col items-center">
             <svg
-              viewBox="0 0 320 236"
-              className="w-full max-w-[330px] h-auto overflow-visible"
+              viewBox="-10 0 340 242"
+              className="w-full max-w-[340px] h-auto overflow-visible"
               role="img"
               aria-label="Animated Drama Triangle morphing into Winner's Triangle"
             >

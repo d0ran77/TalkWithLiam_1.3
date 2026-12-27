@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Anchor, Waves, Check } from 'lucide-react';
 import { playSoftThump } from '../utils/sound.ts';
 import { MobileBrandHeader } from './MobileBrandHeader.tsx';
+import { LifeScriptsInteractiveLab } from './LifeScriptsInteractiveLab.tsx';
 import {
   LIFE_SCRIPTS_INTRO,
   TA_DRIVERS,
@@ -879,6 +880,9 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
               </div>
             </div>
           </section>
+
+          {/* Interactive Driver Pressure to Adult Permission Lab */}
+          <LifeScriptsInteractiveLab />
 
           {/* 5. Low-Pressure Closing Note & Cross-Links */}
           <section

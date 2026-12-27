@@ -167,14 +167,14 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
   // Smoothly inverts between Drama (inverted ▽) and Winner (upright △)
   const vertexCoords = isWinner
     ? {
-        topLeftOrBottomLeft: { id: 'assertive' as const, label: 'Assertive', sub: 'Clear limits', x: 21, y: 78 },
-        topRightOrBottomRight: { id: 'caring' as const, label: 'Caring', sub: 'Warmth & support', x: 79, y: 78 },
-        bottomOrApex: { id: 'vulnerable' as const, label: 'Vulnerable', sub: 'Honest feeling', x: 50, y: 20 },
+        topLeftOrBottomLeft: { id: 'assertive' as const, label: 'Assertive', sub: 'Clear limits', x: 18, y: 79 },
+        topRightOrBottomRight: { id: 'caring' as const, label: 'Caring', sub: 'Warmth & support', x: 82, y: 79 },
+        bottomOrApex: { id: 'vulnerable' as const, label: 'Vulnerable', sub: 'Honest feeling', x: 50, y: 18 },
       }
     : {
-        topLeftOrBottomLeft: { id: 'persecutor' as const, label: 'Persecutor', sub: 'Blames or pushes', x: 21, y: 22 },
-        topRightOrBottomRight: { id: 'rescuer' as const, label: 'Rescuer', sub: 'Takes over & fixes', x: 79, y: 22 },
-        bottomOrApex: { id: 'victim' as const, label: 'Victim', sub: 'Feels trapped', x: 50, y: 80 },
+        topLeftOrBottomLeft: { id: 'persecutor' as const, label: 'Persecutor', sub: 'Blames or pushes', x: 18, y: 20 },
+        topRightOrBottomRight: { id: 'rescuer' as const, label: 'Rescuer', sub: 'Takes over & fixes', x: 82, y: 20 },
+        bottomOrApex: { id: 'victim' as const, label: 'Victim', sub: 'Feels trapped', x: 50, y: 82 },
       };
 
   const trianglePointsSvg = isWinner ? '200,60 84,234 316,234' : '84,66 316,66 200,240';
@@ -267,12 +267,37 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
             </div>
           </header>
 
-          {/* Top Switcher: Mode Pill Toggle + Optional Quick Switch to PAC Model */}
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-between gap-4">
+          {/* 01. The Roles & The Way Out */}
+          <div className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-[#E4E4E7] space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl space-y-1.5">
+                <p className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium">
+                  01 · THE ROLES &amp; THE WAY OUT
+                </p>
+                <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-[#18181B]">
+                  Compare the Drama Triangle with the Winner&apos;s Triangle.
+                </h2>
+              </div>
+
+              {onGoToPacModel && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftThump('pill');
+                    onGoToPacModel();
+                  }}
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.14em] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>See also: The PAC Model</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
             <div
               role="tablist"
               aria-label="Switch between The Drama Triangle and The Winner's Triangle"
-              className="inline-flex items-center p-1 rounded-full bg-white/55 border border-white/85 ring-1 ring-[#18181B]/[0.06] shadow-[0_2px_8px_rgba(24,24,27,0.04)] max-w-full"
+              className="inline-flex items-center p-1 rounded-full bg-white/75 border border-stone-200/90 shadow-[0_2px_8px_rgba(24,24,27,0.04)] max-w-full"
             >
               <button
                 type="button"
@@ -306,20 +331,6 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
                 The Winner&apos;s Triangle <span className="hidden sm:inline opacity-80 font-normal">(the way out)</span>
               </button>
             </div>
-
-            {onGoToPacModel && (
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftThump('pill');
-                  onGoToPacModel();
-                }}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.14em] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>See also: The PAC Model</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            )}
           </div>
 
           {/* Interactive Split: SVG Triangle Diagram (Left/Top) + Role Breakdown Card (Right/Bottom) */}
@@ -327,10 +338,10 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
             id="triangle-explorer-panel"
             role="tabpanel"
             aria-labelledby={isWinner ? 'mode-tab-winner' : 'mode-tab-drama'}
-            className="mt-7 sm:mt-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-stretch"
+            className="mt-5 sm:mt-6 grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-8 items-stretch"
           >
             {/* Left / Top Column: Interactive SVG Triangle Diagram */}
-            <div className="lg:col-span-5 bg-white/45 border border-white/80 ring-1 ring-[#18181B]/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_16px_-6px_rgba(24,24,27,0.05)] rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
+            <div className="xl:col-span-6 bg-white/80 border border-stone-200/90 shadow-[0_8px_30px_rgba(24,24,27,0.04)] rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
               <div className="flex items-center justify-between gap-2 pb-2">
                 <span
                   className={`font-mono text-[10.5px] uppercase tracking-[0.18em] font-medium transition-colors duration-300 ${
@@ -346,7 +357,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
               </div>
 
               {/* Aspect-Locked Interactive SVG + Clickable Accessible Vertices */}
-              <div className="relative w-full max-w-[400px] mx-auto aspect-[4/3] my-2 select-none">
+              <div className="relative w-full max-w-[440px] mx-auto aspect-[4/3] my-4 px-2 select-none">
                 <svg
                   viewBox="0 0 400 300"
                   className="w-full h-full overflow-visible"
@@ -451,7 +462,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
                         top: `${node.y}%`,
                         transition: 'left 420ms cubic-bezier(0.16, 1, 0.3, 1), top 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease',
                       }}
-                      className={`-translate-x-1/2 -translate-y-1/2 absolute z-10 min-w-[110px] sm:min-w-[122px] px-3 py-2 rounded-xl border text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] ${
+                      className={`-translate-x-1/2 -translate-y-1/2 absolute z-10 min-w-[104px] sm:min-w-[116px] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFFFF] ${
                         isSelected
                           ? isWinner
                             ? 'bg-[#2D5A43] text-[#FFFFFF] border-[#2D5A43] shadow-[0_8px_22px_rgba(45,90,67,0.28)] scale-[1.04] focus-visible:ring-[#2D5A43]'
@@ -491,8 +502,8 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
             {/* Right / Bottom Column: Role Breakdown Panel */}
             <div
               aria-live="polite"
-              className={`lg:col-span-7 bg-white/45 border ring-1 ring-[#18181B]/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_16px_-6px_rgba(24,24,27,0.05)] rounded-2xl p-5 sm:p-8 flex flex-col justify-between transition-colors duration-300 ${
-                isWinner ? 'border-[#2D5A43]/35' : 'border-white/80'
+              className={`xl:col-span-6 bg-white/80 border shadow-[0_8px_30px_rgba(24,24,27,0.04)] rounded-3xl p-5 sm:p-7 flex flex-col justify-between transition-colors duration-300 ${
+                isWinner ? 'border-[#2D5A43]/35' : 'border-stone-200/90'
               }`}
             >
               <div className="space-y-5">
@@ -576,14 +587,17 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
             </div>
           </section>
 
-          {/* Real-Life Scenario Switcher (Bottom Section) */}
+          {/* 02. Interactive Karpman Switch & Winner's Triangle Morph Lab */}
+          <DramaTriangleInteractiveLab />
+
+          {/* 03. Real-Life Scenario Switcher */}
           <section
             aria-labelledby="drama-scenarios-heading"
             className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-[#E4E4E7]"
           >
             <div className="space-y-2 mb-5">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#71717A]">
-                REAL-LIFE SCENARIOS
+                03 · REAL-LIFE SCENARIOS
               </p>
               <h2
                 id="drama-scenarios-heading"
@@ -705,9 +719,6 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
               </p>
             </div>
           </section>
-
-          {/* Interactive Karpman Switch & Winner's Triangle Morph Lab */}
-          <DramaTriangleInteractiveLab />
 
           {/* Short Video Explainer Section (Liam's YouTube Short) */}
           <section

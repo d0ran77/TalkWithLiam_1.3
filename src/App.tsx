@@ -1951,6 +1951,7 @@ export default function App() {
                 {/* Non-sticky Footer anchored at bottom of desktop left sidebar */}
                 <div className="mt-auto pt-6 pb-2 w-full flex justify-start shrink-0">
                   <Footer
+                    layout="sidebar"
                     onOpenPrivacy={() => setIsPrivacyOpen(true)}
                     onOpenHelpline={() => setIsHelplineOpen(true)}
                     onOpenLocation={() => setIsLocationOpen(true)}
