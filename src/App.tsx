@@ -62,6 +62,7 @@ import { PacModel3DPreviewPage } from './components/PacModel3DPreviewPage.tsx';
 import { DramaTriangle3DPreviewPage } from './components/DramaTriangle3DPreviewPage.tsx';
 import { FloatingConnectSpeedDial } from './components/FloatingConnectSpeedDial.tsx';
 import { PracticeGuideView, PracticeGuideSectionJump } from './components/PracticeGuideView.tsx';
+import { PracticeStoryView } from './components/PracticeStoryView.tsx';
 import { MobileBrandHeader } from './components/MobileBrandHeader.tsx';
 import { WillerbyRouteGuideProvider } from './hooks/useWillerbyRouteGuide.tsx';
 import {
@@ -1783,8 +1784,29 @@ export default function App() {
                 }}
               />
             </motion.div>
-          ) : viewMode === 'practice' ||
-            viewMode === 'ta-theory' ||
+          ) : viewMode === 'practice' ? (
+            <motion.div
+              key="practice-story-fullbleed-wrapper"
+              initial={PAGE_BREATH_INITIAL}
+              animate={PAGE_BREATH_ANIMATE}
+              exit={PAGE_BREATH_EXIT}
+              className="w-full flex-1 h-full min-h-0 relative overflow-hidden flex flex-col"
+            >
+              <PracticeStoryView
+                activeSectionIndex={currentSlideIndex}
+                sectionJumpRequest={sectionJumpRequest}
+                onSectionChange={handlePracticeSectionChange}
+                onBackToLanding={() => handleSelectViewMode('minimal')}
+                onGoToAbout={() => handleSelectViewMode('portrait')}
+                onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                onCopyEmail={handleCopyEmail}
+                copiedEmail={copiedEmail}
+                onOpenPrivacy={() => setIsPrivacyOpen(true)}
+                onOpenHelpline={() => setIsHelplineOpen(true)}
+                onOpenLocation={() => setIsLocationOpen(true)}
+              />
+            </motion.div>
+          ) : viewMode === 'ta-theory' ||
             viewMode === 'pac-model' ||
             viewMode === 'drama-triangle' ||
             viewMode === 'life-scripts' ||
@@ -2146,23 +2168,18 @@ export default function App() {
                       className="w-full h-full flex flex-col min-h-0"
                     >
                       {viewMode === 'practice' ? (
-                        <PracticeGuideView
+                        <PracticeStoryView
                           activeSectionIndex={currentSlideIndex}
                           sectionJumpRequest={sectionJumpRequest}
                           onSectionChange={handlePracticeSectionChange}
                           onBackToLanding={() => handleSelectViewMode('minimal')}
                           onGoToAbout={() => handleSelectViewMode('portrait')}
                           onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
-                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
-                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
-                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                           onCopyEmail={handleCopyEmail}
                           copiedEmail={copiedEmail}
                           onOpenPrivacy={() => setIsPrivacyOpen(true)}
                           onOpenHelpline={() => setIsHelplineOpen(true)}
                           onOpenLocation={() => setIsLocationOpen(true)}
-                          onOpenOverview={() => setIsOverviewOpen(true)}
-                          onOpenTrialLab={() => handleSelectViewMode('trial-pac')}
                         />
                       ) : viewMode === 'ta-theory' ? (
                         <TaTheoryPage
