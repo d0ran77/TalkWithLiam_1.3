@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import {
   motion,
-  useScroll,
+  useMotionValue,
   useSpring,
   useReducedMotion,
   useMotionValueEvent,
@@ -72,107 +72,98 @@ const DESKTOP_CONTINUOUS_PATH = [
   'L 500 3150',
 ].join(' ');
 
-// Mobile/tablet in-flow continuous one-line sketches (viewBox 0 0 360 180)
-// Rendered directly in normal flow between beats on < lg so drawings NEVER clash with text or FAQs at any screen width,
-// while each drawing is live scroll-scrubbed with its own moving ringed charcoal tip dot.
-const MOBILE_BEAT_PATHS: Record<'chairs' | 'bubbles' | 'mountains' | 'house' | 'book', string> = {
-  chairs:
-    'M 180 4 C 180 28, 92 24, 92 48 L 92 136 L 92 96 L 138 96 L 138 136 L 222 136 L 222 96 L 268 96 L 268 48 L 268 136 C 268 158, 180 154, 180 176',
-  bubbles:
-    'M 180 4 C 180 24, 232 22, 232 36 L 116 36 Q 100 36 100 52 L 100 84 Q 100 100 116 100 L 134 100 L 122 118 L 154 100 L 216 100 Q 232 100 232 84 L 232 52 Q 232 36 216 36 L 168 36 C 168 68, 175 74, 188 74 L 254 74 Q 270 74 270 90 L 270 122 Q 270 138 254 138 L 238 138 L 250 156 L 218 138 L 180 138 L 180 176',
-  mountains:
-    'M 180 4 C 180 28, 86 38, 86 138 L 146 62 L 178 108 L 216 48 L 276 138 L 86 138 C 145 138, 180 150, 180 176',
-  house:
-    'M 180 4 C 180 26, 114 54, 114 80 L 180 26 L 208 49 L 208 40 L 222 40 L 222 60 L 246 80 L 232 80 L 232 150 L 196 150 L 196 108 L 164 108 L 164 150 L 128 150 L 128 80 L 128 150 L 180 150 L 180 176',
-  book:
-    'M 180 4 C 180 26, 96 24, 96 50 L 96 128 Q 138 115 180 133 L 180 55 Q 138 41 96 53 L 96 128 Q 138 115 180 133 Q 222 115 264 128 L 264 53 Q 222 41 180 55 L 180 133 L 180 176',
-};
-
-const MobileBeatSketch: React.FC<{
+interface ArtSlotRect {
   kind: 'chairs' | 'bubbles' | 'mountains' | 'house' | 'book';
-  scrollContainerRef: React.RefObject<HTMLDivElement | null>;
-  isAnimated: boolean;
-}> = ({ kind, scrollContainerRef, isAnimated }) => {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-  const pathRef = useRef<SVGPathElement | null>(null);
-  const [totalLen, setTotalLen] = useState(900);
-  const [offset, setOffset] = useState(isAnimated ? 900 : 0);
-  const [tip, setTip] = useState<{ x: number; y: number }>({ x: 180, y: 4 });
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
-  const { scrollYProgress } = useScroll({
-    container: scrollContainerRef,
-    target: wrapRef,
-    offset: ['start 90%', 'end 38%'],
-  });
+// Build ONE unbroken continuous charcoal path on mobile/tablet (< lg) using live DOM-measured slot positions
+// (Exact same architectural pattern as copingwithcapitalism.com: runs down the reserved left gutter beside every text block,
+// swings into each measured in-flow art slot to draw the 5 pictures, and adapts automatically to any width or FAQ toggle!)
+function buildMobileContinuousPath(width: number, height: number, slots: ArtSlotRect[]): string {
+  const W = Math.max(280, Math.round(width));
+  const H = Math.max(600, Math.round(height));
+  const gx = 12; // Dedicated left-gutter corridor (text starts at pl-10 = 40px)
+  const midX = +(W / 2).toFixed(1);
 
-  const smooth = useSpring(scrollYProgress, {
-    stiffness: 135,
-    damping: 24,
-    restDelta: 0.0005,
-  });
+  if (slots.length === 0) {
+    return `M ${midX} 0 C ${midX} 36, ${gx} 32, ${gx} 84 L ${gx} ${H - 60} C ${gx} ${H - 24}, ${midX} ${H - 28}, ${midX} ${H - 4}`;
+  }
 
-  const syncSketch = useCallback(
-    (progress: number) => {
-      const el = pathRef.current;
-      if (!el) return;
-      try {
-        const len = el.getTotalLength();
-        setTotalLen(len);
-        const clamped = isAnimated ? Math.max(0, Math.min(1, progress)) : 1;
-        const drawn = clamped * len;
-        setOffset(len - drawn);
-        const pt = el.getPointAtLength(drawn);
-        setTip({ x: pt.x, y: pt.y });
-      } catch {
-        // ignore SVG measurement fallback
+  const parts: string[] = [`M ${midX} 0`, `C ${midX} 34, ${gx} 28, ${gx} 74`];
+
+  slots.forEach((slot, idx) => {
+    const px = (rx: number) => +(slot.x + rx * slot.w).toFixed(1);
+    const py = (ry: number) => +(slot.y + ry * slot.h).toFixed(1);
+    const isLast = idx === slots.length - 1;
+
+    // Run quietly down the left gutter beside the current beat's copy
+    const entryY = Math.max(80, +(slot.y - 10).toFixed(1));
+    parts.push(`L ${gx} ${entryY}`);
+
+    if (slot.kind === 'chairs') {
+      // 1. TWO FACING CHAIRS
+      parts.push(
+        `C ${gx} ${py(0.18)}, ${px(0.1)} ${py(0.02)}, ${px(0.1)} ${py(0.16)}`,
+        `L ${px(0.1)} ${py(0.86)} L ${px(0.1)} ${py(0.54)} L ${px(0.36)} ${py(0.54)} L ${px(0.36)} ${py(0.86)}`,
+        `L ${px(0.64)} ${py(0.86)} L ${px(0.64)} ${py(0.54)} L ${px(0.9)} ${py(0.54)} L ${px(0.9)} ${py(0.16)} L ${px(0.9)} ${py(0.86)}`
+      );
+      if (!isLast) {
+        parts.push(`C ${px(0.9)} ${py(1.06)}, ${gx} ${py(0.96)}, ${gx} ${py(1.16)}`);
       }
-    },
-    [isAnimated]
-  );
-
-  useEffect(() => {
-    syncSketch(smooth.get());
-  }, [syncSketch, smooth]);
-
-  useMotionValueEvent(smooth, 'change', (latest) => {
-    if (!isAnimated) return;
-    syncSketch(latest);
+    } else if (slot.kind === 'bubbles') {
+      // 2. TWO SPEECH BUBBLES
+      parts.push(
+        `C ${gx} ${py(0.16)}, ${px(0.64)} ${py(0.02)}, ${px(0.64)} ${py(0.12)}`,
+        `L ${px(0.16)} ${py(0.12)} Q ${px(0.06)} ${py(0.12)} ${px(0.06)} ${py(0.24)} L ${px(0.06)} ${py(0.46)} Q ${px(0.06)} ${py(0.58)} ${px(0.16)} ${py(0.58)}`,
+        `L ${px(0.26)} ${py(0.58)} L ${px(0.18)} ${py(0.70)} L ${px(0.36)} ${py(0.58)} L ${px(0.62)} ${py(0.58)} Q ${px(0.72)} ${py(0.58)} ${px(0.72)} ${py(0.46)} L ${px(0.72)} ${py(0.24)} Q ${px(0.72)} ${py(0.12)} ${px(0.62)} ${py(0.12)}`,
+        `L ${px(0.44)} ${py(0.12)} C ${px(0.44)} ${py(0.36)}, ${px(0.48)} ${py(0.40)}, ${px(0.56)} ${py(0.40)}`,
+        `L ${px(0.84)} ${py(0.40)} Q ${px(0.94)} ${py(0.40)} ${px(0.94)} ${py(0.52)} L ${px(0.94)} ${py(0.74)} Q ${px(0.94)} ${py(0.86)} ${px(0.84)} ${py(0.86)}`,
+        `L ${px(0.74)} ${py(0.86)} L ${px(0.82)} ${py(0.98)} L ${px(0.64)} ${py(0.86)} L ${px(0.44)} ${py(0.86)}`
+      );
+      if (!isLast) {
+        parts.push(`C ${px(0.22)} ${py(0.86)}, ${gx} ${py(0.96)}, ${gx} ${py(1.14)}`);
+      }
+    } else if (slot.kind === 'mountains') {
+      // 3. MOUNTAIN PEAKS
+      parts.push(
+        `C ${gx} ${py(0.38)}, ${px(0.06)} ${py(0.62)}, ${px(0.06)} ${py(0.86)}`,
+        `L ${px(0.36)} ${py(0.28)} L ${px(0.50)} ${py(0.60)} L ${px(0.68)} ${py(0.14)} L ${px(0.94)} ${py(0.86)} L ${px(0.06)} ${py(0.86)}`
+      );
+      if (!isLast) {
+        parts.push(`C ${px(0.06)} ${py(1.04)}, ${gx} ${py(0.98)}, ${gx} ${py(1.16)}`);
+      }
+    } else if (slot.kind === 'house') {
+      // 4. HOUSE / CONSULTING ROOM
+      parts.push(
+        `C ${gx} ${py(0.26)}, ${px(0.14)} ${py(0.34)}, ${px(0.14)} ${py(0.48)}`,
+        `L ${px(0.50)} ${py(0.12)} L ${px(0.65)} ${py(0.27)} L ${px(0.65)} ${py(0.18)} L ${px(0.74)} ${py(0.18)} L ${px(0.74)} ${py(0.35)}`,
+        `L ${px(0.86)} ${py(0.48)} L ${px(0.77)} ${py(0.48)} L ${px(0.77)} ${py(0.88)}`,
+        `L ${px(0.58)} ${py(0.88)} L ${px(0.58)} ${py(0.60)} L ${px(0.42)} ${py(0.60)} L ${px(0.42)} ${py(0.88)}`,
+        `L ${px(0.23)} ${py(0.88)} L ${px(0.23)} ${py(0.48)} L ${px(0.23)} ${py(0.88)}`
+      );
+      if (!isLast) {
+        parts.push(`C ${px(0.23)} ${py(1.04)}, ${gx} ${py(0.98)}, ${gx} ${py(1.16)}`);
+      }
+    } else if (slot.kind === 'book') {
+      // 5. OPEN BOOK
+      parts.push(
+        `C ${gx} ${py(0.22)}, ${px(0.10)} ${py(0.16)}, ${px(0.10)} ${py(0.26)}`,
+        `L ${px(0.10)} ${py(0.82)} Q ${px(0.30)} ${py(0.72)} ${px(0.50)} ${py(0.86)}`,
+        `L ${px(0.50)} ${py(0.28)} Q ${px(0.30)} ${py(0.16)} ${px(0.10)} ${py(0.26)}`,
+        `L ${px(0.10)} ${py(0.82)} Q ${px(0.30)} ${py(0.72)} ${px(0.50)} ${py(0.86)}`,
+        `Q ${px(0.70)} ${py(0.72)} ${px(0.90)} ${py(0.82)} L ${px(0.90)} ${py(0.26)}`,
+        `Q ${px(0.70)} ${py(0.16)} ${px(0.50)} ${py(0.28)} L ${px(0.50)} ${py(0.86)}`
+      );
+      parts.push(`C ${px(0.50)} ${Math.min(H - 12, +(slot.y + slot.h + 26).toFixed(1))}, ${midX} ${Math.max(+(slot.y + slot.h).toFixed(1), H - 24)}, ${midX} ${H - 6}`);
+    }
   });
 
-  const d = MOBILE_BEAT_PATHS[kind];
-  return (
-    <div
-      ref={wrapRef}
-      aria-hidden="true"
-      className="lg:hidden w-full max-w-[360px] mx-auto my-6 h-[180px] flex items-center justify-center pointer-events-none"
-    >
-      <svg viewBox="0 0 360 180" className="w-full h-full overflow-visible">
-        <path
-          d={d}
-          fill="none"
-          stroke="#E7E5E4"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          ref={pathRef}
-          d={d}
-          fill="none"
-          stroke="#18181B"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ strokeDasharray: totalLen, strokeDashoffset: offset }}
-        />
-        <g transform={`translate(${tip.x}, ${tip.y})`}>
-          <circle r="10.5" fill="#18181B" fillOpacity="0.14" />
-          <circle r="4.2" fill="#18181B" />
-        </g>
-      </svg>
-    </div>
-  );
-};
+  return parts.join(' ');
+}
 
 export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
   activeSectionIndex,
@@ -191,12 +182,17 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
 
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const storyBodyRef = useRef<HTMLDivElement | null>(null);
-  const desktopPathRef = useRef<SVGPathElement | null>(null);
-  const desktopSamplesRef = useRef<Array<{ len: number; maxY: number }>>([]);
+  const activePathRef = useRef<SVGPathElement | null>(null);
+  const pathSamplesRef = useRef<Array<{ len: number; maxY: number }>>([]);
 
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
+  const [mobileSvgBox, setMobileSvgBox] = useState<{ w: number; h: number; d: string }>({
+    w: 342,
+    h: 2800,
+    d: 'M 171 0 L 171 2800',
+  });
   const [activeBeat, setActiveBeat] = useState<number>(activeSectionIndex);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [showRail, setShowRail] = useState<boolean>(false);
@@ -204,7 +200,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
   const [pathLength, setPathLength] = useState<number>(6200);
   const [dashOffset, setDashOffset] = useState<number>(isAnimated ? 6200 : 0);
   const [tipPoint, setTipPoint] = useState<{ x: number; y: number }>({
-    x: 500,
+    x: isDesktop ? 500 : 171,
     y: 0,
   });
 
@@ -216,55 +212,69 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    container: scrollContainerRef,
-    target: storyBodyRef,
-    offset: ['start 72%', 'end 84%'],
-  });
+  // Measure live DOM positions of storyBody + mobile art slots (handles resize & FAQ accordion changes automatically!)
+  const measureMobilePath = useCallback(() => {
+    if (isDesktop) return;
+    const body = storyBodyRef.current;
+    if (!body) return;
+    const bodyRect = body.getBoundingClientRect();
+    if (bodyRect.width < 100 || bodyRect.height < 200) return;
+    const slotEls = Array.from(body.querySelectorAll<HTMLElement>('[data-art-slot]'));
+    const slots: ArtSlotRect[] = slotEls.map((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        kind: (el.dataset.artSlot as ArtSlotRect['kind']) || 'chairs',
+        x: r.left - bodyRect.left,
+        y: r.top - bodyRect.top,
+        w: r.width,
+        h: r.height,
+      };
+    });
+    const d = buildMobileContinuousPath(bodyRect.width, bodyRect.height, slots);
+    setMobileSvgBox((prev) =>
+      prev.w === Math.round(bodyRect.width) && prev.h === Math.round(bodyRect.height) && prev.d === d
+        ? prev
+        : { w: Math.round(bodyRect.width), h: Math.round(bodyRect.height), d }
+    );
+  }, [isDesktop]);
 
-  const smoothThread = useSpring(scrollYProgress, {
-    stiffness: 115,
-    damping: 24,
+  useEffect(() => {
+    if (isDesktop) return;
+    const body = storyBodyRef.current;
+    if (!body) return;
+    measureMobilePath();
+    const ro = new ResizeObserver(() => measureMobilePath());
+    ro.observe(body);
+    window.addEventListener('resize', measureMobilePath);
+    const t = window.setTimeout(measureMobilePath, 260);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureMobilePath);
+      window.clearTimeout(t);
+    };
+  }, [isDesktop, measureMobilePath, openFaqIdx]);
+
+  const rawProgress = useMotionValue(0);
+  const smoothThread = useSpring(rawProgress, {
+    stiffness: 135,
+    damping: 26,
     restDelta: 0.0005,
   });
 
-  // Pre-sample desktop SVG path so vertical scroll maps directly to SVG Y-position (pen never lags behind viewport!)
-  useEffect(() => {
-    if (!isDesktop) return;
-    const el = desktopPathRef.current;
-    if (!el) return;
-    try {
-      const total = el.getTotalLength();
-      setPathLength(total);
-      const steps = 400;
-      const samples: Array<{ len: number; maxY: number }> = [];
-      let runningMaxY = 0;
-      for (let i = 0; i <= steps; i++) {
-        const len = (i / steps) * total;
-        const pt = el.getPointAtLength(len);
-        if (pt.y > runningMaxY) runningMaxY = pt.y;
-        samples.push({ len, maxY: runningMaxY });
-      }
-      desktopSamplesRef.current = samples;
-    } catch {
-      // ignore SVG measurement fallback
-    }
-  }, [isDesktop]);
-
-  // Sync desktop dash + ringed tip dot by vertical Y so mountains, house & book always draw right in view
+  // Sync active SVG path (desktop OR mobile) by vertical Y so the ringed charcoal tip dot ALWAYS stays right in view
   const syncPathProgress = useCallback(
     (progress: number) => {
-      if (!isDesktop) return;
-      const el = desktopPathRef.current;
+      const el = activePathRef.current;
       if (!el) return;
       try {
         const total = el.getTotalLength();
+        if (!total || !Number.isFinite(total)) return;
         setPathLength(total);
         const clamped = isAnimated ? Math.max(0, Math.min(1, progress)) : 1;
         let drawnLen = clamped * total;
-        const samples = desktopSamplesRef.current;
+        const samples = pathSamplesRef.current;
         if (samples.length > 1) {
-          const maxPathY = samples[samples.length - 1].maxY || 3150;
+          const maxPathY = samples[samples.length - 1].maxY || (isDesktop ? 3150 : mobileSvgBox.h);
           const targetY = clamped * maxPathY;
           let lo = 0;
           let hi = samples.length - 1;
@@ -290,12 +300,32 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         // ignore SVG measurement fallback
       }
     },
-    [isDesktop, isAnimated]
+    [isDesktop, isAnimated, mobileSvgBox.h]
   );
 
+  // Pre-sample active SVG path whenever layout or mobile path changes
   useEffect(() => {
-    syncPathProgress(smoothThread.get());
-  }, [isDesktop, syncPathProgress, smoothThread]);
+    const el = activePathRef.current;
+    if (!el) return;
+    try {
+      const total = el.getTotalLength();
+      if (!total || !Number.isFinite(total)) return;
+      setPathLength(total);
+      const steps = 450;
+      const samples: Array<{ len: number; maxY: number }> = [];
+      let runningMaxY = 0;
+      for (let i = 0; i <= steps; i++) {
+        const len = (i / steps) * total;
+        const pt = el.getPointAtLength(len);
+        if (pt.y > runningMaxY) runningMaxY = pt.y;
+        samples.push({ len, maxY: runningMaxY });
+      }
+      pathSamplesRef.current = samples;
+      syncPathProgress(smoothThread.get());
+    } catch {
+      // ignore SVG measurement fallback
+    }
+  }, [isDesktop, mobileSvgBox.d, syncPathProgress, smoothThread]);
 
   useMotionValueEvent(smoothThread, 'change', (latest) => {
     if (!isAnimated) return;
@@ -336,6 +366,13 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
     const onScroll = () => {
       setShowRail(container.scrollTop > 220);
       const containerRect = container.getBoundingClientRect();
+      const body = storyBodyRef.current;
+      if (body) {
+        const bodyRect = body.getBoundingClientRect();
+        const focalYInBody = containerRect.top + containerRect.height * 0.58 - bodyRect.top;
+        const ratio = Math.max(0, Math.min(1, focalYInBody / Math.max(1, bodyRect.height)));
+        rawProgress.set(ratio);
+      }
       const focusY = containerRect.top + containerRect.height * 0.42;
       let closest = 0;
       let minDist = Infinity;
@@ -354,7 +391,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
     container.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => container.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [rawProgress, isDesktop, mobileSvgBox.h]);
 
   return (
     <div
@@ -506,18 +543,18 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         </section>
 
         {/* CONTINUOUS SINGLE-LINE STORY BODY */}
-        <div className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 pb-24">
+        <div className="relative w-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-14 pb-24">
           <div ref={storyBodyRef} className="relative w-full lg:min-h-[3200px]">
-            {/* Desktop Continuous Unbroken Path + Live Ringed Tip Dot (Y-synced to viewport) */}
-            {isDesktop && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[3200px] z-0"
-              >
+            {/* Single Unbroken Continuous Charcoal Path + Live Ringed Tip Dot (Desktop & Mobile) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0"
+            >
+              {isDesktop ? (
                 <svg
                   viewBox="0 0 1000 3200"
                   preserveAspectRatio="xMidYMin meet"
-                  className="w-full h-full overflow-visible"
+                  className="w-full h-[3200px] overflow-visible"
                 >
                   <path
                     d={DESKTOP_CONTINUOUS_PATH}
@@ -528,7 +565,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                     strokeLinejoin="round"
                   />
                   <path
-                    ref={desktopPathRef}
+                    ref={activePathRef}
                     d={DESKTOP_CONTINUOUS_PATH}
                     fill="none"
                     stroke="#18181B"
@@ -545,20 +582,51 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                     <circle r="4.8" fill="#18181B" />
                   </g>
                 </svg>
-              </div>
-            )}
+              ) : (
+                <svg
+                  viewBox={`0 0 ${mobileSvgBox.w} ${mobileSvgBox.h}`}
+                  className="w-full h-full overflow-visible"
+                >
+                  <path
+                    d={mobileSvgBox.d}
+                    fill="none"
+                    stroke="#E7E5E4"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    ref={activePathRef}
+                    d={mobileSvgBox.d}
+                    fill="none"
+                    stroke="#18181B"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{
+                      strokeDasharray: pathLength,
+                      strokeDashoffset: dashOffset,
+                    }}
+                  />
+                  <g transform={`translate(${tipPoint.x}, ${tipPoint.y})`}>
+                    <circle r="11" fill="#18181B" fillOpacity="0.15" />
+                    <circle r="4.3" fill="#18181B" />
+                  </g>
+                </svg>
+              )}
+            </div>
 
             {/* BEAT 01 — TWO HUMANS IN A ROOM */}
             <section
               id="story-beat-0"
-              className="py-10 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
+              className="pt-14 pb-6 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.7, ease: BREATH_EASE }}
-                className="lg:col-span-5 space-y-4 sm:space-y-5"
+                className="lg:col-span-5 pl-10 lg:pl-0 space-y-4 sm:space-y-5"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
                   01 / 06 · HOW WE WORK
@@ -574,13 +642,17 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 </p>
               </motion.div>
               <div className="hidden lg:block lg:col-span-7" />
-              <MobileBeatSketch kind="chairs" scrollContainerRef={scrollContainerRef} isAnimated={isAnimated} />
+              <div
+                data-art-slot="chairs"
+                aria-hidden="true"
+                className="lg:hidden w-[220px] h-[140px] ml-auto my-4 pointer-events-none"
+              />
             </section>
 
             {/* BEAT 02 — HOW WE WORK TOGETHER */}
             <section
               id="story-beat-1"
-              className="py-10 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
+              className="py-8 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
             >
               <div className="hidden lg:block lg:col-span-7" />
               <motion.div
@@ -588,7 +660,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.7, ease: BREATH_EASE }}
-                className="lg:col-span-5 space-y-4 sm:space-y-5"
+                className="lg:col-span-5 pl-10 lg:pl-0 space-y-4 sm:space-y-5"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
                   02 / 06 · HOW WE WORK TOGETHER
@@ -611,20 +683,24 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
               </motion.div>
-              <MobileBeatSketch kind="bubbles" scrollContainerRef={scrollContainerRef} isAnimated={isAnimated} />
+              <div
+                data-art-slot="bubbles"
+                aria-hidden="true"
+                className="lg:hidden w-[225px] h-[145px] ml-auto my-4 pointer-events-none"
+              />
             </section>
 
             {/* BEAT 03 — AREAS OF WORK */}
             <section
               id="story-beat-2"
-              className="py-10 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
+              className="py-8 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.7, ease: BREATH_EASE }}
-                className="lg:col-span-5 space-y-4 sm:space-y-5"
+                className="lg:col-span-5 pl-10 lg:pl-0 space-y-4 sm:space-y-5"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
                   03 / 06 · AREAS OF WORK
@@ -644,13 +720,17 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 </div>
               </motion.div>
               <div className="hidden lg:block lg:col-span-7" />
-              <MobileBeatSketch kind="mountains" scrollContainerRef={scrollContainerRef} isAnimated={isAnimated} />
+              <div
+                data-art-slot="mountains"
+                aria-hidden="true"
+                className="lg:hidden w-[225px] h-[140px] ml-auto my-4 pointer-events-none"
+              />
             </section>
 
             {/* BEAT 04 — FEES & PRACTICALITIES */}
             <section
               id="story-beat-3"
-              className="py-10 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
+              className="py-8 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
             >
               <div className="hidden lg:block lg:col-span-7" />
               <motion.div
@@ -658,7 +738,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.7, ease: BREATH_EASE }}
-                className="lg:col-span-5 space-y-4 sm:space-y-5"
+                className="lg:col-span-5 pl-10 lg:pl-0 space-y-4 sm:space-y-5"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
                   04 / 06 · FEES &amp; PRACTICALITIES
@@ -690,20 +770,24 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                   <span>Parking &amp; Willerby room guide</span>
                 </button>
               </motion.div>
-              <MobileBeatSketch kind="house" scrollContainerRef={scrollContainerRef} isAnimated={isAnimated} />
+              <div
+                data-art-slot="house"
+                aria-hidden="true"
+                className="lg:hidden w-[220px] h-[148px] ml-auto my-4 pointer-events-none"
+              />
             </section>
 
             {/* BEAT 05 — COMMON QUESTIONS */}
             <section
               id="story-beat-4"
-              className="py-10 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
+              className="py-8 lg:py-0 lg:h-[620px] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start lg:items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.7, ease: BREATH_EASE }}
-                className="lg:col-span-6 space-y-4 sm:space-y-5"
+                className="lg:col-span-6 pl-10 lg:pl-0 space-y-4 sm:space-y-5"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
                   05 / 06 · COMMON QUESTIONS
@@ -753,7 +837,11 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 </div>
               </motion.div>
               <div className="hidden lg:block lg:col-span-6" />
-              <MobileBeatSketch kind="book" scrollContainerRef={scrollContainerRef} isAnimated={isAnimated} />
+              <div
+                data-art-slot="book"
+                aria-hidden="true"
+                className="lg:hidden w-[220px] h-[145px] ml-auto my-4 pb-6 pointer-events-none"
+              />
             </section>
           </div>
 
