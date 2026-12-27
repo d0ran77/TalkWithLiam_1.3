@@ -72,44 +72,44 @@ const DESKTOP_CONTINUOUS_PATH = [
   'L 500 3150',
 ].join(' ');
 
-// Mobile unbroken continuous charcoal line (viewBox 0 0 360 3500)
-// Flows down the left margin beside text, then swings across into the open vertical space below each beat
+// Mobile unbroken continuous charcoal line (viewBox 0 0 360 3600)
+// Flows down the outer margin beside text, then swings across into the open vertical space below each beat
 // to draw the exact same 5 continuous one-line pictures in real time as the user scrolls!
 const MOBILE_CONTINUOUS_PATH = [
   'M 180 0',
-  'C 180 35, 18 35, 18 90',
+  'C 180 35, 14 35, 14 90',
   // Run quietly down left margin beside Beat 01 text
-  'L 18 450',
-  'C 18 495, 92 490, 92 518',
+  'L 14 450',
+  'C 14 495, 92 490, 92 518',
   // 1. TWO FACING CHAIRS (Centred below Beat 01 text, y: 518..610)
   'L 92 606 L 92 566 L 138 566 L 138 606 L 222 606 L 222 566 L 268 566 L 268 518 L 268 606',
   // Swing gently back to right margin beside Beat 02 text
-  'C 268 650, 342 650, 342 705',
-  'L 342 1085',
-  'C 342 1135, 250 1130, 232 1152',
+  'C 268 650, 346 650, 346 705',
+  'L 346 1085',
+  'C 346 1135, 250 1130, 232 1152',
   // 2. TWO SPEECH BUBBLES (Centred below Beat 02 text, y: 1152..1268)
   'L 116 1152 Q 100 1152 100 1168 L 100 1202 Q 100 1218 116 1218 L 134 1218 L 122 1236 L 154 1218 L 216 1218 Q 232 1218 232 1202 L 232 1168 Q 232 1152 216 1152',
   'L 168 1152 C 168 1185, 175 1192, 188 1192 L 254 1192 Q 270 1192 270 1208 L 270 1242 Q 270 1258 254 1258 L 238 1258 L 250 1276 L 218 1258 L 168 1258',
   // Swing to left margin beside Beat 03 text
-  'C 120 1258, 18 1285, 18 1345',
-  'L 18 1825',
-  'C 18 1875, 86 1885, 86 1965',
-  // 3. MOUNTAIN PEAKS (Centred below Beat 03 text, y: 1880..1968)
-  'L 146 1892 L 178 1938 L 216 1878 L 276 1965 L 86 1965',
+  'C 120 1258, 14 1285, 14 1345',
+  'L 14 1925',
+  'C 14 1975, 86 1985, 86 2065',
+  // 3. MOUNTAIN PEAKS (Centred cleanly below Beat 03 text, y: 1978..2068)
+  'L 146 1992 L 178 2038 L 216 1978 L 276 2065 L 86 2065',
   // Swing to right margin beside Beat 04 text
-  'C 160 1965, 342 1985, 342 2045',
-  'L 342 2480',
-  'C 342 2530, 255 2535, 180 2548',
-  // 4. HOUSE / CONSULTING ROOM (Centred below Beat 04 text, y: 2548..2675)
-  'L 114 2602 L 128 2602 L 128 2672 L 164 2672 L 164 2630 L 196 2630 L 196 2672 L 232 2672 L 232 2602 L 246 2602 L 222 2582 L 222 2562 L 208 2562 L 208 2571 L 180 2548',
+  'C 160 2065, 346 2085, 346 2145',
+  'L 346 2580',
+  'C 346 2630, 255 2635, 180 2648',
+  // 4. HOUSE / CONSULTING ROOM (Centred below Beat 04 text, y: 2648..2775)
+  'L 114 2702 L 128 2702 L 128 2772 L 164 2772 L 164 2730 L 196 2730 L 196 2772 L 232 2772 L 232 2702 L 246 2702 L 222 2682 L 222 2662 L 208 2662 L 208 2671 L 180 2648',
   // Swing to left margin beside Beat 05 text
-  'C 120 2675, 18 2690, 18 2745',
-  'L 18 3205',
-  'C 18 3260, 96 3270, 96 3296',
-  // 5. OPEN BOOK (Centred below Beat 05 text, y: 3290..3385)
-  'L 96 3375 Q 138 3362 180 3380 L 180 3302 Q 138 3288 96 3300 L 96 3375 Q 138 3362 180 3380 Q 222 3362 264 3375 L 264 3300 Q 222 3288 180 3302 L 180 3380',
+  'C 120 2775, 14 2790, 14 2845',
+  'L 14 3305',
+  'C 14 3360, 96 3370, 96 3396',
+  // 5. OPEN BOOK (Centred below Beat 05 text, y: 3390..3485)
+  'L 96 3475 Q 138 3462 180 3480 L 180 3402 Q 138 3388 96 3400 L 96 3475 Q 138 3462 180 3480 Q 222 3462 264 3475 L 264 3400 Q 222 3388 180 3402 L 180 3480',
   // Terminate cleanly at bottom centre above Contact finale
-  'L 180 3470',
+  'L 180 3570',
 ].join(' ');
 
 export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
@@ -400,7 +400,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
 
         {/* CONTINUOUS SINGLE-LINE STORY BODY */}
         <div className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 pb-24">
-          <div ref={storyBodyRef} className="relative w-full min-h-[3500px] lg:min-h-[3200px]">
+          <div ref={storyBodyRef} className="relative w-full min-h-[3600px] lg:min-h-[3200px]">
             {/* Desktop Continuous Unbroken Path + Live Ringed Tip Dot */}
             {isDesktop ? (
               <div
@@ -443,10 +443,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               /* Mobile Continuous Unbroken Scroll-Scrubbed Path + Live Ringed Tip Dot */
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[3500px] z-0"
+                className="pointer-events-none absolute -inset-x-4 top-0 h-[3600px] z-0"
               >
                 <svg
-                  viewBox="0 0 360 3500"
+                  viewBox="0 0 360 3600"
                   preserveAspectRatio="none"
                   className="w-full h-full overflow-visible"
                 >
@@ -548,7 +548,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
             {/* BEAT 03 — AREAS OF WORK */}
             <section
               id="story-beat-2"
-              className="h-[720px] lg:h-[620px] pt-10 pb-48 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start lg:items-center relative z-10"
+              className="h-[820px] lg:h-[620px] pt-10 pb-48 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start lg:items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
