@@ -7,7 +7,16 @@ import {
   useMotionValueEvent,
   AnimatePresence,
 } from 'motion/react';
-import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, MessageCircle, Mail, MessageSquare } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronDown,
+  Home,
+  MapPin,
+  MessageCircle,
+  Mail,
+  MessageSquare,
+} from 'lucide-react';
 import { playSoftThump } from '../utils/sound.ts';
 import { SlideContact } from './slides/SlideContact.tsx';
 import { FAQS, SPECIALISMS, PRACTICAL_DETAILS } from '../data/content.ts';
@@ -38,49 +47,112 @@ const BEATS = [
   { id: 'story-beat-5', num: '06', label: 'Get in Touch' },
 ] as const;
 
-// One unbroken continuous calligraphic line (viewBox 0 0 1000 3200)
-// Starts top-centre (500,0) -> weaves into 5 continuous one-line motifs -> terminates at centre (500,3160)
+// One unbroken continuous charcoal line (viewBox 0 0 1000 3200, uniform 1:1 geometry)
+// Draws 5 recognizable pictures tied directly to each chapter title as you scroll past:
+// 1. Two facing chairs (Two humans in a room)
+// 2. Two overlapping speech bubbles (How we work together)
+// 3. Mountain peaks & rising path (Areas of work)
+// 4. House with pitched roof & doorway (Fees & Willerby room)
+// 5. Open book (Common questions)
 const CONTINUOUS_STORY_PATH = [
   // Drop from hero centre
   'M 500 0',
-  'C 500 120, 560 190, 680 250',
-  // Beat 01 motif (Right, ~740,340): Two continuous meeting loops (two humans in a room)
-  'C 760 290, 815 310, 815 365',
-  'C 815 425, 735 445, 705 395',
-  'C 675 345, 745 295, 795 340',
-  'C 840 380, 810 455, 740 465',
-  'C 665 475, 650 405, 690 365',
-  'C 720 335, 650 490, 520 560',
-  // Sweep across centre to Beat 02 (Left, ~250,940): Continuous three-loop P-A-C vertical calligraphy
-  'C 390 630, 260 690, 250 790',
-  'C 242 845, 315 845, 315 885',
-  'C 315 925, 225 925, 225 885',
-  'C 225 845, 312 855, 312 945',
-  'C 312 990, 225 990, 225 945',
-  'C 225 900, 315 920, 315 1005',
-  'C 315 1050, 225 1050, 225 1005',
-  'C 225 965, 275 1085, 420 1160',
-  // Sweep across centre to Beat 03 (Right, ~740,1520): Tight tangled knot unwinding into a calm open curve
-  'C 560 1230, 680 1290, 725 1385',
-  'C 760 1455, 675 1475, 690 1425',
-  'C 705 1375, 795 1395, 775 1465',
-  'C 755 1530, 665 1510, 705 1465',
-  'C 745 1420, 825 1470, 795 1540',
-  'C 765 1605, 670 1625, 560 1690',
-  // Sweep across centre to Beat 04 (Left, ~260,2080): Continuous 50-minute circle & hands
-  'C 430 1765, 275 1825, 265 1935',
-  'C 255 2015, 345 2055, 345 1975',
-  'C 345 1895, 215 1895, 215 1975',
-  'C 215 2055, 325 2075, 340 2015',
-  'C 350 1975, 280 1975, 280 1930',
-  'C 280 1975, 245 2075, 390 2195',
-  // Sweep across centre to Beat 05 (Right, ~740,2650): Slow inhale-exhale continuous breath wave
-  'C 535 2310, 680 2370, 735 2475',
-  'C 780 2560, 670 2595, 710 2655',
-  'C 750 2715, 835 2670, 795 2755',
-  'C 755 2840, 610 2880, 520 2970',
-  // Return cleanly to dead-centre above the Contact finale
-  'C 495 3000, 500 3080, 500 3160',
+  'C 500 130, 560 190, 625 255',
+
+  // 1. TWO FACING CHAIRS (Right side, x: 625..855, y: 255..385)
+  // Left chair: backrest down to back leg, up to seat, across seat, down front leg
+  'L 625 385',
+  'L 625 330',
+  'L 685 330',
+  'L 685 385',
+  // Floor line across to right chair
+  'L 795 385',
+  // Right chair: up front leg, across seat, up backrest, down back leg
+  'L 795 330',
+  'L 855 330',
+  'L 855 255',
+  'L 855 385',
+  // Exit smoothly downward across centre toward Beat 02 (Left)
+  'C 855 470, 560 540, 390 650',
+  'C 290 715, 190 760, 185 835',
+
+  // 2. TWO SPEECH BUBBLES (Left side, x: 165..385, y: 835..985)
+  // First bubble (upper-left)
+  'L 315 835',
+  'Q 335 835 335 855',
+  'L 335 905',
+  'Q 335 925 315 925',
+  'L 230 925',
+  'L 195 950',
+  'L 205 925',
+  'L 185 925',
+  'Q 165 925 165 905',
+  'L 165 855',
+  'Q 165 835 185 835',
+  // Glide into second bubble (lower-right, replying)
+  'L 245 835',
+  'C 245 885, 255 895, 270 895',
+  'L 365 895',
+  'Q 385 895 385 915',
+  'L 385 965',
+  'Q 385 985 365 985',
+  'L 345 985',
+  'L 360 1012',
+  'L 318 985',
+  'L 265 985',
+  'Q 245 985 245 965',
+  'L 245 935',
+  // Exit smoothly across centre toward Beat 03 (Right)
+  'C 245 1090, 520 1180, 625 1355',
+
+  // 3. MOUNTAIN PEAKS & CALM HORIZON (Right side, x: 605..875, y: 1355..1535)
+  'L 605 1525',
+  'L 685 1405',
+  'L 730 1475',
+  'L 785 1375',
+  'L 875 1525',
+  'L 605 1525',
+  // Calm path line curving out from the valley
+  'C 695 1525, 735 1495, 765 1545',
+  // Sweep across centre toward Beat 04 (Left)
+  'C 800 1605, 510 1730, 320 1860',
+  'C 245 1910, 195 1940, 180 1985',
+
+  // 4. HOUSE / CONSULTING ROOM (Left side, x: 180..360, y: 1900..2095)
+  // Roof peak, chimney, down right wall, base, doorway, left wall
+  'L 270 1905',
+  'L 315 1945',
+  'L 315 1915',
+  'L 335 1915',
+  'L 335 1962',
+  'L 360 1985',
+  'L 342 1985',
+  'L 342 2095',
+  'L 290 2095',
+  'L 290 2032',
+  'L 250 2032',
+  'L 250 2095',
+  'L 198 2095',
+  'L 198 1985',
+  'L 180 1985',
+  // Exit from house base across centre toward Beat 05 (Right)
+  'C 180 2195, 480 2310, 635 2475',
+
+  // 5. OPEN BOOK (Right side, x: 625..865, y: 2475..2625)
+  // Left page top curve, spine, right page top curve, right edge, bottom curves, left edge
+  'L 625 2595',
+  'Q 685 2575 745 2605',
+  'L 745 2490',
+  'Q 685 2465 625 2485',
+  'L 625 2595',
+  'Q 685 2575 745 2605',
+  'Q 805 2575 865 2595',
+  'L 865 2485',
+  'Q 805 2465 745 2490',
+  'L 745 2605',
+  // Sweep gently back to dead-centre above Contact finale
+  'C 745 2760, 520 2860, 500 3020',
+  'L 500 3150',
 ].join(' ');
 
 export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
@@ -88,7 +160,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
   sectionJumpRequest,
   onSectionChange,
   onBackToLanding,
-  onGoToAbout,
   onGoToTaTheory,
   onCopyEmail,
   copiedEmail,
@@ -107,9 +178,8 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [showRail, setShowRail] = useState<boolean>(false);
 
-  // Live path drawing & pen-tip coordinates
-  const [pathLength, setPathLength] = useState<number>(4800);
-  const [dashOffset, setDashOffset] = useState<number>(isAnimated ? 4800 : 0);
+  const [pathLength, setPathLength] = useState<number>(6200);
+  const [dashOffset, setDashOffset] = useState<number>(isAnimated ? 6200 : 0);
   const [tipPoint, setTipPoint] = useState<{ x: number; y: number }>({ x: 500, y: 0 });
 
   const { scrollYProgress } = useScroll({
@@ -124,7 +194,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
     restDelta: 0.0005,
   });
 
-  // Measure actual SVG path length on mount
   useEffect(() => {
     const el = pathRef.current;
     if (!el) return;
@@ -147,7 +216,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
     }
   }, [isAnimated, smoothThread]);
 
-  // Update line dashOffset AND ringed charcoal pen-tip dot smoothly as user scrolls
   useMotionValueEvent(smoothThread, 'change', (latest) => {
     const el = pathRef.current;
     if (!el || !isAnimated) return;
@@ -234,52 +302,22 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         }}
       />
 
-      {/* Minimal Floating Top Corner Pills */}
-      <header className="pointer-events-none fixed top-4 sm:top-6 inset-x-4 sm:inset-x-8 z-40 flex items-center justify-between gap-3">
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              playSoftThump('default');
-              onBackToLanding();
-            }}
-            className="px-4 py-2 rounded-full bg-white/80 backdrop-blur-xl border border-stone-200/90 shadow-[0_6px_20px_-6px_rgba(24,24,27,0.10)] text-xs sm:text-[13px] font-medium tracking-tight text-[#18181B] hover:bg-white transition-colors cursor-pointer"
-          >
-            Talk With Liam
-          </button>
-
-          <button
-            type="button"
-            onClick={() => jumpToBeat(5)}
-            className="px-3.5 py-2 rounded-full bg-[#18181B] text-[#FAF9F5] shadow-[0_6px_20px_-6px_rgba(24,24,27,0.22)] text-xs sm:text-[13px] font-medium hover:bg-stone-800 transition-colors cursor-pointer"
-          >
-            Contact
-          </button>
-        </div>
-
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              playSoftThump('default');
-              onGoToAbout();
-            }}
-            className="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-xl border border-stone-200/90 shadow-[0_6px_20px_-6px_rgba(24,24,27,0.08)] text-xs sm:text-[13px] font-medium text-stone-700 hover:text-[#18181B] hover:bg-white transition-colors cursor-pointer"
-          >
-            About
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              playSoftThump('default');
-              onGoToTaTheory();
-            }}
-            className="px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-xl border border-stone-200/90 shadow-[0_6px_20px_-6px_rgba(24,24,27,0.08)] text-xs sm:text-[13px] font-medium text-stone-700 hover:text-[#18181B] hover:bg-white transition-colors cursor-pointer"
-          >
-            TA Theory
-          </button>
-        </div>
-      </header>
+      {/* Minimal Single Home Icon (Top-Left only — zero clutter across the top) */}
+      <div className="fixed top-4 left-4 sm:top-6 sm:left-6 z-40">
+        <button
+          type="button"
+          id="practice-story-home-btn"
+          onClick={() => {
+            playSoftThump('default');
+            onBackToLanding();
+          }}
+          aria-label="Return to homepage"
+          title="Return to homepage"
+          className="w-10 h-10 rounded-full bg-white/85 backdrop-blur-xl border border-stone-200/90 shadow-[0_6px_20px_-6px_rgba(24,24,27,0.12)] flex items-center justify-center text-stone-700 hover:text-[#18181B] hover:bg-white transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+        >
+          <Home className="w-4 h-4" />
+        </button>
+      </div>
 
       {/* Right-Edge Minimal Vertical Progress & Jump Rail (Desktop only, appears after hero) */}
       <AnimatePresence>
@@ -327,7 +365,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         className="flex-1 w-full overflow-y-auto relative z-10 scroll-smooth"
       >
         {/* HERO INTRO BEAT */}
-        <section className="min-h-[88vh] w-full flex flex-col items-center justify-center text-center px-6 pt-24 pb-10 relative">
+        <section className="min-h-[88vh] w-full flex flex-col items-center justify-center text-center px-6 pt-20 pb-10 relative">
           <motion.div
             initial={isAnimated ? { opacity: 0, y: 18 } : false}
             animate={{ opacity: 1, y: 0 }}
@@ -363,54 +401,54 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
 
         {/* CONTINUOUS SINGLE-LINE STORY BODY */}
         <div className="relative w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 pb-24">
-          {/* The Continuous Scroll-Drawn Line + Live Ringed Tip Dot + Inline One-Line Drawings (Desktop) */}
-          <div ref={storyBodyRef} className="relative w-full">
+          {/* Fixed-aspect wrapper so the 1-line drawings (chairs, speech bubbles, mountains, house, open book) never distort */}
+          <div ref={storyBodyRef} className="relative w-full lg:min-h-[3200px]">
             <div
               aria-hidden="true"
-              className="hidden lg:block pointer-events-none absolute inset-0 z-0"
+              className="hidden lg:block pointer-events-none absolute inset-x-0 top-0 h-[3200px] z-0"
             >
               <svg
                 viewBox="0 0 1000 3200"
-                preserveAspectRatio="none"
+                preserveAspectRatio="xMidYMin meet"
                 className="w-full h-full overflow-visible"
               >
-                {/* Faint warm-grey ghost guide of the full path */}
+                {/* Faint warm-grey guide of the full continuous path */}
                 <path
                   d={CONTINUOUS_STORY_PATH}
                   fill="none"
                   stroke="#E7E5E4"
-                  strokeWidth="1.5"
-                  vectorEffect="non-scaling-stroke"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
 
-                {/* Live scroll-drawn charcoal ink path (draws the motifs as you scroll past!) */}
+                {/* Live scroll-drawn charcoal ink path */}
                 <path
                   ref={pathRef}
                   d={CONTINUOUS_STORY_PATH}
                   fill="none"
                   stroke="#18181B"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  vectorEffect="non-scaling-stroke"
                   style={{
                     strokeDasharray: pathLength,
                     strokeDashoffset: dashOffset,
                   }}
                 />
 
-                {/* Live ringed charcoal pen-tip dot riding the exact leading tip of the line */}
+                {/* Live ringed charcoal pen-tip dot riding the exact leading tip */}
                 <g transform={`translate(${tipPoint.x}, ${tipPoint.y})`}>
                   <circle r="13" fill="#18181B" fillOpacity="0.12" />
-                  <circle r="5" fill="#18181B" />
+                  <circle r="4.8" fill="#18181B" />
                 </g>
               </svg>
             </div>
 
-            {/* BEAT 01 — LEFT TEXT, CONTINUOUS LINE DRAWS ON RIGHT */}
+            {/* BEAT 01 — LEFT TEXT, TWO FACING CHAIRS DRAWN ON RIGHT */}
             <section
               id="story-beat-0"
-              className="min-h-[640px] py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
@@ -435,10 +473,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               <div className="hidden lg:block lg:col-span-7" />
             </section>
 
-            {/* BEAT 02 — CONTINUOUS LINE DRAWS ON LEFT, RIGHT TEXT */}
+            {/* BEAT 02 — TWO SPEECH BUBBLES DRAWN ON LEFT, RIGHT TEXT */}
             <section
               id="story-beat-1"
-              className="min-h-[640px] py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
             >
               <div className="hidden lg:block lg:col-span-7" />
               <motion.div
@@ -471,10 +509,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               </motion.div>
             </section>
 
-            {/* BEAT 03 — LEFT TEXT, CONTINUOUS LINE UNWINDS KNOT ON RIGHT */}
+            {/* BEAT 03 — LEFT TEXT, MOUNTAINS & PATH DRAWN ON RIGHT */}
             <section
               id="story-beat-2"
-              className="min-h-[640px] py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
@@ -503,10 +541,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               <div className="hidden lg:block lg:col-span-7" />
             </section>
 
-            {/* BEAT 04 — CONTINUOUS LINE DRAWS 50-MIN CIRCLE ON LEFT, RIGHT £30 STAT */}
+            {/* BEAT 04 — HOUSE DRAWN ON LEFT, RIGHT £30 STAT */}
             <section
               id="story-beat-3"
-              className="min-h-[640px] py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
             >
               <div className="hidden lg:block lg:col-span-7" />
               <motion.div
@@ -548,10 +586,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               </motion.div>
             </section>
 
-            {/* BEAT 05 — LEFT FAQS, CONTINUOUS BREATH WAVE ON RIGHT */}
+            {/* BEAT 05 — LEFT FAQS, OPEN BOOK DRAWN ON RIGHT */}
             <section
               id="story-beat-4"
-              className="min-h-[640px] py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
+              className="min-h-[560px] lg:h-[620px] py-16 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10"
             >
               <motion.div
                 initial={isAnimated ? { opacity: 0, y: 20 } : false}
@@ -614,7 +652,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
           {/* BEAT 06 — FINALE: Thread Terminates into Contact & Free Intro Chat */}
           <section id="story-beat-5" className="pt-14 sm:pt-20 pb-10 relative z-10">
             <div className="max-w-3xl mx-auto text-center space-y-5 mb-12">
-              {/* Quiet charcoal termination emblem */}
               <div className="flex justify-center">
                 <svg viewBox="0 0 64 64" className="w-12 h-12 text-[#18181B]" aria-hidden="true">
                   <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.25" />
@@ -632,7 +669,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 No obligation and no sales pitch. Reach out whichever way feels easiest to you.
               </p>
 
-              {/* Quick direct channel pills */}
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
                 <a
                   href={PRACTICAL_DETAILS.social.whatsapp}
@@ -672,7 +708,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               />
             </div>
 
-            {/* Minimal Single-Row Footer */}
             <footer className="max-w-3xl mx-auto mt-14 pt-6 border-t border-stone-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11.5px] font-mono text-stone-500">
               <span>Talk With Liam · Willerby &amp; Online UK</span>
               <div className="flex items-center gap-4">
