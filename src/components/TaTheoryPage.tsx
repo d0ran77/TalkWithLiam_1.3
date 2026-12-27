@@ -59,6 +59,63 @@ const GuideGlyph: React.FC<{ glyph: TaTheoryGlyphId }> = ({ glyph }) => {
     );
   }
 
+  if (glyph === 'strokes') {
+    return (
+      <svg
+        className="w-6 h-6 text-[#18181B]"
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="9.5" cy="14" r="4" fill="currentColor" fillOpacity="0.08" />
+        <circle cx="18.5" cy="14" r="4" fill="currentColor" fillOpacity="0.14" />
+        <path d="M13.5 14 L14.5 14" />
+      </svg>
+    );
+  }
+
+  if (glyph === 'grid') {
+    return (
+      <svg
+        className="w-6 h-6 text-[#18181B]"
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="5" y="5" width="7.5" height="7.5" rx="1.5" />
+        <rect x="15.5" y="5" width="7.5" height="7.5" rx="1.5" fill="currentColor" fillOpacity="0.14" />
+        <rect x="5" y="15.5" width="7.5" height="7.5" rx="1.5" />
+        <rect x="15.5" y="15.5" width="7.5" height="7.5" rx="1.5" />
+      </svg>
+    );
+  }
+
+  if (glyph === 'clock') {
+    return (
+      <svg
+        className="w-6 h-6 text-[#18181B]"
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="14" cy="14" r="8.5" fill="currentColor" fillOpacity="0.06" />
+        <path d="M14 9.5 V14 L17.5 16" />
+      </svg>
+    );
+  }
+
   return (
     <svg
       className="w-6 h-6 text-[#18181B]"
@@ -126,6 +183,48 @@ export const TaTheoryPage: React.FC<TaTheoryPageProps> = ({
               ))}
             </div>
           </header>
+
+          {/* 1b. Plain-English "Where do you recognise yourself?" Chooser */}
+          <section
+            aria-labelledby="ta-chooser-heading"
+            className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-stone-900/10 space-y-4"
+          >
+            <div className="space-y-1.5">
+              <p
+                id="ta-chooser-heading"
+                className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#2D5A43] font-medium"
+              >
+                NOT SURE WHERE TO START?
+              </p>
+              <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-[#18181B]">
+                Where do you recognise yourself?
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {TA_THEORY_GUIDES.map((guide) => (
+                <button
+                  key={`chooser-${guide.id}`}
+                  type="button"
+                  onClick={() => {
+                    playSoftThump('default');
+                    onSelectGuide(guide.id);
+                  }}
+                  className="group text-left p-4 rounded-2xl bg-white/80 hover:bg-white border border-stone-200/90 hover:border-[#18181B]/40 shadow-2xs transition-all flex items-center justify-between gap-3 cursor-pointer"
+                >
+                  <div className="space-y-1">
+                    <p className="text-[14px] sm:text-[15px] font-medium text-[#18181B] leading-snug">
+                      {guide.chooserPrompt}
+                    </p>
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#71717A]">
+                      Go to {guide.title}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-[#18181B] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+              ))}
+            </div>
+          </section>
 
           {/* 2. Core TA Beliefs Strip (3 Editorial Pillars) */}
           <section

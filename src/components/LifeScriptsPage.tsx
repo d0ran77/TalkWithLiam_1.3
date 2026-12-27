@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Anchor, Waves, Check } from 'lucide-react';
 import { playSoftThump } from '../utils/sound.ts';
 import { MobileBrandHeader } from './MobileBrandHeader.tsx';
+import { LifeScriptsInteractiveLab } from './LifeScriptsInteractiveLab.tsx';
 import {
   LIFE_SCRIPTS_INTRO,
   TA_DRIVERS,
@@ -878,6 +879,22 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
                 ))}
               </div>
             </div>
+          </section>
+
+          {/* Interactive Driver Pressure to Adult Permission Lab */}
+          <LifeScriptsInteractiveLab />
+
+          {/* Quiet Client Reflection Prompt */}
+          <section
+            aria-label="Personal reflection prompt"
+            className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl bg-[#FAF9F5] border border-stone-200/90 max-w-3xl space-y-1.5"
+          >
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#2D5A43] font-medium">
+              SOMETHING TO BRING INTO THE ROOM
+            </p>
+            <p className="font-serif italic text-[18px] sm:text-[20px] leading-[1.55] text-[#18181B]">
+              Which of the five drivers works you the hardest right now, and what happens in your body if you imagine easing off it for ten minutes?
+            </p>
           </section>
 
           {/* 5. Low-Pressure Closing Note & Cross-Links */}

@@ -20,6 +20,11 @@ import {
   Triangle,
   BookText,
   Waves,
+  Heart,
+  LayoutGrid,
+  Clock,
+  FileText,
+  MessageSquare,
 } from 'lucide-react';
 import { SLIDES, PRACTICAL_DETAILS } from './data/content.ts';
 import { getSeoMetaForRoute, SITE_BASE_URL, SLIDE_INDEX_TO_ROUTE } from './data/seoRoutes.ts';
@@ -44,6 +49,9 @@ import { AmbientNegativeSpaceWords } from './components/AmbientNegativeSpaceWord
 import { LocationParkingModal } from './components/LocationParkingModal.tsx';
 import { FreeChildPage } from './components/FreeChildPage.tsx';
 import { TaTheoryPage } from './components/TaTheoryPage.tsx';
+import { StrokeEconomyPage } from './components/StrokeEconomyPage.tsx';
+import { OkCorralPage } from './components/OkCorralPage.tsx';
+import { TimeStructuringPage } from './components/TimeStructuringPage.tsx';
 import { LocalLandingPage } from './components/LocalLandingPage.tsx';
 import { WILLERBY_HULL_CONTENT, ONLINE_UK_CONTENT } from './data/landingPages.ts';
 import { PacModelPage } from './components/PacModelPage.tsx';
@@ -144,8 +152,8 @@ export default function App() {
   const [sectionJumpRequest, setSectionJumpRequest] = useState<PracticeGuideSectionJump | null>(null);
   const sectionChangeSourceRef = useRef<'scroll' | 'nav'>('nav');
 
-  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'willerby-hull', 'online-uk', 'trial-pac', or staged 3D previews
-  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
+  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'stroke-economy', 'ok-corral', 'time-structuring', 'willerby-hull', 'online-uk', 'trial-pac', or staged 3D previews
+  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -197,6 +205,15 @@ export default function App() {
         ) {
           return 'life-scripts';
         }
+        if (path === '/stroke-economy' || hash === '#stroke-economy') {
+          return 'stroke-economy';
+        }
+        if (path === '/ok-corral' || hash === '#ok-corral') {
+          return 'ok-corral';
+        }
+        if (path === '/time-structuring' || hash === '#time-structuring') {
+          return 'time-structuring';
+        }
         if (path === '/counselling-willerby-hull' || hash === '#counselling-willerby-hull') {
           return 'willerby-hull';
         }
@@ -218,6 +235,9 @@ export default function App() {
         saved === 'pac-model' ||
         saved === 'drama-triangle' ||
         saved === 'life-scripts' ||
+        saved === 'stroke-economy' ||
+        saved === 'ok-corral' ||
+        saved === 'time-structuring' ||
         saved === 'willerby-hull' ||
         saved === 'online-uk' ||
         saved === 'trial-pac' ||
@@ -310,6 +330,12 @@ export default function App() {
         hash === '#drivers'
       ) {
         setViewMode('life-scripts');
+      } else if (path === '/stroke-economy' || hash === '#stroke-economy') {
+        setViewMode('stroke-economy');
+      } else if (path === '/ok-corral' || hash === '#ok-corral') {
+        setViewMode('ok-corral');
+      } else if (path === '/time-structuring' || hash === '#time-structuring') {
+        setViewMode('time-structuring');
       } else if (path === '/counselling-willerby-hull' || hash === '#counselling-willerby-hull') {
         setViewMode('willerby-hull');
       } else if (path === '/online-counselling-uk' || hash === '#online-counselling-uk') {
@@ -362,6 +388,12 @@ export default function App() {
       syncCanonicalPath('/drama-triangle/', { view: 'drama-triangle' }, 'drama-triangle');
     } else if (viewMode === 'life-scripts') {
       syncCanonicalPath('/life-scripts/', { view: 'life-scripts' }, 'life-scripts');
+    } else if (viewMode === 'stroke-economy') {
+      syncCanonicalPath('/stroke-economy/', { view: 'stroke-economy' }, 'stroke-economy');
+    } else if (viewMode === 'ok-corral') {
+      syncCanonicalPath('/ok-corral/', { view: 'ok-corral' }, 'ok-corral');
+    } else if (viewMode === 'time-structuring') {
+      syncCanonicalPath('/time-structuring/', { view: 'time-structuring' }, 'time-structuring');
     } else if (viewMode === 'willerby-hull') {
       syncCanonicalPath('/counselling-willerby-hull/', { view: 'willerby-hull' }, 'counselling-willerby-hull');
     } else if (viewMode === 'online-uk') {
@@ -395,6 +427,9 @@ export default function App() {
         currentHash === '#winners-triangle' ||
         currentHash === '#life-scripts' ||
         currentHash === '#drivers' ||
+        currentHash === '#stroke-economy' ||
+        currentHash === '#ok-corral' ||
+        currentHash === '#time-structuring' ||
         currentHash === '#counselling-willerby-hull' ||
         currentHash === '#online-counselling-uk' ||
         currentHash === '#trial-pac' ||
@@ -418,6 +453,9 @@ export default function App() {
     else if (viewMode === 'pac-model' || viewMode === 'pac-model-3d') routeKey = 'pac-model';
     else if (viewMode === 'drama-triangle' || viewMode === 'drama-triangle-3d') routeKey = 'drama-triangle';
     else if (viewMode === 'life-scripts') routeKey = 'life-scripts';
+    else if (viewMode === 'stroke-economy') routeKey = 'stroke-economy';
+    else if (viewMode === 'ok-corral') routeKey = 'ok-corral';
+    else if (viewMode === 'time-structuring') routeKey = 'time-structuring';
     else if (viewMode === 'willerby-hull') routeKey = 'counselling-willerby-hull';
     else if (viewMode === 'online-uk') routeKey = 'online-counselling-uk';
     else if (viewMode === 'free-child') routeKey = 'free-child';
@@ -508,7 +546,7 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
+  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
     playSoftThump(
       mode === 'ta-theory' ||
       mode === 'drama-triangle' ||
@@ -699,6 +737,9 @@ export default function App() {
           viewMode === 'pac-model' ||
           viewMode === 'drama-triangle' ||
           viewMode === 'life-scripts' ||
+          viewMode === 'stroke-economy' ||
+          viewMode === 'ok-corral' ||
+          viewMode === 'time-structuring' ||
           viewMode === 'pac-model-3d' ||
           viewMode === 'drama-triangle-3d'
         ) {
@@ -731,13 +772,16 @@ export default function App() {
       label: string;
       mobileLabel: string;
       path: string;
-      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts';
+      mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring';
       Icon: React.ComponentType<{ className?: string }>;
     }> = [
       { label: 'What is TA?', mobileLabel: 'What is TA?', path: '/ta-theory', mode: 'ta-theory', Icon: BookText },
       { label: 'The PAC Model', mobileLabel: 'The PAC Model', path: '/pac-model', mode: 'pac-model', Icon: PacStackIcon },
       { label: 'The Drama Triangle', mobileLabel: 'Drama Triangle', path: '/drama-triangle', mode: 'drama-triangle', Icon: Triangle },
       { label: 'Life Scripts & Drivers', mobileLabel: 'Life Scripts', path: '/life-scripts', mode: 'life-scripts', Icon: Waves },
+      { label: 'The Stroke Economy', mobileLabel: 'Stroke Economy', path: '/stroke-economy', mode: 'stroke-economy', Icon: Heart },
+      { label: 'The OK Corral', mobileLabel: 'The OK Corral', path: '/ok-corral', mode: 'ok-corral', Icon: LayoutGrid },
+      { label: 'Time Structuring', mobileLabel: 'Time Structuring', path: '/time-structuring', mode: 'time-structuring', Icon: Clock },
     ];
 
     return (
@@ -1142,12 +1186,12 @@ export default function App() {
                         transition={{ duration: 0.18, ease: 'easeOut' }}
                         className="absolute top-full mt-2.5 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 grid grid-cols-2 lg:flex lg:flex-row items-center gap-1 sm:gap-1.5 2xl:gap-2 p-2 lg:p-1.5 2xl:p-2 w-[264px] sm:w-[290px] lg:w-auto max-w-[calc(100vw-2rem)] bg-[#FAF9F5] border border-stone-300/90 shadow-[0_14px_32px_-6px_rgba(24,24,27,0.22),0_4px_12px_-2px_rgba(24,24,27,0.10)] lg:bg-[#FAF9F5]/60 lg:bg-gradient-to-b lg:from-white/75 lg:via-white/55 lg:to-[#FAF9F5]/45 lg:backdrop-blur-2xl lg:backdrop-saturate-150 lg:border-white/80 ring-1 ring-[#18181B]/[0.08] rounded-2xl lg:rounded-full lg:shadow-[0_10px_28px_-4px_rgba(24,24,27,0.12),0_4px_10px_-2px_rgba(24,24,27,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] z-50 lg:z-40"
                       >
-                        {/* Email link / contact form trigger */}
+                        {/* Contact Form trigger */}
                         <div className="relative group/tooltip flex flex-col lg:items-center w-full lg:w-auto">
                           <motion.button
                             whileHover={{ scale: 1.06, y: -1 }}
                             whileTap={{ scale: 0.96 }}
-                            id="minimal-channel-mail-btn"
+                            id="minimal-channel-form-btn"
                             onClick={() => {
                               handleMailClick();
                               setIsSocialOpen(false);
@@ -1155,13 +1199,55 @@ export default function App() {
                             className="w-full lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 px-2.5 py-2 lg:p-0 rounded-xl lg:rounded-full flex items-center justify-start lg:justify-center gap-2 text-stone-700 hover:text-stone-950 hover:bg-stone-100/90 transition-colors focus:outline-none cursor-pointer"
                             aria-label="Go to contact form"
                           >
+                            <FileText className="w-3.5 h-3.5 lg:w-4.5 lg:h-4.5 2xl:w-5.5 2xl:h-5.5 shrink-0" />
+                            <span className="lg:hidden text-[11.5px] font-medium text-stone-800 whitespace-nowrap">
+                              Form
+                            </span>
+                          </motion.button>
+                          <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+                            Form
+                          </span>
+                        </div>
+
+                        {/* Direct Email link */}
+                        <div className="relative group/tooltip flex flex-col lg:items-center w-full lg:w-auto">
+                          <motion.a
+                            whileHover={{ scale: 1.06, y: -1 }}
+                            whileTap={{ scale: 0.96 }}
+                            id="minimal-channel-mail-btn"
+                            href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Enquiry - Talk With Liam')}`}
+                            onClick={() => setIsSocialOpen(false)}
+                            className="w-full lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 px-2.5 py-2 lg:p-0 rounded-xl lg:rounded-full flex items-center justify-start lg:justify-center gap-2 text-stone-700 hover:text-stone-950 hover:bg-stone-100/90 transition-colors focus:outline-none cursor-pointer"
+                            aria-label="Email Liam directly"
+                          >
                             <Mail className="w-3.5 h-3.5 lg:w-4.5 lg:h-4.5 2xl:w-5.5 2xl:h-5.5 shrink-0" />
                             <span className="lg:hidden text-[11.5px] font-medium text-stone-800 whitespace-nowrap">
                               Email
                             </span>
-                          </motion.button>
+                          </motion.a>
                           <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
                             Email
+                          </span>
+                        </div>
+
+                        {/* Text / SMS link */}
+                        <div className="relative group/tooltip flex flex-col lg:items-center w-full lg:w-auto">
+                          <motion.a
+                            whileHover={{ scale: 1.06, y: -1 }}
+                            whileTap={{ scale: 0.96 }}
+                            id="minimal-channel-sms-link"
+                            href={`sms:${PRACTICAL_DETAILS.phoneRaw}?body=Hi%20Liam%2C%20I%27d%20like%20to%20enquire%20about%20a%20free%20initial%20chat.`}
+                            onClick={() => setIsSocialOpen(false)}
+                            className="w-full lg:w-8 lg:h-8 2xl:w-12 2xl:h-12 px-2.5 py-2 lg:p-0 rounded-xl lg:rounded-full flex items-center justify-start lg:justify-center gap-2 text-stone-700 hover:text-stone-950 hover:bg-stone-100/90 transition-colors focus:outline-none cursor-pointer"
+                            aria-label="Send Liam a text message"
+                          >
+                            <MessageSquare className="w-3.5 h-3.5 lg:w-4.5 lg:h-4.5 2xl:w-5.5 2xl:h-5.5 shrink-0" />
+                            <span className="lg:hidden text-[11.5px] font-medium text-stone-800 whitespace-nowrap">
+                              Text / SMS
+                            </span>
+                          </motion.a>
+                          <span className="hidden lg:block pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+                            Text / SMS
                           </span>
                         </div>
 
@@ -1514,15 +1600,49 @@ export default function App() {
                               <motion.button
                                 whileHover={{ scale: 1.06, y: -1 }}
                                 whileTap={{ scale: 0.95 }}
-                                id="channel-mail-btn-essay"
+                                id="channel-form-btn-essay"
                                 onClick={handleMailClick}
                                 className="w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full flex items-center justify-center text-stone-700 hover:text-stone-950 hover:bg-stone-100/90 transition-colors focus:outline-none cursor-pointer"
                                 aria-label="Go to contact form"
                               >
-                                <Mail className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
+                                <FileText className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
                               </motion.button>
                               <span className="pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+                                Form
+                              </span>
+                            </div>
+
+                            <div className="relative group/tooltip flex flex-col items-center">
+                              <motion.a
+                                whileHover={{ scale: 1.06, y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                id="channel-mail-btn-essay"
+                                href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Enquiry - Talk With Liam')}`}
+                                onClick={() => setIsSocialOpen(false)}
+                                className="w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full flex items-center justify-center text-stone-700 hover:text-stone-950 hover:bg-stone-100/90 transition-colors focus:outline-none cursor-pointer"
+                                aria-label="Email Liam directly"
+                              >
+                                <Mail className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
+                              </motion.a>
+                              <span className="pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
                                 Email
+                              </span>
+                            </div>
+
+                            <div className="relative group/tooltip flex flex-col items-center">
+                              <motion.a
+                                whileHover={{ scale: 1.06, y: -1 }}
+                                whileTap={{ scale: 0.95 }}
+                                id="channel-sms-link-essay"
+                                href={`sms:${PRACTICAL_DETAILS.phoneRaw}?body=Hi%20Liam%2C%20I%27d%20like%20to%20enquire%20about%20a%20free%20initial%20chat.`}
+                                onClick={() => setIsSocialOpen(false)}
+                                className="w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full flex items-center justify-center text-stone-700 hover:text-stone-950 hover:bg-stone-100/90 transition-colors focus:outline-none cursor-pointer"
+                                aria-label="Send Liam a text message"
+                              >
+                                <MessageSquare className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
+                              </motion.a>
+                              <span className="pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded border border-stone-200/90 shadow-2xs z-50">
+                                Text / SMS
                               </span>
                             </div>
 
@@ -1668,6 +1788,9 @@ export default function App() {
             viewMode === 'pac-model' ||
             viewMode === 'drama-triangle' ||
             viewMode === 'life-scripts' ||
+            viewMode === 'stroke-economy' ||
+            viewMode === 'ok-corral' ||
+            viewMode === 'time-structuring' ||
             viewMode === 'willerby-hull' ||
             viewMode === 'online-uk' ||
             viewMode === 'pac-model-3d' ||
@@ -1874,15 +1997,49 @@ export default function App() {
                           <motion.button
                             whileHover={{ scale: 1.06, y: -1 }}
                             whileTap={{ scale: 0.95 }}
-                            id="channel-mail-btn-pac"
+                            id="channel-form-btn-pac"
                             onClick={handleMailClick}
                             className="w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer text-stone-700 hover:text-stone-950 hover:bg-stone-100/90"
                             aria-label="Go to contact form"
                           >
-                            <Mail className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
+                            <FileText className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
                           </motion.button>
                           <span className="pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs border border-stone-200/90 px-2 py-0.5 rounded shadow-2xs z-50">
+                            Form
+                          </span>
+                        </div>
+
+                        <div className="relative group/tooltip flex flex-col items-center">
+                          <motion.a
+                            whileHover={{ scale: 1.06, y: -1 }}
+                            whileTap={{ scale: 0.95 }}
+                            id="channel-mail-btn-pac"
+                            href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Enquiry - Talk With Liam')}`}
+                            onClick={() => setIsSocialOpen(false)}
+                            className="w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer text-stone-700 hover:text-stone-950 hover:bg-stone-100/90"
+                            aria-label="Email Liam directly"
+                          >
+                            <Mail className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
+                          </motion.a>
+                          <span className="pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs border border-stone-200/90 px-2 py-0.5 rounded shadow-2xs z-50">
                             Email
+                          </span>
+                        </div>
+
+                        <div className="relative group/tooltip flex flex-col items-center">
+                          <motion.a
+                            whileHover={{ scale: 1.06, y: -1 }}
+                            whileTap={{ scale: 0.95 }}
+                            id="channel-sms-link-pac"
+                            href={`sms:${PRACTICAL_DETAILS.phoneRaw}?body=Hi%20Liam%2C%20I%27d%20like%20to%20enquire%20about%20a%20free%20initial%20chat.`}
+                            onClick={() => setIsSocialOpen(false)}
+                            className="w-8 h-8 2xl:w-10 2xl:h-10 3xl:w-12 3xl:h-12 rounded-full flex items-center justify-center transition-colors focus:outline-none cursor-pointer text-stone-700 hover:text-stone-950 hover:bg-stone-100/90"
+                            aria-label="Send Liam a text message"
+                          >
+                            <MessageSquare className="w-4 h-4 2xl:w-5 2xl:h-5 3xl:w-6 3xl:h-6" />
+                          </motion.a>
+                          <span className="pointer-events-none absolute -bottom-7 2xl:-bottom-8 opacity-0 group-hover/tooltip:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] 2xl:text-[11.5px] font-mono tracking-wider uppercase text-stone-600 bg-white/95 backdrop-blur-xs border border-stone-200/90 px-2 py-0.5 rounded shadow-2xs z-50">
+                            Text / SMS
                           </span>
                         </div>
 
@@ -1951,6 +2108,7 @@ export default function App() {
                 {/* Non-sticky Footer anchored at bottom of desktop left sidebar */}
                 <div className="mt-auto pt-6 pb-2 w-full flex justify-start shrink-0">
                   <Footer
+                    layout="sidebar"
                     onOpenPrivacy={() => setIsPrivacyOpen(true)}
                     onOpenHelpline={() => setIsHelplineOpen(true)}
                     onOpenLocation={() => setIsLocationOpen(true)}
@@ -2047,6 +2205,46 @@ export default function App() {
                           onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToPacModel={() => handleSelectViewMode('pac-model')}
                           onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'stroke-economy' ? (
+                        <StrokeEconomyPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'ok-corral' ? (
+                        <OkCorralPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToStrokeEconomy={() => handleSelectViewMode('stroke-economy')}
+                          onGoToTimeStructuring={() => handleSelectViewMode('time-structuring')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'time-structuring' ? (
+                        <TimeStructuringPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
+                          onGoToStrokeEconomy={() => handleSelectViewMode('stroke-economy')}
+                          onGoToOkCorral={() => handleSelectViewMode('ok-corral')}
                           onGoToFees={() => goToSlide(3)}
                           onGoToContact={handleMailClick}
                         />

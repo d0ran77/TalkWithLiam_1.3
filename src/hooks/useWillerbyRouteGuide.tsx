@@ -30,6 +30,53 @@ interface WillerbyRouteGuideContextValue {
   clearError: () => void;
 }
 
+const DESTINATION_QUERY = '1b The Square, Willerby, Hull, HU10 7UA, UK';
+const WILLERBY_MAPS_PLACE_URL =
+  'https://www.google.com/maps/place/Talk+With+Liam/@53.7570981,-0.451291,17z/data=!3m1!4b1!4m6!3m5!1s0x4878c1bd4df063e7:0x6dd2a9885229174d!8m2!3d53.7570982!4d-0.4464255!16s%2Fg%2F11z1zsmj7z';
+
+function buildInstantRouteGuide(origin: string, mode: RouteTravelMode): RouteGuideResult {
+  const encodedOrigin = encodeURIComponent(origin);
+  const encodedDestination = encodeURIComponent(DESTINATION_QUERY);
+  const travelParam = mode === 'bus' ? 'transit' : 'driving';
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodedOrigin}&destination=${encodedDestination}&travelmode=${travelParam}`;
+
+  const summaryMarkdown =
+    mode === 'driving'
+      ? [
+          `**Destination:** The Willerby Practice, 1b The Square, Willerby (HU10 7UA).`,
+          `- **Direct live route from ${origin}:** Open the Google Maps directions link below for real-time traffic and turn-by-turn guidance straight to The Square.`,
+          `- **Free parking nearby:** There is free on-street and square parking right around The Square, along Main Street and on nearby side streets. Arrive five minutes early at busy mid-morning times.`,
+          `- **Finding the room:** Entrance is on The Square (HU10 7UA), second floor via stairs. If stairs are difficult, online video sessions are available at the same £30 fee.`,
+        ].join('\n')
+      : [
+          `**Destination:** The Willerby Practice, 1b The Square, Willerby (HU10 7UA).`,
+          `- **Live bus times from ${origin}:** Open the Google Maps transit link below for the next East Yorkshire bus departures, stop names and walking times.`,
+          `- **Main local corridors:** Regular East Yorkshire buses run from Hull Interchange, Cottingham, Hessle and Anlaby along Kingston Road and Beverley Road, stopping a short flat walk from The Square.`,
+          `- **Arriving:** The consulting room is at 1b The Square (second floor via stairs).`,
+        ].join('\n');
+
+  return {
+    origin,
+    mode,
+    summaryMarkdown,
+    sources: [
+      {
+        title:
+          mode === 'driving'
+            ? `Open live driving directions from ${origin} in Google Maps`
+            : `Open live bus & walking times from ${origin} in Google Maps`,
+        uri: directionsUrl,
+      },
+      {
+        title: 'View Talk With Liam (1b The Square, Willerby) on Google Maps',
+        uri: WILLERBY_MAPS_PLACE_URL,
+      },
+    ],
+    generatedAt: new Date().toISOString(),
+    cached: false,
+  };
+}
+
 const WillerbyRouteGuideContext = createContext<WillerbyRouteGuideContextValue | null>(null);
 
 export const WillerbyRouteGuideProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -40,7 +87,6 @@ export const WillerbyRouteGuideProvider: React.FC<{ children: React.ReactNode }>
   const [error, setError] = useState<string | null>(null);
 
   const clientCacheRef = useRef<Map<string, RouteGuideResult>>(new Map());
-  const requestSeqRef = useRef<number>(0);
 
   const lookupRoute = useCallback(
     async (customOrigin?: string, targetMode?: RouteTravelMode) => {
@@ -55,7 +101,7 @@ export const WillerbyRouteGuideProvider: React.FC<{ children: React.ReactNode }>
       }
 
       if (originToQuery.length < 2) {
-        setError('Please enter a starting postcode, village, or town (for example, HU5 2AA or Beverley).');
+        setError('Please enter a starting postcode, village or town (for example, HU5 2AA or Beverley).');
         return;
       }
 
@@ -67,57 +113,10 @@ export const WillerbyRouteGuideProvider: React.FC<{ children: React.ReactNode }>
         return;
       }
 
-      const reqId = ++requestSeqRef.current;
-      setIsLoading(true);
-
-      try {
-        const res = await fetch('/api/maps/route-guide', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            origin: originToQuery,
-            mode: modeToUse,
-          }),
-        });
-
-        const payload = await res.json().catch(() => ({}));
-
-        if (reqId !== requestSeqRef.current) return;
-
-        if (!res.ok) {
-          setError(
-            typeof payload?.error === 'string' && payload.error.trim()
-              ? payload.error
-              : 'Unable to fetch live Google Maps route details right now. Please try again.'
-          );
-          return;
-        }
-
-        const result: RouteGuideResult = {
-          origin: typeof payload.origin === 'string' ? payload.origin : originToQuery,
-          mode: payload.mode === 'bus' ? 'bus' : 'driving',
-          summaryMarkdown: typeof payload.summaryMarkdown === 'string' ? payload.summaryMarkdown : '',
-          sources: Array.isArray(payload.sources) ? payload.sources : [],
-          generatedAt:
-            typeof payload.generatedAt === 'string' ? payload.generatedAt : new Date().toISOString(),
-          cached: Boolean(payload.cached),
-        };
-
-        clientCacheRef.current.set(cacheKey, result);
-        setActiveResult(result);
-      } catch {
-        if (reqId !== requestSeqRef.current) return;
-        setError(
-          'A network issue interrupted the Google Maps lookup. Please check your connection and try again.'
-        );
-      } finally {
-        if (reqId === requestSeqRef.current) {
-          setIsLoading(false);
-        }
-      }
+      setIsLoading(false);
+      const result = buildInstantRouteGuide(originToQuery, modeToUse);
+      clientCacheRef.current.set(cacheKey, result);
+      setActiveResult(result);
     },
     [originInput, mode]
   );
@@ -125,9 +124,9 @@ export const WillerbyRouteGuideProvider: React.FC<{ children: React.ReactNode }>
   const switchMode = useCallback(
     async (nextMode: RouteTravelMode) => {
       setMode(nextMode);
-      const targetOrigin = (originInput.trim() || activeResult?.origin || '').trim();
-      if (targetOrigin.length >= 2) {
-        await lookupRoute(targetOrigin, nextMode);
+      const currentOrigin = originInput.trim() || activeResult?.origin || '';
+      if (currentOrigin.length >= 2) {
+        await lookupRoute(currentOrigin, nextMode);
       }
     },
     [originInput, activeResult, lookupRoute]

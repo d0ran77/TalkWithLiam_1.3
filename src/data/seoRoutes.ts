@@ -138,6 +138,36 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
       "Interactive Transactional Analysis guide to Adrienne Lee's Drowning Person metaphor, the 5 Counter-Script Drivers, the 12 classic Goulding Injunctions, and Adult Permission.",
   },
   {
+    route: 'stroke-economy',
+    breadcrumbLabel: 'The Stroke Economy',
+    title: 'The Stroke Economy Explained (Claude Steiner, TA) | Talk With Liam',
+    description:
+      "Plain-English interactive guide to Claude Steiner's Stroke Economy in Transactional Analysis: why compliments feel awkward, asking for support and Adult permission.",
+    heading: 'The Stroke Economy',
+    summary:
+      "Interactive Transactional Analysis guide to Claude Steiner's five unspoken rules of the Stroke Economy and letting genuine warmth land.",
+  },
+  {
+    route: 'ok-corral',
+    breadcrumbLabel: 'The OK Corral',
+    title: 'The OK Corral & Life Positions Explained (TA) | Talk With Liam',
+    description:
+      "Plain-English interactive guide to Franklin Ernst's OK Corral in Transactional Analysis: I'm OK, You're OK and the defensive stances we drift into under pressure.",
+    heading: 'The OK Corral',
+    summary:
+      "Interactive Transactional Analysis guide to Franklin Ernst's four life positions and returning to an Adult-to-Adult baseline.",
+  },
+  {
+    route: 'time-structuring',
+    breadcrumbLabel: 'Time Structuring',
+    title: 'Time Structuring Explained (Eric Berne, TA) | Talk With Liam',
+    description:
+      "Plain-English interactive guide to Eric Berne's six ways of structuring time in Transactional Analysis, from withdrawal and busyness to real intimacy.",
+    heading: 'Time Structuring',
+    summary:
+      "Interactive Transactional Analysis guide to Eric Berne's six ways we fill time: Withdrawal, Rituals, Pastimes, Activities, Games and Intimacy.",
+  },
+  {
     route: 'counselling-willerby-hull',
     breadcrumbLabel: 'Willerby & Hull',
     title: 'Counselling in Willerby & Hull | In-Person Therapy (£30) | Talk With Liam',

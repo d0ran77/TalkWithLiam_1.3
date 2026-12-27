@@ -154,7 +154,7 @@ export const PacInteractiveLab: React.FC = () => {
       <div className="space-y-5">
         <div className="max-w-2xl space-y-2">
           <p className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium">
-            INTERACTIVE TRANSACTIONS
+            02 · BETWEEN TWO PEOPLE
           </p>
           <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-[#18181B]">
             Watching conversations cross and untangle.
@@ -384,7 +384,7 @@ export const PacInteractiveLab: React.FC = () => {
       <div className="space-y-5">
         <div className="max-w-2xl space-y-2">
           <p className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium">
-            CONTAMINATION &amp; DECONTAMINATION
+            03 · WHEN PAST AND PRESENT BLUR
           </p>
           <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-[#18181B]">
             When old rules or old fears feel like facts.
