@@ -11,6 +11,7 @@ import { SlideFaq } from './slides/SlideFaq.tsx';
 import { Footer } from './Footer.tsx';
 import { BreathReveal, BreathHairline } from './BreathReveal.tsx';
 import { MobileBrandHeader } from './MobileBrandHeader.tsx';
+import { PracticeChapterSketch } from './PracticeChapterSketch.tsx';
 
 export interface PracticeGuideSectionJump {
   index: number;
@@ -469,7 +470,7 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
                   >
                     <span
                       className={`font-mono text-[9.5px] mr-1.5 transition-colors ${
-                        isActive ? 'text-[#2D5A43] font-semibold' : 'text-stone-400'
+                        isActive ? 'text-[#18181B] font-semibold' : 'text-stone-400'
                       }`}
                     >
                       {sec.num}
@@ -479,7 +480,7 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
                       <motion.span
                         layoutId={isAnimated ? 'practice-active-tab-underline' : undefined}
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-[#2D5A43]"
+                        className="absolute left-2.5 right-2.5 bottom-0 h-[2px] rounded-full bg-[#18181B]"
                       />
                     )}
                   </button>
@@ -488,16 +489,16 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
             </div>
           </nav>
 
-          {/* Whisper-Thin Forest Green Reading Progress Thread (Mobile < lg horizontal) */}
-          <div className="lg:hidden w-full h-[1.5px] bg-stone-200/60 overflow-hidden">
+          {/* Whisper-Thin Charcoal Reading Progress Thread (Mobile < lg horizontal) */}
+          <div className="lg:hidden w-full h-[1.5px] bg-stone-200/70 overflow-hidden">
             {isAnimated ? (
               <motion.div
-                className="h-full bg-[#2D5A43] origin-left will-change-transform"
+                className="h-full bg-[#18181B] origin-left will-change-transform"
                 style={{ scaleX: smoothProgress }}
               />
             ) : (
               <div
-                className="h-full bg-[#2D5A43] transition-[width] duration-150"
+                className="h-full bg-[#18181B] transition-[width] duration-150"
                 style={{
                   width: `${Math.round(((activeSectionIndex + 1) / PRACTICE_SECTIONS.length) * 100)}%`,
                 }}
@@ -506,8 +507,60 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
           </div>
         </header>
 
-        {/* Continuous 6-Chapter Practice Guide (Quiet Floating Chapters + Soft Breath) */}
-        <div className="w-full">
+        {/* Desktop-only Right-Edge Minimalist Progress & Jump Rail (hidden on mobile/narrow screens so it never crowds text) */}
+        <nav
+          aria-label="Jump to practice chapter"
+          className="hidden xl:flex fixed xl:sticky top-1/2 -translate-y-1/2 float-right mr-3 z-30 flex-col items-center gap-2.5 py-2 px-1.5 rounded-full bg-[#FAF9F5]/80 backdrop-blur-md border border-stone-200/80 shadow-2xs"
+          style={{ marginTop: '-140px' }}
+        >
+          {PRACTICE_SECTIONS.map((sec, idx) => {
+            const isActive = activeSectionIndex === idx;
+            return (
+              <button
+                key={`rail-${sec.id}`}
+                type="button"
+                onClick={() => scrollToSection(idx)}
+                aria-label={`Jump to ${sec.num} ${sec.anchorLabel}`}
+                aria-current={isActive ? 'true' : undefined}
+                className="group relative flex items-center justify-center w-5 h-5 cursor-pointer focus:outline-none"
+              >
+                <span
+                  className={`block rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'w-2.5 h-5 bg-[#18181B] ring-2 ring-[#18181B]/15'
+                      : 'w-1.5 h-1.5 bg-stone-400 group-hover:bg-[#18181B] group-hover:scale-125'
+                  }`}
+                />
+                <span className="pointer-events-none absolute right-7 opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap text-[10px] font-mono uppercase tracking-[0.14em] text-[#18181B] bg-white/95 border border-stone-200/90 px-2 py-0.5 rounded shadow-2xs">
+                  {sec.num} · {sec.anchorLabel}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Continuous 6-Chapter Practice Guide with Scroll-Drawn Charcoal Vertical Thread */}
+        <div className="w-full max-w-3xl mx-auto relative">
+          {/* Continuous Vertical Scroll-Drawn Thread (warm grey track + charcoal ink progress) */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none absolute top-14 bottom-16 left-5 w-px bg-stone-200/90 z-10"
+          >
+            {isAnimated ? (
+              <motion.div
+                className="w-full h-full bg-[#18181B] origin-top will-change-transform"
+                style={{ scaleY: smoothProgress }}
+              />
+            ) : (
+              <div
+                className="w-full bg-[#18181B]"
+                style={{
+                  height: `${Math.round(((activeSectionIndex + 1) / PRACTICE_SECTIONS.length) * 100)}%`,
+                }}
+              />
+            )}
+          </div>
+
           {PRACTICE_SECTIONS.map((sec, idx) => {
             const dividerKey = `divider-${idx}`;
             const kickerKey = `kicker-${idx}`;
@@ -631,52 +684,69 @@ export const PracticeGuideView: React.FC<PracticeGuideViewProps> = ({
                   </div>
                 )}
 
-                <div className="max-w-3xl mx-auto px-4 sm:px-8 relative">
-                  {/* Sequential Chapter Heading Block */}
+                <div className="w-full px-4 sm:pl-14 sm:pr-8 xl:pr-12 relative">
+                  {/* Quiet Milestone Node on the Left Charcoal Thread (aligned pixel-exact to left-5) */}
+                  <span
+                    aria-hidden="true"
+                    className={`hidden sm:block absolute left-[14.5px] top-1.5 w-3 h-3 rounded-full border-2 transition-all duration-300 z-20 ${
+                      activeSectionIndex >= idx
+                        ? 'bg-[#18181B] border-[#18181B] ring-4 ring-[#18181B]/10'
+                        : 'bg-[#FAF9F5] border-stone-300'
+                    }`}
+                  />
+
+                  {/* Sequential Chapter Heading Block + Continuous Single-Line Charcoal Sketch */}
                   <div className="relative mb-9 sm:mb-12">
-                    <div className={`relative space-y-2.5 ${isKickerOpen ? 'z-40' : 'z-10'}`}>
-                      <BreathReveal enabled={isAnimated && idx > 0} delay={0} yOffset={10}>
-                        <div className="relative inline-block practice-chapter-jump-trigger">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              playSoftThump('default');
-                              setOpenChapterMenuKey((prev) =>
-                                prev === kickerKey ? null : kickerKey
-                              );
-                            }}
-                            aria-expanded={isKickerOpen}
-                            aria-haspopup="menu"
-                            aria-label={`${sec.eyebrow} — jump to chapter`}
-                            className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-semibold text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer py-0.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
+                      <div className={`relative space-y-2.5 flex-1 ${isKickerOpen ? 'z-40' : 'z-10'}`}>
+                        <BreathReveal enabled={isAnimated && idx > 0} delay={0} yOffset={10}>
+                          <div className="relative inline-block practice-chapter-jump-trigger">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                playSoftThump('default');
+                                setOpenChapterMenuKey((prev) =>
+                                  prev === kickerKey ? null : kickerKey
+                                );
+                              }}
+                              aria-expanded={isKickerOpen}
+                              aria-haspopup="menu"
+                              aria-label={`${sec.eyebrow} — jump to chapter`}
+                              className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-semibold text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer py-0.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+                            >
+                              <span>{sec.eyebrow}</span>
+                              <ChevronDown
+                                className={`w-3 h-3 text-stone-400 transition-transform duration-150 ${
+                                  isKickerOpen ? 'rotate-180 text-[#18181B]' : ''
+                                }`}
+                              />
+                            </button>
+                            <AnimatePresence>
+                              {isKickerOpen && renderInlineIndexMenu('left')}
+                            </AnimatePresence>
+                          </div>
+                        </BreathReveal>
+
+                        <BreathReveal enabled={isAnimated && idx > 0} delay={0.06} yOffset={14}>
+                          <h2
+                            id={`${sec.id}-heading`}
+                            className="text-[22px] sm:text-[28px] md:text-[34px] leading-[1.12] font-medium tracking-[0.03em] text-[#18181B] uppercase text-balance"
                           >
-                            <span>{sec.eyebrow}</span>
-                            <ChevronDown
-                              className={`w-3 h-3 text-stone-400 transition-transform duration-150 ${
-                                isKickerOpen ? 'rotate-180 text-[#18181B]' : ''
-                              }`}
-                            />
-                          </button>
-                          <AnimatePresence>
-                            {isKickerOpen && renderInlineIndexMenu('left')}
-                          </AnimatePresence>
-                        </div>
-                      </BreathReveal>
+                            {sec.title}
+                          </h2>
+                        </BreathReveal>
 
-                      <BreathReveal enabled={isAnimated && idx > 0} delay={0.06} yOffset={14}>
-                        <h2
-                          id={`${sec.id}-heading`}
-                          className="text-[22px] sm:text-[28px] md:text-[34px] leading-[1.12] font-medium tracking-[0.03em] text-[#18181B] uppercase text-balance"
-                        >
-                          {sec.title}
-                        </h2>
-                      </BreathReveal>
+                        <BreathReveal enabled={isAnimated && idx > 0} delay={0.12} yOffset={10}>
+                          <p className="text-[13px] sm:text-[14.5px] text-stone-500 font-normal leading-relaxed max-w-xl">
+                            {sec.subtitle}
+                          </p>
+                        </BreathReveal>
+                      </div>
 
-                      <BreathReveal enabled={isAnimated && idx > 0} delay={0.12} yOffset={10}>
-                        <p className="text-[13px] sm:text-[14.5px] text-stone-500 font-normal leading-relaxed max-w-xl">
-                          {sec.subtitle}
-                        </p>
-                      </BreathReveal>
+                      {/* Scroll-Drawn Minimalist Charcoal Sketch for This Chapter */}
+                      <div className="self-start sm:self-end opacity-90">
+                        <PracticeChapterSketch chapterIndex={idx} animated={isAnimated} />
+                      </div>
                     </div>
 
                     <BreathHairline
