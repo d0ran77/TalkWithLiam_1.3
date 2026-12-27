@@ -33,6 +33,7 @@ import {
 import { PHOTOS } from './photos.ts';
 import { PUBLIC_ROUTE_PAGES, SITE_BASE_URL, getSeoMetaForRoute } from './seoRoutes.ts';
 import { WILLERBY_HULL_CONTENT, ONLINE_UK_CONTENT, LandingPageContent } from './landingPages.ts';
+import { STROKE_ECONOMY_RULES } from './strokeEconomy.ts';
 
 export function escapeHtml(value: string): string {
   return value
@@ -566,8 +567,31 @@ function renderLandingPageBody(content: LandingPageContent): string {
   `;
 }
 
+function renderStrokeEconomyBody(): string {
+  return `
+    <article>
+      <p>In Transactional Analysis, a stroke is any unit of human recognition. Claude Steiner described five unspoken rules that ration warmth and appreciation.</p>
+      <section>
+        <h2>The Five Unspoken Rules of the Stroke Economy</h2>
+        ${STROKE_ECONOMY_RULES.map(
+          (r) => `
+          <div>
+            <h3>${escapeHtml(r.number)}. ${escapeHtml(r.rule)}</h3>
+            <p>${escapeHtml(r.everydayExample)}</p>
+            <p>${escapeHtml(r.whatItCosts)}</p>
+            <p><strong>Adult permission:</strong> ${escapeHtml(r.adultPermission)}</p>
+          </div>
+        `,
+        ).join('')}
+      </section>
+    </article>
+  `;
+}
+
 export function buildRouteBodyHtml(route: string): string {
   switch (route) {
+    case 'stroke-economy':
+      return renderStrokeEconomyBody();
     case 'counselling-willerby-hull':
       return renderLandingPageBody(WILLERBY_HULL_CONTENT);
     case 'online-counselling-uk':

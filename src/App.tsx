@@ -44,6 +44,7 @@ import { AmbientNegativeSpaceWords } from './components/AmbientNegativeSpaceWord
 import { LocationParkingModal } from './components/LocationParkingModal.tsx';
 import { FreeChildPage } from './components/FreeChildPage.tsx';
 import { TaTheoryPage } from './components/TaTheoryPage.tsx';
+import { StrokeEconomyPage } from './components/StrokeEconomyPage.tsx';
 import { LocalLandingPage } from './components/LocalLandingPage.tsx';
 import { WILLERBY_HULL_CONTENT, ONLINE_UK_CONTENT } from './data/landingPages.ts';
 import { PacModelPage } from './components/PacModelPage.tsx';
@@ -144,8 +145,8 @@ export default function App() {
   const [sectionJumpRequest, setSectionJumpRequest] = useState<PracticeGuideSectionJump | null>(null);
   const sectionChangeSourceRef = useRef<'scroll' | 'nav'>('nav');
 
-  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'willerby-hull', 'online-uk', 'trial-pac', or staged 3D previews
-  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
+  // View Mode: 'minimal', 'practice', 'portrait', 'free-child', 'ta-theory', 'pac-model', 'drama-triangle', 'life-scripts', 'stroke-economy', 'willerby-hull', 'online-uk', 'trial-pac', or staged 3D previews
+  const [viewMode, setViewMode] = useState<'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d'>(() => {
     try {
       if (typeof window !== 'undefined') {
         const path = window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/';
@@ -197,6 +198,9 @@ export default function App() {
         ) {
           return 'life-scripts';
         }
+        if (path === '/stroke-economy' || hash === '#stroke-economy') {
+          return 'stroke-economy';
+        }
         if (path === '/counselling-willerby-hull' || hash === '#counselling-willerby-hull') {
           return 'willerby-hull';
         }
@@ -218,6 +222,7 @@ export default function App() {
         saved === 'pac-model' ||
         saved === 'drama-triangle' ||
         saved === 'life-scripts' ||
+        saved === 'stroke-economy' ||
         saved === 'willerby-hull' ||
         saved === 'online-uk' ||
         saved === 'trial-pac' ||
@@ -310,6 +315,8 @@ export default function App() {
         hash === '#drivers'
       ) {
         setViewMode('life-scripts');
+      } else if (path === '/stroke-economy' || hash === '#stroke-economy') {
+        setViewMode('stroke-economy');
       } else if (path === '/counselling-willerby-hull' || hash === '#counselling-willerby-hull') {
         setViewMode('willerby-hull');
       } else if (path === '/online-counselling-uk' || hash === '#online-counselling-uk') {
@@ -362,6 +369,8 @@ export default function App() {
       syncCanonicalPath('/drama-triangle/', { view: 'drama-triangle' }, 'drama-triangle');
     } else if (viewMode === 'life-scripts') {
       syncCanonicalPath('/life-scripts/', { view: 'life-scripts' }, 'life-scripts');
+    } else if (viewMode === 'stroke-economy') {
+      syncCanonicalPath('/stroke-economy/', { view: 'stroke-economy' }, 'stroke-economy');
     } else if (viewMode === 'willerby-hull') {
       syncCanonicalPath('/counselling-willerby-hull/', { view: 'willerby-hull' }, 'counselling-willerby-hull');
     } else if (viewMode === 'online-uk') {
@@ -395,6 +404,7 @@ export default function App() {
         currentHash === '#winners-triangle' ||
         currentHash === '#life-scripts' ||
         currentHash === '#drivers' ||
+        currentHash === '#stroke-economy' ||
         currentHash === '#counselling-willerby-hull' ||
         currentHash === '#online-counselling-uk' ||
         currentHash === '#trial-pac' ||
@@ -418,6 +428,7 @@ export default function App() {
     else if (viewMode === 'pac-model' || viewMode === 'pac-model-3d') routeKey = 'pac-model';
     else if (viewMode === 'drama-triangle' || viewMode === 'drama-triangle-3d') routeKey = 'drama-triangle';
     else if (viewMode === 'life-scripts') routeKey = 'life-scripts';
+    else if (viewMode === 'stroke-economy') routeKey = 'stroke-economy';
     else if (viewMode === 'willerby-hull') routeKey = 'counselling-willerby-hull';
     else if (viewMode === 'online-uk') routeKey = 'online-counselling-uk';
     else if (viewMode === 'free-child') routeKey = 'free-child';
@@ -508,7 +519,7 @@ export default function App() {
     }
   }, []);
 
-  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
+  const handleSelectViewMode = useCallback((mode: 'minimal' | 'practice' | 'portrait' | 'free-child' | 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'willerby-hull' | 'online-uk' | 'trial-pac' | 'pac-model-3d' | 'drama-triangle-3d') => {
     playSoftThump(
       mode === 'ta-theory' ||
       mode === 'drama-triangle' ||
@@ -1668,6 +1679,7 @@ export default function App() {
             viewMode === 'pac-model' ||
             viewMode === 'drama-triangle' ||
             viewMode === 'life-scripts' ||
+            viewMode === 'stroke-economy' ||
             viewMode === 'willerby-hull' ||
             viewMode === 'online-uk' ||
             viewMode === 'pac-model-3d' ||
@@ -2048,6 +2060,18 @@ export default function App() {
                           onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
                           onGoToPacModel={() => handleSelectViewMode('pac-model')}
                           onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToFees={() => goToSlide(3)}
+                          onGoToContact={handleMailClick}
+                        />
+                      ) : viewMode === 'stroke-economy' ? (
+                        <StrokeEconomyPage
+                          onBackToLanding={() => handleSelectViewMode('minimal')}
+                          onGoToAboutLiam={() => handleSelectViewMode('portrait')}
+                          onGoToPractice={() => goToSlide(0)}
+                          onGoToTaTheory={() => handleSelectViewMode('ta-theory')}
+                          onGoToPacModel={() => handleSelectViewMode('pac-model')}
+                          onGoToDramaTriangle={() => handleSelectViewMode('drama-triangle')}
+                          onGoToLifeScripts={() => handleSelectViewMode('life-scripts')}
                           onGoToFees={() => goToSlide(3)}
                           onGoToContact={handleMailClick}
                         />

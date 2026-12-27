@@ -106,10 +106,9 @@ export const SlideContact: React.FC<SlideContactProps> = ({
       return;
     }
 
-    // Human verification check: 5 + 1 = 6
-    const cleanedMath = (formData.mathAnswer || '').trim();
-    if (cleanedMath !== '6' && cleanedMath.toLowerCase() !== 'six') {
-      setErrorMessage('Please solve the verification sum (5 + 1 = 6) to confirm you are human.');
+    // Silent honeypot check: automated bots fill hidden _gotcha fields, real visitors never see it
+    if ((formData.mathAnswer || '').trim().length > 0) {
+      setIsSubmitted(true);
       return;
     }
 
@@ -129,6 +128,7 @@ export const SlideContact: React.FC<SlideContactProps> = ({
         formatPreference: selectedFormatLabel,
         inquiryPathway: selectedStepLabel,
         situationOutline: formData.message.trim(),
+        _gotcha: formData.mathAnswer || '',
         _subject: `New Therapy Inquiry: ${formData.name.trim()} (${selectedStepLabel})`,
       };
 
@@ -367,24 +367,17 @@ export const SlideContact: React.FC<SlideContactProps> = ({
               />
             </div>
 
-            {/* Human Verification Box (Security Check) */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF9F5] border border-stone-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2">
-                <Lock className="w-3.5 h-3.5 text-stone-600 shrink-0" />
-                <span className="text-[12px] sm:text-[13px] text-stone-700">
-                  Verification:{' '}
-                  <strong className="font-mono text-[#18181B] font-semibold">5 + 1 = ?</strong>
-                </span>
-              </div>
-              <input
-                type="text"
-                required
-                placeholder="Answer"
-                value={formData.mathAnswer || ''}
-                onChange={(e) => setFormData({ ...formData, mathAnswer: e.target.value })}
-                className="w-full sm:w-32 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-mono font-medium text-[#18181B] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-400"
-              />
-            </div>
+            {/* Invisible Formspree Honeypot (blocks bots silently without adding friction for visitors) */}
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={formData.mathAnswer || ''}
+              onChange={(e) => setFormData({ ...formData, mathAnswer: e.target.value })}
+              className="hidden"
+            />
 
             {/* Submit Bar & Confidentiality Reassurance */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1.5 sm:pt-2.5">

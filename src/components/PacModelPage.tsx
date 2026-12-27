@@ -566,6 +566,19 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
             </div>
           </section>
 
+          {/* Quiet Client Reflection Prompt */}
+          <section
+            aria-label="Personal reflection prompt"
+            className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl bg-[#FAF9F5] border border-stone-200/90 max-w-3xl space-y-1.5"
+          >
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#2D5A43] font-medium">
+              SOMETHING TO BRING INTO THE ROOM
+            </p>
+            <p className="font-serif italic text-[18px] sm:text-[20px] leading-[1.55] text-[#18181B]">
+              When tension rises this week, do you notice yourself slipping into a strict Parent rule or a younger Child feeling first?
+            </p>
+          </section>
+
           {/* 5. Bottom Editorial Callout (kept intact) */}
           <section
             aria-label="Closing note and initial chat booking"

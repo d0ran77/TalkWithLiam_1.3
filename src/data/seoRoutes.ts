@@ -138,6 +138,16 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
       "Interactive Transactional Analysis guide to Adrienne Lee's Drowning Person metaphor, the 5 Counter-Script Drivers, the 12 classic Goulding Injunctions, and Adult Permission.",
   },
   {
+    route: 'stroke-economy',
+    breadcrumbLabel: 'The Stroke Economy',
+    title: 'The Stroke Economy Explained (Claude Steiner, TA) | Talk With Liam',
+    description:
+      "Plain-English interactive guide to Claude Steiner's Stroke Economy in Transactional Analysis: why compliments feel awkward, asking for support and Adult permission.",
+    heading: 'The Stroke Economy',
+    summary:
+      "Interactive Transactional Analysis guide to Claude Steiner's five unspoken rules of the Stroke Economy and letting genuine warmth land.",
+  },
+  {
     route: 'counselling-willerby-hull',
     breadcrumbLabel: 'Willerby & Hull',
     title: 'Counselling in Willerby & Hull | In-Person Therapy (£30) | Talk With Liam',
