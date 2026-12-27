@@ -11,6 +11,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { MobileBrandHeader } from './MobileBrandHeader.tsx';
+import { DramaTriangleInteractiveLab } from './DramaTriangleInteractiveLab.tsx';
 
 import {
   TriangleMode,
@@ -704,6 +705,9 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
               </p>
             </div>
           </section>
+
+          {/* Interactive Karpman Switch & Winner's Triangle Morph Lab */}
+          <DramaTriangleInteractiveLab />
 
           {/* Short Video Explainer Section (Liam's YouTube Short) */}
           <section

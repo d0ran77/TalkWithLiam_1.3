@@ -118,161 +118,137 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
             </p>
           </section>
 
-          {/* What is the PAC Model? / The Functional Model Editorial Explainer */}
+          {/* 01. Inside One Person — Unified Card with Toggle Above Explainer */}
           <section
-            aria-labelledby="pac-what-is-heading"
-            className="mt-7 sm:mt-8 pt-6 sm:pt-7 border-t border-stone-900/10 max-w-2xl"
+            aria-labelledby="pac-section-01-heading"
+            className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-[#A1A1AA]/40 space-y-5"
           >
-            <AnimatePresence mode="wait">
-              {activeTab === 'core' ? (
-                <motion.div
-                  key="explainer-core"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-2.5 sm:space-y-3"
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl space-y-2">
+                <p className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium">
+                  01 · INSIDE ONE PERSON
+                </p>
+                <h2
+                  id="pac-section-01-heading"
+                  className="text-[22px] sm:text-[26px] font-medium tracking-tight text-[#18181B]"
                 >
-                  <p
-                    id="pac-what-is-heading"
-                    className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium"
-                  >
-                    WHAT IS THE PAC MODEL?
-                  </p>
-                  <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-[#18181B] leading-[1.3]">
-                    A straightforward map of how you think, feel and react
-                  </h2>
-                  <p className="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#18181B]/80 font-normal max-w-[64ch]">
-                    In Transactional Analysis, the PAC model breaks your personality down into three distinct parts: Parent, Adult and Child. Depending on what is happening in the room, you shift between these states.
-                  </p>
-                  <p className="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#71717A] font-normal max-w-[64ch]">
-                    Use the interactive model below to see how each part shows up in daily life and why your reactions can sometimes feel out of character.
-                  </p>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="explainer-functional"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="space-y-2.5 sm:space-y-3"
+                  A map of how you think, feel and react.
+                </h2>
+                <p className="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#52525B]">
+                  In Transactional Analysis, the PAC model splits your personality into three ego states: Parent, Adult and Child. Switch between the structural map and the five everyday modes below.
+                </p>
+              </div>
+
+              {onGoToDramaTriangle && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftThump('default');
+                    onGoToDramaTriangle();
+                  }}
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.14em] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <p
-                    id="pac-what-is-heading"
-                    className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] font-medium"
-                  >
-                    THE FUNCTIONAL MODEL
-                  </p>
-                  <h2 className="text-[19px] sm:text-[22px] font-medium tracking-tight text-[#18181B] leading-[1.3]">
-                    How your ego states actually show up in everyday behaviour
-                  </h2>
-                  <p className="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#18181B]/80 font-normal max-w-[64ch]">
-                    While the structural PAC model looks at what is happening inside your head, the functional model looks at how you act on the outside. It divides your Parent and Child states into positive and negative behaviours, showing how you communicate, set boundaries and react to the people around you.
-                  </p>
-                  <p className="text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#71717A] font-normal max-w-[64ch]">
-                    Use the interactive model below to see the five everyday modes (Controlling Parent, Nurturing Parent, Adult, Free Child and Adapted Child) and spot which ones help or get in your way.
-                  </p>
-                </motion.div>
+                  <span>See also: The Drama Triangle</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
               )}
-            </AnimatePresence>
-          </section>
-
-          {/* 1. Pill Toggle Switcher (Core PAC vs Functional Model — matching Drama/Winner's pill style) */}
-          <section
-            aria-label="PAC Model View Switcher"
-            className="mt-7 sm:mt-8 flex flex-wrap items-center justify-between gap-4"
-          >
-            <div
-              role="tablist"
-              aria-label="Switch between The PAC Model and The Functional Model"
-              className="inline-flex items-center p-1 rounded-full bg-white/55 border border-white/85 ring-1 ring-[#18181B]/[0.06] shadow-[0_2px_8px_rgba(24,24,27,0.04)] max-w-full"
-            >
-              <button
-                type="button"
-                role="tab"
-                id="pac-tab-core"
-                aria-selected={activeTab === 'core'}
-                aria-controls="pac-interactive-panel"
-                onClick={() => handleSelectTab('core')}
-                className={`px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] ${
-                  activeTab === 'core'
-                    ? 'bg-[#18181B] text-[#FAF9F5] shadow-[0_2px_8px_rgba(24,24,27,0.16)]'
-                    : 'text-[#71717A] hover:text-[#18181B]'
-                }`}
-              >
-                The PAC Model <span className="hidden sm:inline opacity-75 font-normal">(structural)</span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                id="pac-tab-functional"
-                aria-selected={activeTab === 'functional'}
-                aria-controls="pac-interactive-panel"
-                onClick={() => handleSelectTab('functional')}
-                className={`px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2D5A43] ${
-                  activeTab === 'functional'
-                    ? 'bg-[#2D5A43] text-[#FFFFFF] shadow-[0_2px_10px_rgba(45,90,67,0.24)]'
-                    : 'text-[#71717A] hover:text-[#2D5A43]'
-                }`}
-              >
-                The Functional Model <span className="hidden sm:inline opacity-80 font-normal">(in relationship)</span>
-              </button>
             </div>
 
-            {onGoToDramaTriangle && (
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftThump('default');
-                  onGoToDramaTriangle();
-                }}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.14em] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>See also: The Drama Triangle</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            )}
-          </section>
-
-          {/* 2. Relational Scenario Switcher Pills */}
-          <section aria-label="Relational trigger scenarios" className="mt-6 sm:mt-7">
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#71717A] mb-3">
-              Choose a relational moment
-            </p>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {PAC_SCENARIOS.map((scenario) => {
-                const isSelected = scenario.id === activeScenarioId;
-                return (
+            <div className="rounded-3xl bg-white/80 border border-stone-200/90 p-5 sm:p-7 shadow-[0_8px_30px_rgba(24,24,27,0.04)] space-y-6">
+              {/* Toggle Switcher sits cleanly at top of the card */}
+              <div className="space-y-4 pb-5 border-b border-stone-200/80">
+                <div
+                  role="tablist"
+                  aria-label="Switch between The PAC Model and The Functional Model"
+                  className="inline-flex items-center p-1 rounded-full bg-[#FAF9F5] border border-stone-200/90 max-w-full"
+                >
                   <button
-                    key={scenario.id}
                     type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => {
-                      playSoftThump('default');
-                      setActiveScenarioId(scenario.id);
-                    }}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium tracking-wide transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 border focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 ${
-                      isSelected
-                        ? 'bg-[#18181B] text-[#FAF9F5] border-[#18181B] shadow-[0_4px_14px_rgba(24,24,27,0.16)]'
-                        : 'bg-transparent text-[#71717A] border-[#A1A1AA]/60 hover:text-[#18181B] hover:border-[#18181B]'
+                    role="tab"
+                    id="pac-tab-core"
+                    aria-selected={activeTab === 'core'}
+                    aria-controls="pac-interactive-panel"
+                    onClick={() => handleSelectTab('core')}
+                    className={`px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#18181B] ${
+                      activeTab === 'core'
+                        ? 'bg-[#18181B] text-[#FAF9F5] shadow-[0_2px_8px_rgba(24,24,27,0.16)]'
+                        : 'text-[#71717A] hover:text-[#18181B]'
                     }`}
                   >
-                    {scenario.label}
+                    The PAC Model <span className="hidden sm:inline opacity-75 font-normal">(structural)</span>
                   </button>
-                );
-              })}
-            </div>
-          </section>
 
-          {/* 3. Main Interactive Split: Core or Functional Diagram + Dynamic Reflection Panel */}
-          <section
-            id="pac-interactive-panel"
-            role="tabpanel"
-            aria-labelledby={activeTab === 'core' ? 'pac-tab-core' : 'pac-tab-functional'}
-            className="mt-8 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-          >
+                  <button
+                    type="button"
+                    role="tab"
+                    id="pac-tab-functional"
+                    aria-selected={activeTab === 'functional'}
+                    aria-controls="pac-interactive-panel"
+                    onClick={() => handleSelectTab('functional')}
+                    className={`px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2D5A43] ${
+                      activeTab === 'functional'
+                        ? 'bg-[#2D5A43] text-[#FFFFFF] shadow-[0_2px_10px_rgba(45,90,67,0.24)]'
+                        : 'text-[#71717A] hover:text-[#2D5A43]'
+                    }`}
+                  >
+                    The Functional Model <span className="hidden sm:inline opacity-80 font-normal">(in relationship)</span>
+                  </button>
+                </div>
+
+                {/* Contextual explainer sits BELOW the toggle so text never jumps above the reader's thumb */}
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={`explainer-${activeTab}`}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="text-[13.5px] sm:text-[14.5px] leading-[1.65] text-stone-600 max-w-[66ch]"
+                  >
+                    {activeTab === 'core'
+                      ? 'The structural view looks at what is happening inside your head: Parent (absorbed rules), Adult (here and now) and Child (early emotional states). Pick a moment below, then tap P, A or C.'
+                      : 'The functional view looks at how those states show up in everyday behaviour: Controlling Parent, Nurturing Parent, Adult, Adapted Child and Free Child. Pick a moment below, then tap any segment.'}
+                  </motion.p>
+                </AnimatePresence>
+
+                {/* Relational Scenario Switcher Pills */}
+                <div aria-label="Relational trigger scenarios" className="pt-1">
+                  <p className="font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.18em] text-[#71717A] mb-2.5">
+                    Choose a relational moment
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {PAC_SCENARIOS.map((scenario) => {
+                      const isSelected = scenario.id === activeScenarioId;
+                      return (
+                        <button
+                          key={scenario.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => {
+                            playSoftThump('default');
+                            setActiveScenarioId(scenario.id);
+                          }}
+                          className={`px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 border focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 ${
+                            isSelected
+                              ? 'bg-[#18181B] text-[#FAF9F5] border-[#18181B] shadow-[0_4px_12px_rgba(24,24,27,0.14)]'
+                              : 'bg-[#FAF9F5] text-stone-600 border-stone-200 hover:text-[#18181B] hover:border-stone-300'
+                          }`}
+                        >
+                          {scenario.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Main Interactive Split: Core or Functional Diagram + Dynamic Reflection Panel */}
+              <div
+                id="pac-interactive-panel"
+                role="tabpanel"
+                aria-labelledby={activeTab === 'core' ? 'pac-tab-core' : 'pac-tab-functional'}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+              >
             {/* Left / Center Column: Core Stacked Circles OR Functional 2-1-2 Diagram */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center py-2 sm:py-4">
               <AnimatePresence mode="wait">
@@ -540,6 +516,8 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
                   {FUNCTIONAL_FOOTNOTE}
                 </p>
               )}
+            </div>
+              </div>
             </div>
           </section>
 
