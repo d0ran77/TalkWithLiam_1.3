@@ -352,13 +352,32 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
     [onSectionChange, prefersReducedMotion]
   );
 
+  // Always start at the very top Hero when the page opens
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (container) {
+      container.scrollTop = 0;
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
   useEffect(() => {
     if (!sectionJumpRequest) return;
+    // If index 0 ("How We Work") is requested, show the top Hero rather than skipping past it to 01/06
+    if (sectionJumpRequest.index === 0) {
+      const container = scrollContainerRef.current;
+      if (container) {
+        container.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+      return;
+    }
     const mapped =
       sectionJumpRequest.index === 4 ? 5 : sectionJumpRequest.index === 5 ? 4 : sectionJumpRequest.index;
     const timer = window.setTimeout(() => jumpToBeat(mapped), 60);
     return () => window.clearTimeout(timer);
-  }, [sectionJumpRequest, jumpToBeat]);
+  }, [sectionJumpRequest, jumpToBeat, prefersReducedMotion]);
 
   useEffect(() => {
     const container = scrollContainerRef.current;
@@ -507,38 +526,103 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
         id="practice-story-scroll-container"
         className="flex-1 w-full overflow-y-auto relative z-10 scroll-smooth"
       >
-        {/* HERO INTRO BEAT */}
-        <section className="min-h-[86vh] w-full flex flex-col items-center justify-center text-center px-6 pt-24 pb-10 relative">
-          <motion.div
-            initial={isAnimated ? { opacity: 0, y: 18 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: BREATH_EASE }}
-            className="max-w-3xl space-y-5"
-          >
-            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.24em] text-stone-500">
-              PSYCHOTHERAPEUTIC COUNSELLING · WILLERBY &amp; ONLINE UK
-            </p>
-            <h1 className="text-[40px] sm:text-[60px] lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.04] text-[#18181B] text-balance">
-              Behind every human story is{' '}
-              <span className="text-stone-500 font-serif italic font-normal">a pattern.</span>
-            </h1>
-            <p className="text-[16px] sm:text-[19px] leading-[1.65] text-stone-600 max-w-xl mx-auto">
-              I sit down with you as another human being and help unpick what keeps pulling you back into the same loops.
-            </p>
-          </motion.div>
+        {/* HERO INTRO BEAT — Choreographed editorial entrance */}
+        <section className="min-h-[92vh] w-full flex flex-col items-center justify-center text-center px-6 pt-24 pb-10 relative">
+          <div className="max-w-3xl space-y-6">
+            {/* 1. Eyebrow masked slide-up */}
+            <div className="overflow-hidden">
+              <motion.p
+                initial={isAnimated ? { opacity: 0, y: '100%' } : false}
+                animate={{ opacity: 1, y: '0%' }}
+                transition={{ duration: 0.65, delay: 0.06, ease: BREATH_EASE }}
+                className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.24em] text-stone-500"
+              >
+                PSYCHOTHERAPEUTIC COUNSELLING · WILLERBY &amp; ONLINE UK
+              </motion.p>
+            </div>
 
-          {/* Scroll cue connecting seamlessly into the continuous thread */}
+            {/* 2. Headline word-by-word masked reveal */}
+            <h1 className="text-[40px] sm:text-[60px] lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.06] text-[#18181B] text-balance">
+              {['Behind', 'every', 'human', 'story', 'is'].map((word, idx) => (
+                <span key={word} className="inline-block overflow-hidden align-bottom mr-[0.24em] pb-[0.06em]">
+                  <motion.span
+                    className="inline-block"
+                    initial={isAnimated ? { y: '115%', opacity: 0 } : false}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.72,
+                      delay: 0.18 + idx * 0.06,
+                      ease: BREATH_EASE,
+                    }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
+              <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
+                <motion.span
+                  className="inline-block text-stone-500 font-serif italic font-normal"
+                  initial={isAnimated ? { y: '115%', opacity: 0 } : false}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.56,
+                    ease: BREATH_EASE,
+                  }}
+                >
+                  a pattern.
+                </motion.span>
+              </span>
+            </h1>
+
+            {/* 3. Subtle hairline divider drawing out from centre */}
+            <motion.div
+              aria-hidden="true"
+              initial={isAnimated ? { scaleX: 0, opacity: 0 } : false}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{ duration: 0.65, delay: 0.74, ease: BREATH_EASE }}
+              className="w-12 h-px bg-[#18181B]/25 mx-auto origin-center"
+            />
+
+            {/* 4. Subtitle soft editorial rise */}
+            <motion.p
+              initial={isAnimated ? { opacity: 0, y: 18 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.78, delay: 0.86, ease: BREATH_EASE }}
+              className="text-[16px] sm:text-[19px] leading-[1.65] text-stone-600 max-w-xl mx-auto"
+            >
+              I sit down with you as another human being and help unpick what keeps pulling you back into the same loops.
+            </motion.p>
+          </div>
+
+          {/* 5. Scroll cue with live-drawn vertical charcoal stem connecting into the thread */}
           <motion.button
             type="button"
             onClick={() => jumpToBeat(0)}
-            initial={isAnimated ? { opacity: 0 } : false}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.45, duration: 0.6 }}
+            initial={isAnimated ? { opacity: 0, y: 10 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.15, duration: 0.6, ease: BREATH_EASE }}
             className="mt-14 flex flex-col items-center gap-3 text-stone-500 hover:text-[#18181B] transition-colors cursor-pointer group"
           >
             <span className="font-mono text-[10.5px] uppercase tracking-[0.22em]">Scroll</span>
-            <ArrowDown className="w-3.5 h-3.5 text-stone-400 group-hover:translate-y-0.5 transition-transform" />
-            <span className="w-px h-14 bg-gradient-to-b from-stone-300 to-[#18181B]" />
+            <motion.span
+              animate={isAnimated ? { y: [0, 3, 0] } : undefined}
+              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ArrowDown className="w-3.5 h-3.5 text-stone-400 group-hover:text-[#18181B] transition-colors" />
+            </motion.span>
+            <motion.span
+              initial={isAnimated ? { scaleY: 0 } : false}
+              animate={{ scaleY: 1 }}
+              transition={{ delay: 1.25, duration: 0.75, ease: BREATH_EASE }}
+              className="w-px h-14 bg-gradient-to-b from-stone-300 to-[#18181B] origin-top"
+            />
+            <motion.span
+              initial={isAnimated ? { scale: 0, opacity: 0 } : false}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 1.85, duration: 0.35, ease: BREATH_EASE }}
+              className="w-2 h-2 rounded-full bg-[#18181B] -mt-3.5 ring-4 ring-[#18181B]/12"
+            />
           </motion.button>
         </section>
 
