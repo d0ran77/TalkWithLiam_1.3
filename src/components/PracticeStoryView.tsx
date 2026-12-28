@@ -541,10 +541,10 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               </motion.p>
             </div>
 
-            {/* 2. Headline word-by-word masked reveal */}
-            <h1 className="text-[40px] sm:text-[60px] lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.06] text-[#18181B] text-balance">
+            {/* 2. Headline word-by-word masked reveal (baseline-aligned across sans & italic serif) */}
+            <h1 className="text-[40px] sm:text-[60px] lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.08] text-[#18181B] text-balance">
               {['Behind', 'every', 'human', 'story', 'is'].map((word, idx) => (
-                <span key={word} className="inline-block overflow-hidden align-bottom mr-[0.24em] pb-[0.06em]">
+                <span key={word} className="inline-block [overflow:clip] align-baseline mr-[0.24em] pb-[0.14em] -mb-[0.14em]">
                   <motion.span
                     className="inline-block"
                     initial={isAnimated ? { y: '115%', opacity: 0 } : false}
@@ -559,7 +559,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                   </motion.span>
                 </span>
               ))}
-              <span className="inline-block overflow-hidden align-bottom pb-[0.06em]">
+              <span className="inline-block [overflow:clip] align-baseline pb-[0.14em] -mb-[0.14em]">
                 <motion.span
                   className="inline-block text-stone-500 font-serif italic font-normal"
                   initial={isAnimated ? { y: '115%', opacity: 0 } : false}
@@ -570,7 +570,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                     ease: BREATH_EASE,
                   }}
                 >
-                  a pattern.
+                  a script.
                 </motion.span>
               </span>
             </h1>
@@ -616,12 +616,6 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
               animate={{ scaleY: 1 }}
               transition={{ delay: 1.25, duration: 0.75, ease: BREATH_EASE }}
               className="w-px h-14 bg-gradient-to-b from-stone-300 to-[#18181B] origin-top"
-            />
-            <motion.span
-              initial={isAnimated ? { scale: 0, opacity: 0 } : false}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 1.85, duration: 0.35, ease: BREATH_EASE }}
-              className="w-2 h-2 rounded-full bg-[#18181B] -mt-3.5 ring-4 ring-[#18181B]/12"
             />
           </motion.button>
         </section>
