@@ -887,7 +887,7 @@ export default function App() {
 
                 {/* Plain-English Practice Anchor (above Windy Dryden quote, no em-dashes) */}
                 <p className="mt-6 sm:mt-7 lg:mt-5 2xl:mt-6 max-w-md sm:max-w-lg lg:max-w-xl 2xl:max-w-2xl 3xl:max-w-3xl text-[14.5px] sm:text-[15.5px] md:text-[16px] lg:text-[16px] 2xl:text-[20px] 3xl:text-[23px] text-stone-500 leading-relaxed font-light text-center lg:text-left select-text text-balance">
-                  Grounded, direct, and relational counselling for individuals in Willerby, Hull, and online. A straight-talking space to work through anxiety, burnout, trauma, or feeling stuck, starting with a free introductory chat.
+                  Grounded, direct, and relational counselling for individuals in Willerby, Hull, and online.
                 </p>
 
                 {/* Core Philosophy Epigraph */}
