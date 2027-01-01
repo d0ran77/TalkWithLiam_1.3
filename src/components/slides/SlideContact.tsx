@@ -207,85 +207,91 @@ export const SlideContact: React.FC<SlideContactProps> = ({
 
       {/* Main Narrative */}
       <div className="flex-1 flex flex-col justify-between space-y-4 sm:space-y-5 text-left">
-        {/* Lede Title & Quick Direct Contact Bar */}
+        {/* Lede Title & Quick Direct Contact Bar (skip duplicate heading/buttons in flowMode) */}
         <BreathReveal enabled={animate} delay={0} yOffset={12}>
-          <div className="space-y-3">
-            <div className="space-y-1.5">
-              <h2 className="text-[14.5px] sm:text-[18px] md:text-[20px] leading-[1.35] font-normal tracking-tight text-[#18181B] uppercase">
-                START WITH A{' '}
-                <span className="editorial-mark text-[13.5px] sm:text-[17px] md:text-[19px] normal-case">
-                  free introductory chat
-                </span>.
-              </h2>
-              <p className="text-xs sm:text-[13.5px] text-stone-600 leading-relaxed">
-                I reply personally within 24 to 48 hours, with no obligation to book. Message me directly or use the short form below.
-              </p>
+          {flowMode ? (
+            <p className="text-xs sm:text-[13.5px] text-stone-600 leading-relaxed">
+              I reply personally within 24 to 48 hours, with no obligation to book.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <h2 className="text-[14.5px] sm:text-[18px] md:text-[20px] leading-[1.35] font-normal tracking-tight text-[#18181B] uppercase">
+                  START WITH A{' '}
+                  <span className="editorial-mark text-[13.5px] sm:text-[17px] md:text-[19px] normal-case">
+                    free introductory chat
+                  </span>.
+                </h2>
+                <p className="text-xs sm:text-[13.5px] text-stone-600 leading-relaxed">
+                  I reply personally within 24 to 48 hours, with no obligation to book. Message me directly or use the short form below.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                <a
+                  href={
+                    PRACTICAL_DETAILS.social.whatsapp ||
+                    'https://wa.me/447344145282?text=Hello%20Liam,%20I%27d%20like%20to%20enquire%20about%20counselling.'
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('contact_click', { channel: 'whatsapp', location: 'contact_page' })
+                  }
+                  title="Message Liam directly on WhatsApp"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
+                  aria-label="Direct message Liam on WhatsApp"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#2D5A43] shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+
+                <a
+                  href={smsHref}
+                  onClick={() =>
+                    trackEvent('contact_click', { channel: 'sms', location: 'contact_page' })
+                  }
+                  title={`Text Liam on ${PRACTICAL_DETAILS.phoneDisplay}`}
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
+                  aria-label={`Send a text message to ${PRACTICAL_DETAILS.phoneDisplay}`}
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-stone-700 shrink-0" />
+                  <span>Text / SMS</span>
+                </a>
+
+                <a
+                  href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Enquiry - Talk with Liam')}`}
+                  onClick={() =>
+                    trackEvent('contact_click', { channel: 'email', location: 'contact_page' })
+                  }
+                  title={`Email Liam directly at ${PRACTICAL_DETAILS.email}`}
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
+                  aria-label={`Send direct email to ${PRACTICAL_DETAILS.email}`}
+                >
+                  <Mail className="w-3.5 h-3.5 text-stone-700 shrink-0" />
+                  <span>Direct Email</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('contact_click', { channel: 'email_copy', location: 'contact_page' });
+                    onCopyEmail();
+                  }}
+                  title={`Copy ${PRACTICAL_DETAILS.email} to clipboard`}
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-600 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px]"
+                  aria-label={`Copy email address ${PRACTICAL_DETAILS.email}`}
+                >
+                  {copied ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-700" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 text-stone-500" />
+                  )}
+                  <span className="text-[11px] sm:text-xs">{copied ? 'Copied' : 'Copy Email'}</span>
+                </button>
+              </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <a
-                href={
-                  PRACTICAL_DETAILS.social.whatsapp ||
-                  'https://wa.me/447344145282?text=Hello%20Liam,%20I%27d%20like%20to%20enquire%20about%20counselling.'
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('contact_click', { channel: 'whatsapp', location: 'contact_page' })
-                }
-                title="Message Liam directly on WhatsApp"
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
-                aria-label="Direct message Liam on WhatsApp"
-              >
-                <MessageCircle className="w-3.5 h-3.5 text-[#2D5A43] shrink-0" />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href={smsHref}
-                onClick={() =>
-                  trackEvent('contact_click', { channel: 'sms', location: 'contact_page' })
-                }
-                title={`Text Liam on ${PRACTICAL_DETAILS.phoneDisplay}`}
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
-                aria-label={`Send a text message to ${PRACTICAL_DETAILS.phoneDisplay}`}
-              >
-                <MessageSquare className="w-3.5 h-3.5 text-stone-700 shrink-0" />
-                <span>Text / SMS</span>
-              </a>
-
-              <a
-                href={`mailto:${PRACTICAL_DETAILS.email}?subject=${encodeURIComponent('Therapy Enquiry - Talk with Liam')}`}
-                onClick={() =>
-                  trackEvent('contact_click', { channel: 'email', location: 'contact_page' })
-                }
-                title={`Email Liam directly at ${PRACTICAL_DETAILS.email}`}
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-800 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px] font-medium"
-                aria-label={`Send direct email to ${PRACTICAL_DETAILS.email}`}
-              >
-                <Mail className="w-3.5 h-3.5 text-stone-700 shrink-0" />
-                <span>Direct Email</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => {
-                  trackEvent('contact_click', { channel: 'email_copy', location: 'contact_page' });
-                  onCopyEmail();
-                }}
-                title={`Copy ${PRACTICAL_DETAILS.email} to clipboard`}
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-2 rounded-xl bg-[#FAF9F5] hover:bg-[#F2EFE9] border border-stone-200/90 text-stone-600 hover:text-[#18181B] transition-colors cursor-pointer text-xs sm:text-[12.5px]"
-                aria-label={`Copy email address ${PRACTICAL_DETAILS.email}`}
-              >
-                {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-700" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-stone-500" />
-                )}
-                <span className="text-[11px] sm:text-xs">{copied ? 'Copied' : 'Copy Email'}</span>
-              </button>
-            </div>
-          </div>
+          )}
         </BreathReveal>
 
         {/* Form Container */}
@@ -575,7 +581,7 @@ export const SlideContact: React.FC<SlideContactProps> = ({
                   setOriginInput(e.target.value);
                   if (routeError) clearRouteError();
                 }}
-                placeholder="Your postcode or town (e.g. HU5 2AA or Beverley)"
+                placeholder="Postcode or town (e.g. HU5 2AA)"
                 aria-label="Starting postcode or town for Willerby directions"
                 className="flex-1 min-h-[38px] px-3.5 py-2 rounded-xl border border-stone-200/90 bg-white text-base sm:text-xs text-[#18181B] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#2D5A43]/35 focus:border-[#2D5A43] transition-all"
               />
