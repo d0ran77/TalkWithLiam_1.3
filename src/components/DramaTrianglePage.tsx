@@ -232,7 +232,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
               <span>KARPMAN &amp; CHOY</span>
               <span aria-hidden="true">·</span>
               <a
-                href="/ta-theory"
+                href="/ta-theory/"
                 onClick={(e) => {
                   if (onGoToTaTheory && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -784,7 +784,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
               <p className="text-[15px] sm:text-[16px] leading-[1.7] text-[#71717A]">
                 Spotting which corner of the triangle you reach for under pressure isn&apos;t something you have to untangle alone. If you would like to explore these patterns in your own life, you can read through{' '}
                 <a
-                  href="/fees"
+                  href="/fees/"
                   onClick={(e) => {
                     if (onGoToFees && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();
@@ -798,7 +798,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
                 </a>{' '}
                 or arrange a{' '}
                 <a
-                  href="/contact"
+                  href="/contact/"
                   onClick={(e) => {
                     if (onGoToContact && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();
@@ -816,7 +816,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
               <div className="flex flex-wrap items-center gap-6">
                 {onGoToContact && (
                   <a
-                    href="/contact"
+                    href="/contact/"
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                         e.preventDefault();
@@ -833,7 +833,7 @@ export const DramaTrianglePage: React.FC<DramaTrianglePageProps> = ({
 
                 {onGoToFees && (
                   <a
-                    href="/fees"
+                    href="/fees/"
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                         e.preventDefault();
