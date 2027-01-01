@@ -110,9 +110,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'pac-model',
     breadcrumbLabel: 'The PAC Model',
-    title: 'The PAC Model Explained (Parent, Adult, Child) | Talk With Liam',
+    title: 'The PAC Model Explained: Interactive Parent, Adult & Child Guide',
     description:
-      "A straightforward guide to Eric Berne's Parent-Adult-Child (PAC) ego states in Transactional Analysis, and how spotting these patterns eases everyday friction.",
+      "Explore Eric Berne's Parent, Adult and Child ego states with an interactive diagram and real-life examples. Plain-English TA guide by a UK counsellor.",
     heading: 'How We Work: The PAC Model',
     summary:
       'Transactional Analysis psychoeducation guide by Liam Doran (UKCP Trainee Psychotherapeutic Counsellor) showing how Parent, Adult, and Child ego states operate internally and in relationships.',
@@ -120,9 +120,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'drama-triangle',
     breadcrumbLabel: 'The Drama Triangle',
-    title: "The Drama Triangle & Winner's Triangle Explained | Talk With Liam",
+    title: "Karpman's Drama Triangle & Winner's Triangle: Interactive Guide",
     description:
-      "Explore Karpman's Drama Triangle (Persecutor, Rescuer, Victim) and how shifting into Adult-to-Adult communication breaks repeating relationship cycles.",
+      "Persecutor, Rescuer and Victim explained in plain English with an interactive diagram, real examples and how to step off repeating arguments using TA.",
     heading: 'The Drama Triangle',
     summary:
       'How we get stuck in repeating arguments and how to step off the loop: an interactive Transactional Analysis guide by Liam Doran.',
@@ -130,9 +130,9 @@ export const PUBLIC_ROUTE_PAGES: SeoRouteMeta[] = [
   {
     route: 'life-scripts',
     breadcrumbLabel: 'Life Scripts & Drivers',
-    title: 'Life Scripts, Drivers & Injunctions (TA) | Talk With Liam',
+    title: 'Life Scripts, 5 Drivers & 12 Injunctions: Interactive TA Guide',
     description:
-      "Understand how early life scripts, Kahler's 5 Drivers, and Goulding's 12 Injunctions shape adult habits and relationships with Adrienne Lee's Drowning Person.",
+      "Plain-English interactive guide to Transactional Analysis life scripts, Kahler's 5 Drivers, Goulding's 12 Injunctions and how to rewrite old patterns.",
     heading: 'Life Scripts, Drivers & Injunctions',
     summary:
       "Interactive Transactional Analysis guide to Adrienne Lee's Drowning Person metaphor, the 5 Counter-Script Drivers, the 12 classic Goulding Injunctions, and Adult Permission.",
