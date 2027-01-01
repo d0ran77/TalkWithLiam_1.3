@@ -940,7 +940,7 @@ export const PracticeStoryView: React.FC<PracticeStoryViewProps> = ({
                 Start with a free intro chat.
               </h2>
               <p className="text-[15.5px] sm:text-[17px] leading-[1.7] text-stone-600 max-w-xl mx-auto">
-                No obligation and no sales pitch. Reach out whichever way feels easiest to you.
+                Get in touch whichever way suits you and we can arrange a quick chat.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
