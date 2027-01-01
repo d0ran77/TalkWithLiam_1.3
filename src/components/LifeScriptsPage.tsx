@@ -120,7 +120,7 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
               <span>{LIFE_SCRIPTS_INTRO.kickerAuthors}</span>
               <span aria-hidden="true">·</span>
               <a
-                href="/ta-theory"
+                href="/ta-theory/"
                 onClick={(e) => {
                   if (onGoToTaTheory && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -905,7 +905,7 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
             <p className="text-[15px] sm:text-[16px] leading-[1.7] text-[#71717A]">
               Noticing which rules keep you exhausted is already the first step off autopilot. If you would like steady, Adult-to-Adult space to untangle these patterns in your own life, you can read through{' '}
               <a
-                href="/fees"
+                href="/fees/"
                 onClick={(e) => {
                   if (onGoToFees && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -919,7 +919,7 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
               </a>{' '}
               or arrange a{' '}
               <a
-                href="/contact"
+                href="/contact/"
                 onClick={(e) => {
                   if (onGoToContact && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -937,7 +937,7 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
             <div className="flex flex-wrap items-center gap-6">
               {onGoToContact && (
                 <a
-                  href="/contact"
+                  href="/contact/"
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();
@@ -957,7 +957,7 @@ export const LifeScriptsPage: React.FC<LifeScriptsPageProps> = ({
 
               {onGoToFees && (
                 <a
-                  href="/fees"
+                  href="/fees/"
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                       e.preventDefault();

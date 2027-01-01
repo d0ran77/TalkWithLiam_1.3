@@ -776,13 +776,13 @@ export default function App() {
       mode: 'ta-theory' | 'pac-model' | 'drama-triangle' | 'life-scripts' | 'stroke-economy' | 'ok-corral' | 'time-structuring';
       Icon: React.ComponentType<{ className?: string }>;
     }> = [
-      { label: 'What is TA?', mobileLabel: 'What is TA?', path: '/ta-theory', mode: 'ta-theory', Icon: BookText },
-      { label: 'The PAC Model', mobileLabel: 'The PAC Model', path: '/pac-model', mode: 'pac-model', Icon: PacStackIcon },
-      { label: 'The Drama Triangle', mobileLabel: 'Drama Triangle', path: '/drama-triangle', mode: 'drama-triangle', Icon: Triangle },
-      { label: 'Life Scripts & Drivers', mobileLabel: 'Life Scripts', path: '/life-scripts', mode: 'life-scripts', Icon: Waves },
-      { label: 'The Stroke Economy', mobileLabel: 'Stroke Economy', path: '/stroke-economy', mode: 'stroke-economy', Icon: Heart },
-      { label: 'The OK Corral', mobileLabel: 'The OK Corral', path: '/ok-corral', mode: 'ok-corral', Icon: LayoutGrid },
-      { label: 'Time Structuring', mobileLabel: 'Time Structuring', path: '/time-structuring', mode: 'time-structuring', Icon: Clock },
+      { label: 'What is TA?', mobileLabel: 'What is TA?', path: '/ta-theory/', mode: 'ta-theory', Icon: BookText },
+      { label: 'The PAC Model', mobileLabel: 'The PAC Model', path: '/pac-model/', mode: 'pac-model', Icon: PacStackIcon },
+      { label: 'The Drama Triangle', mobileLabel: 'Drama Triangle', path: '/drama-triangle/', mode: 'drama-triangle', Icon: Triangle },
+      { label: 'Life Scripts & Drivers', mobileLabel: 'Life Scripts', path: '/life-scripts/', mode: 'life-scripts', Icon: Waves },
+      { label: 'The Stroke Economy', mobileLabel: 'Stroke Economy', path: '/stroke-economy/', mode: 'stroke-economy', Icon: Heart },
+      { label: 'The OK Corral', mobileLabel: 'The OK Corral', path: '/ok-corral/', mode: 'ok-corral', Icon: LayoutGrid },
+      { label: 'Time Structuring', mobileLabel: 'Time Structuring', path: '/time-structuring/', mode: 'time-structuring', Icon: Clock },
     ];
 
     return (
@@ -907,7 +907,7 @@ export default function App() {
                   {/* 1. Person Icon: Direct to About Liam */}
                   <div className="relative group/tooltip flex flex-col items-center">
                     <motion.a
-                      href="/about"
+                      href="/about/"
                       whileHover={{ scale: 1.08, y: -2 }}
                       whileTap={{ scale: 0.94 }}
                       id="minimal-portrait-toggle-btn"
@@ -1347,16 +1347,21 @@ export default function App() {
 
                 {/* Accessible & Crawlable Chapter Index (zero visual footprint on homepage) */}
                 <nav aria-label="Practice sections" className="sr-only">
-                  <a href="/ta-theory" onClick={(e) => { e.preventDefault(); handleSelectViewMode('ta-theory'); }}>Transactional Analysis (TA) Theory</a>
-                  <a href="/pac-model" onClick={(e) => { e.preventDefault(); handleSelectViewMode('pac-model'); }}>How We Work: The PAC Model</a>
-                  <a href="/drama-triangle" onClick={(e) => { e.preventDefault(); handleSelectViewMode('drama-triangle'); }}>The Drama Triangle</a>
-                  <a href="/life-scripts" onClick={(e) => { e.preventDefault(); handleSelectViewMode('life-scripts'); }}>Life Scripts, Drivers &amp; Injunctions</a>
-                  <a href="/how-we-work" onClick={(e) => { e.preventDefault(); goToSlide(0); }}>How We Work</a>
-                  <a href="/approach" onClick={(e) => { e.preventDefault(); goToSlide(1); }}>Approach</a>
-                  <a href="/areas-of-work" onClick={(e) => { e.preventDefault(); goToSlide(2); }}>Areas of Work</a>
-                  <a href="/fees" onClick={(e) => { e.preventDefault(); goToSlide(3); }}>Fees (£30)</a>
-                  <a href="/contact" onClick={(e) => { e.preventDefault(); goToSlide(4); }}>Contact</a>
-                  <a href="/faq" onClick={(e) => { e.preventDefault(); goToSlide(5); }}>FAQs</a>
+                  <a href="/ta-theory/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('ta-theory'); }}>Transactional Analysis (TA) Theory</a>
+                  <a href="/pac-model/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('pac-model'); }}>How We Work: The PAC Model</a>
+                  <a href="/drama-triangle/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('drama-triangle'); }}>The Drama Triangle</a>
+                  <a href="/life-scripts/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('life-scripts'); }}>Life Scripts, Drivers &amp; Injunctions</a>
+                  <a href="/how-we-work/" onClick={(e) => { e.preventDefault(); goToSlide(0); }}>How We Work</a>
+                  <a href="/approach/" onClick={(e) => { e.preventDefault(); goToSlide(1); }}>Approach</a>
+                  <a href="/areas-of-work/" onClick={(e) => { e.preventDefault(); goToSlide(2); }}>Areas of Work</a>
+                  <a href="/fees/" onClick={(e) => { e.preventDefault(); goToSlide(3); }}>Fees (£30)</a>
+                  <a href="/contact/" onClick={(e) => { e.preventDefault(); goToSlide(4); }}>Contact</a>
+                  <a href="/faq/" onClick={(e) => { e.preventDefault(); goToSlide(5); }}>FAQs</a>
+                  <a href="/stroke-economy/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('stroke-economy'); }}>The Stroke Economy</a>
+                  <a href="/ok-corral/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('ok-corral'); }}>The OK Corral</a>
+                  <a href="/time-structuring/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('time-structuring'); }}>Time Structuring</a>
+                  <a href="/counselling-willerby-hull/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('willerby-hull'); }}>Counselling in Willerby &amp; Hull</a>
+                  <a href="/online-counselling-uk/" onClick={(e) => { e.preventDefault(); handleSelectViewMode('online-uk'); }}>Online Counselling UK</a>
                 </nav>
               </div>
 
