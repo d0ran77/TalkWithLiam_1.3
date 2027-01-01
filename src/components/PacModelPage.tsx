@@ -97,7 +97,7 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
           <section className="max-w-2xl space-y-3.5 sm:space-y-4">
             <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#71717A] font-medium">
               <a
-                href="/ta-theory"
+                href="/ta-theory/"
                 onClick={(e) => {
                   if (onGoToTaTheory && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -587,7 +587,7 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
             <p className="text-[15px] sm:text-[16.5px] leading-[1.7] text-[#71717A]">
               If you recognise some of these patterns in your own life and want space to look at them slowly, you are welcome to{' '}
               <a
-                href="/contact"
+                href="/contact/"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -601,7 +601,7 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
               </a>{' '}
               in Willerby or online, or look through{' '}
               <a
-                href="/fees"
+                href="/fees/"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -618,7 +618,7 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <a
-                href="/contact"
+                href="/contact/"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -633,7 +633,7 @@ export const PacModelPage: React.FC<PacModelPageProps> = ({
               </a>
 
               <a
-                href="/fees"
+                href="/fees/"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
